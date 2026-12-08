@@ -1,0 +1,834 @@
+[
+ {
+  "id": "smith-bryan",
+  "name": "Smith Bryan",
+  "sex": "M",
+  "gen": 1,
+  "line": true,
+  "living": false,
+  "parents": [],
+  "spouses": [],
+  "born": null,
+  "died": {
+   "date": "c. 1809–1811",
+   "place": "Edgecombe Co., North Carolina",
+   "seal": "doc",
+   "sources": [
+    "src-smith-will-1809"
+   ]
+  },
+  "summary": {
+   "en": "Earliest known ancestor of the line. His will of 1809 names his son \"Demcy\".",
+   "pt": "Ancestral mais antigo conhecido da linha. O testamento de 1809 cita o filho \"Demcy\"."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-smith-will-1809"
+    ],
+    "en": "Will written 18 Sep 1809, proved May 1811, Edgecombe County.",
+    "pt": "Testamento de 18/9/1809, provado em maio de 1811, condado de Edgecombe."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "dempsey-bryan",
+  "name": "Dempsey Bryan",
+  "sex": "M",
+  "gen": 2,
+  "line": true,
+  "living": false,
+  "parents": [
+   "smith-bryan"
+  ],
+  "spouses": [
+   "mary-williams-lee"
+  ],
+  "born": {
+   "date": "c. 1774 (tradition: 4 Sep 1774)",
+   "place": "North Carolina",
+   "seal": "trad",
+   "sources": [
+    "src-bullock-1904",
+    "src-family-memory"
+   ]
+  },
+  "died": {
+   "date": "19 Jan 1847",
+   "place": "Edgecombe Co., North Carolina",
+   "seal": "doc",
+   "sources": [
+    "src-edgecombe-heirs-1847"
+   ]
+  },
+  "summary": {
+   "en": "Planter in Edgecombe County. The 1847 heirs' agreement names William D. among his children.",
+   "pt": "Fazendeiro em Edgecombe. O acordo dos herdeiros de 1847 cita William D. entre os filhos."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-edgecombe-heirs-1847"
+    ],
+    "en": "Heirs' agreement of 2 Feb 1847, first signature \"W. D. Bryan\".",
+    "pt": "Acordo dos herdeiros de 2/2/1847; a primeira assinatura é \"W. D. Bryan\"."
+   },
+   {
+    "seal": "doc",
+    "sources": [
+     "src-equity-1847"
+    ],
+    "en": "Estate suit in the Court of Equity, 1847–48.",
+    "pt": "Processo do espólio na Court of Equity, 1847–48."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "mary-williams-lee",
+  "name": "Mary (Williams) Lee",
+  "sex": "F",
+  "gen": 2,
+  "line": false,
+  "living": false,
+  "parents": [],
+  "spouses": [
+   "dempsey-bryan"
+  ],
+  "born": null,
+  "died": null,
+  "summary": {
+   "en": "Wife of Dempsey; named as his widow in 1847.",
+   "pt": "Esposa de Dempsey; citada como viúva em 1847."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-edgecombe-heirs-1847"
+    ],
+    "en": "\"Mary Bryan (widow)\" in the 1847 agreement.",
+    "pt": "\"Mary Bryan (viúva)\" no acordo de 1847."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "william-d-bryan",
+  "name": "William D. Bryan",
+  "sex": "M",
+  "aka": [
+   "Guilherme Bryan"
+  ],
+  "gen": 3,
+  "line": true,
+  "living": false,
+  "parents": [
+   "dempsey-bryan",
+   "mary-williams-lee"
+  ],
+  "spouses": [
+   "margaret-benton"
+  ],
+  "born": {
+   "date": "c. 1813–1814",
+   "place": "North Carolina",
+   "seal": "doc",
+   "sources": [
+    "src-edgecombe-heirs-1847"
+   ]
+  },
+  "died": null,
+  "summary": {
+   "en": "Son of Dempsey. Married in Edgecombe in 1835 and moved from North Carolina to Alabama (Russell County by 1850, Perote, Pike County, in 1860). In Brazil his son called him \"Guilherme\".",
+   "pt": "Filho de Dempsey. Casou em Edgecombe em 1835 e foi da Carolina do Norte para o Alabama (condado de Russell em 1850; Perote, condado de Pike, em 1860). No Brasil o filho o chamou de \"Guilherme\"."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-edgecombe-heirs-1847"
+    ],
+    "en": "Executor of his father's estate, 1847.",
+    "pt": "Testamenteiro do pai, 1847."
+   },
+   {
+    "seal": "doc",
+    "sources": [
+     "src-census-1850-russell",
+     "src-census-1860-pike"
+    ],
+    "en": "In Russell County, Alabama, in 1850; in Perote, Pike County, in 1860.",
+    "pt": "No condado de Russell, Alabama, em 1850; em Perote, condado de Pike, em 1860."
+   },
+   {
+    "seal": "doc",
+    "sources": [
+     "src-pardon-1865"
+    ],
+    "en": "On 25 Aug 1865, aged 51, he described himself as a planter of Perote and former Confederate postmaster when applying for a special pardon.",
+    "pt": "Em 25/8/1865, aos 51 anos, declarou-se fazendeiro (planter) de Perote e ex-agente postal confederado ao pedir perdão especial."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "margaret-benton",
+  "name": "Margaret C. Benton",
+  "sex": "F",
+  "aka": [
+   "Margarida Bryan"
+  ],
+  "gen": 3,
+  "line": false,
+  "living": false,
+  "parents": [],
+  "spouses": [
+   "william-d-bryan"
+  ],
+  "born": null,
+  "died": null,
+  "summary": {
+   "en": "Married William D. Bryan in 1835 (bond).",
+   "pt": "Casou com William D. Bryan em 1835 (bond)."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-marriage-bond-1835"
+    ],
+    "en": "Marriage bond, 11 Aug 1835, Edgecombe County.",
+    "pt": "Bond de casamento, 11/8/1835, Edgecombe."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "leonidas-bryan",
+  "name": "Leonidas M. Bryan",
+  "sex": "M",
+  "aka": [
+   "Lee M. Bryan",
+   "L. M. Bryan"
+  ],
+  "gen": 4,
+  "line": true,
+  "living": false,
+  "parents": [
+   "william-d-bryan",
+   "margaret-benton"
+  ],
+  "spouses": [
+   "anna-gabriela"
+  ],
+  "born": {
+   "date": "1839–1840",
+   "place": "North Carolina",
+   "seal": "doc",
+   "sources": [
+    "src-marriage-campinas-1876",
+    "src-abjuration-1876"
+   ]
+  },
+  "died": {
+   "date": "c. 1894",
+   "place": "São Simão-SP",
+   "seal": "trad",
+   "sources": [
+    "src-family-memory"
+   ]
+  },
+  "summary": {
+   "en": "Confederate officer, wounded in 1862, who came to Brazil. That the Alabama officer and the Campinas groom are the same man is a strong hypothesis, not yet proof.",
+   "pt": "Oficial confederado, ferido em 1862, que veio para o Brasil. Que o oficial do Alabama e o noivo de Campinas sejam o mesmo homem é hipótese forte, ainda não prova."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-csr-15thal",
+     "src-so75-1863"
+    ],
+    "en": "1st Lt., then Captain, Co. L, 15th Alabama; wounded 27 Jun 1862; resigned 28 Mar 1863.",
+    "pt": "1º tenente, depois capitão, Co. L do 15º Alabama; ferido em 27/6/1862; renúncia em 28/3/1863."
+   },
+   {
+    "seal": "strong",
+    "sources": [
+     "src-griggs-1982",
+     "src-petition-1867"
+    ],
+    "en": "\"L. M. Bryan, 28\" in the Iguape colony census, 9 Nov 1867. Identity with Leonidas: strong evidence.",
+    "pt": "\"L. M. Bryan, 28\" no censo da colônia de Iguape, 9/11/1867. Identidade com Leonidas: provável."
+   },
+   {
+    "seal": "doc",
+    "sources": [
+     "src-marriage-campinas-1876"
+    ],
+    "en": "Married Anna Gabriela de Souza Campos, Matriz of Campinas, 1 Jul 1876, \"son of Guilherme Bryan and Margarida Bryan\".",
+    "pt": "Casou com Anna Gabriela de Souza Campos, Matriz de Campinas, 1º/7/1876, \"filho de Guilherme Bryan e de Margarida Bryan\"."
+   },
+   {
+    "seal": "strong",
+    "sources": [
+     "src-csr-15thal",
+     "src-marriage-campinas-1876"
+    ],
+    "en": "Bridge \"Leonidas of Alabama = Leonidas of Campinas\": strong evidence (parents' names, age window, initials).",
+    "pt": "Ponte \"Leonidas do Alabama = Leonidas de Campinas\": provável (nomes dos pais, idade, iniciais)."
+   },
+   {
+    "seal": "trad",
+    "sources": [
+     "src-family-memory",
+     "src-ontem-separadeiras"
+    ],
+    "en": "Designed coffee-processing machines, the \"separadeiras\".",
+    "pt": "Idealizou máquinas de beneficiar café, as \"separadeiras\"."
+   },
+   {
+    "seal": "doc",
+    "sources": [
+     "src-abjuration-1876"
+    ],
+    "en": "Abjuration and profession of the Catholic faith, Matriz of Santa Cruz de Campinas, 27 Jun 1876 (fols. 29v–30). The entry gives his age as 36, which places his birth between 28 Jun 1839 and 27 Jun 1840.",
+    "pt": "Abjuração e profissão da fé católica, Matriz de Santa Cruz de Campinas, 27/6/1876 (fls. 29v–30). O assento lhe dá 36 anos, o que situa o nascimento entre 28/6/1839 e 27/6/1840."
+   }
+  ],
+  "photo": "assets/img/fotos/leonidas-rosto.webp"
+ },
+ {
+  "id": "anna-gabriela",
+  "name": "Anna Gabriela de Souza Campos",
+  "sex": "F",
+  "aka": [
+   "Anna Gabriela de Campos Bryan"
+  ],
+  "gen": 4,
+  "line": false,
+  "living": false,
+  "parents": [],
+  "spouses": [
+   "leonidas-bryan"
+  ],
+  "born": {
+   "date": "c. 1845",
+   "place": "Campinas-SP",
+   "seal": "doc",
+   "sources": [
+    "src-marriage-campinas-1876"
+   ]
+  },
+  "died": {
+   "date": "14 Feb 1938",
+   "place": "Luiz Antônio-SP",
+   "seal": "trad",
+   "sources": [
+    "src-family-memory"
+   ]
+  },
+  "summary": {
+   "en": "Born in Campinas, daughter of Vicente de Souza Campos and Maria Joaquina de Campos. The matriarch of the portrait of c. 1925–26.",
+   "pt": "Natural de Campinas, filha de Vicente de Souza Campos e Maria Joaquina de Campos. A matriarca do retrato de c. 1925–26."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-marriage-campinas-1876"
+    ],
+    "en": "Parents named in the 1876 marriage record.",
+    "pt": "Pais citados no assento de casamento de 1876."
+   },
+   {
+    "seal": "doc",
+    "sources": [
+     "src-photo-1924-caption"
+    ],
+    "en": "Printed caption of the \"Família Brayn\" photograph names her the matriarch.",
+    "pt": "Legenda impressa da foto \"Família Brayn\" a chama de matriarca."
+   }
+  ],
+  "photo": "assets/img/fotos/familia-1924.webp"
+ },
+ {
+  "id": "guilherme-bryan-1877",
+  "name": "Guilherme Bryan",
+  "sex": "M",
+  "gen": 5,
+  "line": false,
+  "living": false,
+  "parents": [
+   "leonidas-bryan",
+   "anna-gabriela"
+  ],
+  "spouses": [],
+  "born": {
+   "date": "1 Jun 1876 / c. 17 Jun 1877",
+   "place": "Campinas-SP",
+   "seal": "doc",
+   "conflict": true,
+   "sources": [
+    "src-baptism-guilherme-1877",
+    "src-family-memory"
+   ],
+   "readings": [
+    {
+     "date": "1 Jun 1876",
+     "label_en": "date in the family tree",
+     "label_pt": "data na árvore da família",
+     "seal": "trad",
+     "sources": [
+      "src-family-memory"
+     ]
+    },
+    {
+     "date": "c. 17 Jun 1877",
+     "label_en": "from the baptism of 4 Aug 1877 (“1 mez[?] e 17 days”)",
+     "label_pt": "pelo batismo de 4/8/1877 (“1 mez[?] e 17 dias”)",
+     "seal": "doc",
+     "sources": [
+      "src-baptism-guilherme-1877"
+     ]
+    }
+   ]
+  },
+  "died": null,
+  "summary": {
+   "en": "Eldest son. According to the family, he and his sons kept Leonidas's workshop.",
+   "pt": "Filho mais velho. Segundo a família, ele e os filhos ficaram com a oficina do Leonidas."
+  },
+  "facts": [
+   {
+    "seal": "trad",
+    "sources": [
+     "src-family-memory"
+    ],
+    "en": "Workshop inherited from Leonidas (family tradition).",
+    "pt": "Oficina herdada do Leonidas (tradição da família)."
+   },
+   {
+    "seal": "doc",
+    "sources": [
+     "src-baptism-guilherme-1877",
+     "src-family-memory"
+    ],
+    "en": "Baptized 4 Aug 1877 at the Matriz of Campinas, aged “1 mez[?] e 17 days” (which would place the birth about 17 Jun 1877). The family tree gives the birth as 1 Jun 1876. The two dates are in conflict; neither is chosen here.",
+    "pt": "Batizado em 4/8/1877 na Matriz de Campinas, com “1 mez[?] e 17 dias” (o que daria nascimento c. 17/6/1877). A árvore da família dá o nascimento em 1/6/1876. As duas datas estão em conflito; nenhuma é escolhida aqui."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "jorge-bryan",
+  "name": "Jorge Bryan",
+  "sex": "M",
+  "gen": 5,
+  "line": false,
+  "living": false,
+  "parents": [
+   "leonidas-bryan",
+   "anna-gabriela"
+  ],
+  "spouses": [],
+  "born": {
+   "date": "c. Jun 1879",
+   "place": "",
+   "seal": "doc",
+   "sources": [
+    "src-baptism-jorge-1879"
+   ]
+  },
+  "died": null,
+  "summary": {
+   "en": "Son of Leonidas and Anna Gabriela. Baptized 7 Oct 1879, aged four months.",
+   "pt": "Filho de Leonidas e Anna Gabriela. Batizado em 7/10/1879, com quatro meses."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-baptism-jorge-1879"
+    ],
+    "en": "Baptized 7 Oct 1879 (“nesta Matriz”), aged four months, son of Leonidas Bryan, “americano,” and Anna Gabriella Bryan, “brasileira.”",
+    "pt": "Batizado em 7/10/1879 (“nesta Matriz”), com quatro meses, filho de Leonidas Bryan, “americano”, e Anna Gabriella Bryan, “brasileira”."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "francisca-bryan",
+  "name": "Francisca Bryan",
+  "sex": "F",
+  "gen": 5,
+  "line": false,
+  "living": false,
+  "parents": [
+   "leonidas-bryan",
+   "anna-gabriela"
+  ],
+  "spouses": [],
+  "born": {
+   "date": "c. mid-Sep 1880",
+   "place": "",
+   "seal": "doc",
+   "sources": [
+    "src-baptism-francisca-1880"
+   ]
+  },
+  "died": null,
+  "summary": {
+   "en": "Daughter of Leonidas and Anna Gabriela. Baptized 20 Nov 1880, aged two months and four days.",
+   "pt": "Filha de Leonidas e Anna Gabriela. Batizada em 20/11/1880, com dois meses e quatro dias."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-baptism-francisca-1880"
+    ],
+    "en": "Baptized 20 Nov 1880, aged two months and four days, daughter of Leonidas Mc Donough Bryan and Anna Gabriella Bryan.",
+    "pt": "Batizada em 20/11/1880, com dois meses e quatro dias, filha de Leonidas Mc Donough Bryan e Anna Gabriella Bryan."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "alexandre-brayn",
+  "name": "Alexandre Brayn",
+  "sex": "M",
+  "aka": [
+   "Alexandre Brands[?]"
+  ],
+  "gen": 5,
+  "line": false,
+  "living": false,
+  "parents": [
+   "leonidas-bryan",
+   "anna-gabriela"
+  ],
+  "spouses": [
+   "balbina-ruy"
+  ],
+  "born": {
+   "date": "c. 1888–1889",
+   "place": "",
+   "seal": "doc",
+   "sources": [
+    "src-baptism-alexandre-1889",
+    "src-marriage-alexandre-1916"
+   ]
+  },
+  "died": null,
+  "summary": {
+   "en": "Son of Leonidas and Anna Gabriela. Baptized 21 Nov 1889 (entry no. 296), aged one year. Married Balbina Ruy on 9 Dec 1916 (entry no. 123).",
+   "pt": "Filho de Leonidas e Anna Gabriela. Batizado em 21/11/1889 (assento nº 296), com um ano. Casou com Balbina Ruy em 9/12/1916 (assento nº 123)."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-baptism-alexandre-1889"
+    ],
+    "en": "Baptized 21 Nov 1889, entry no. 296, aged one year; the surname in the entry is written “Brands[?].”",
+    "pt": "Batizado em 21/11/1889, assento nº 296, com um ano; o sobrenome no assento está escrito “Brands[?]”."
+   },
+   {
+    "seal": "doc",
+    "sources": [
+     "src-marriage-alexandre-1916"
+    ],
+    "en": "Married Balbina Ruy, 9 Dec 1916, entry no. 123, aged 27, “son of Leonidas Brayn and Anna Gabriella.”",
+    "pt": "Casou com Balbina Ruy em 9/12/1916, assento nº 123, com 27 anos, “filho de Leonidas Brayn e Anna Gabriella”."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "balbina-ruy",
+  "name": "Balbina Ruy",
+  "sex": "F",
+  "gen": 5,
+  "line": false,
+  "living": false,
+  "parents": [],
+  "spouses": [
+   "alexandre-brayn"
+  ],
+  "born": {
+   "date": "c. 1899",
+   "place": "Spain",
+   "seal": "doc",
+   "sources": [
+    "src-marriage-alexandre-1916"
+   ]
+  },
+  "died": null,
+  "summary": {
+   "en": "Born in Spain, daughter of João Ruy and Thereza Sanches. Married Alexandre Brayn on 9 Dec 1916, aged 17.",
+   "pt": "Natural de Espanha, filha de João Ruy e Thereza Sanches. Casou com Alexandre Brayn em 9/12/1916, com 17 anos."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-marriage-alexandre-1916"
+    ],
+    "en": "The marriage entry spells her surname “Ruy,” not “Ruiz.”",
+    "pt": "O assento de casamento escreve o sobrenome “Ruy”, não “Ruiz”."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "ozorio-bryan",
+  "name": "Ozorio Bryan",
+  "sex": "M",
+  "aka": [
+   "Ozorio Brian"
+  ],
+  "gen": 5,
+  "line": false,
+  "living": false,
+  "parents": [
+   "leonidas-bryan",
+   "anna-gabriela"
+  ],
+  "spouses": [],
+  "born": {
+   "date": "c. Dec 1892",
+   "place": "",
+   "seal": "doc",
+   "sources": [
+    "src-baptism-ozorio-1893"
+   ]
+  },
+  "died": null,
+  "summary": {
+   "en": "Son of Leonidas and Anna Gabriela. Baptized 15 Apr 1893 (entry no. 224), aged four months.",
+   "pt": "Filho de Leonidas e Anna Gabriela. Batizado em 15/4/1893 (assento nº 224), com quatro meses."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-baptism-ozorio-1893"
+    ],
+    "en": "Baptized 15 Apr 1893, entry no. 224, aged four months, son of Leonides M. Brian and Anna Gabriella Brian.",
+    "pt": "Batizado em 15/4/1893, assento nº 224, com quatro meses, filho de Leonides M. Brian e Anna Gabriella Brian."
+   }
+  ],
+  "photo": null
+ },
+ {
+  "id": "octavio-brayn",
+  "name": "Octávio Bryan (Brayn)",
+  "sex": "M",
+  "aka": [
+   "Otávio Braym",
+   "Octavio Blyn"
+  ],
+  "gen": 5,
+  "line": true,
+  "living": false,
+  "parents": [
+   "leonidas-bryan",
+   "anna-gabriela"
+  ],
+  "spouses": [
+   "maria-franco"
+  ],
+  "born": {
+   "date": "c. 1887–1890",
+   "place": "São Simão-SP",
+   "seal": "doc",
+   "sources": [
+    "src-marriage-saosimao-1916",
+    "src-death-octavio-1953"
+   ]
+  },
+  "died": {
+   "date": "15 Jun 1953",
+   "place": "Luiz Antônio-SP",
+   "seal": "doc",
+   "sources": [
+    "src-death-octavio-1953"
+   ]
+  },
+  "summary": {
+   "en": "Farmer in São Simão. The spelling of the surname drifts in his records: Brayn, Braym, Blyn, Braim.",
+   "pt": "Lavrador em São Simão. A grafia do sobrenome muda nos registros: Brayn, Braym, Blyn, Braim."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-marriage-saosimao-1916"
+    ],
+    "en": "Married Maria Franco de Camargo, São Simão, 21 Oct 1916.",
+    "pt": "Casou com Maria Franco de Camargo, São Simão, 21/10/1916."
+   },
+   {
+    "seal": "doc",
+    "sources": [
+     "src-death-octavio-1953"
+    ],
+    "en": "Died 15 Jun 1953 at Fazenda Santa Justina, Luiz Antônio.",
+    "pt": "Morreu em 15/6/1953 na Fazenda Santa Justina, Luiz Antônio."
+   }
+  ],
+  "photo": "assets/img/fotos/octavio-maria-franco.webp"
+ },
+ {
+  "id": "maria-franco",
+  "name": "Maria Franco de Camargo",
+  "sex": "F",
+  "aka": [
+   "Maria da Gironda"
+  ],
+  "gen": 5,
+  "line": false,
+  "living": false,
+  "parents": [],
+  "spouses": [
+   "octavio-brayn"
+  ],
+  "born": {
+   "date": "c. 1899–1900",
+   "place": "São Simão-SP",
+   "seal": "doc",
+   "sources": [
+    "src-marriage-saosimao-1916"
+   ]
+  },
+  "died": null,
+  "summary": {
+   "en": "Daughter of Pedro Franco de Camargo and Isoldina Franco de Oliveira.",
+   "pt": "Filha de Pedro Franco de Camargo e Isoldina Franco de Oliveira."
+  },
+  "facts": [
+   {
+    "seal": "doc",
+    "sources": [
+     "src-marriage-saosimao-1916"
+    ],
+    "en": "Parents named in the 1916 marriage.",
+    "pt": "Pais citados no casamento de 1916."
+   }
+  ],
+  "photo": "assets/img/fotos/octavio-maria-franco.webp"
+ },
+ {
+  "id": "leonildo-braym",
+  "name": "Leonildo Braym",
+  "sex": "M",
+  "gen": 6,
+  "line": true,
+  "living": false,
+  "parents": [
+   "octavio-brayn",
+   "maria-franco"
+  ],
+  "spouses": [
+   "maria-manhente"
+  ],
+  "born": {
+   "date": "c. 1923–1924",
+   "place": "",
+   "seal": "trad",
+   "sources": [
+    "src-family-memory"
+   ]
+  },
+  "died": {
+   "date": "1994",
+   "place": "",
+   "seal": "trad",
+   "sources": [
+    "src-family-memory"
+   ]
+  },
+  "summary": {
+   "en": "Daniel's grandfather. Family memory places him as the baby in the portrait of c. 1925–26.",
+   "pt": "Avô do Daniel. A família diz que ele é o bebê do retrato de c. 1925–26."
+  },
+  "facts": [
+   {
+    "seal": "trad",
+    "sources": [
+     "src-family-memory",
+     "src-photo-1924-caption"
+    ],
+    "en": "The baby of the portrait of c. 1925–26 (family memory).",
+    "pt": "O bebê do retrato de c. 1925–26 (memória da família)."
+   }
+  ],
+  "photo": "assets/img/fotos/leonildo-3x4.webp"
+ },
+ {
+  "id": "maria-manhente",
+  "name": "Maria Manhente",
+  "sex": "F",
+  "gen": 6,
+  "line": false,
+  "living": false,
+  "parents": [],
+  "spouses": [
+   "leonildo-braym"
+  ],
+  "born": null,
+  "died": null,
+  "summary": {
+   "en": "Wife of Leonildo (record still to be found).",
+   "pt": "Esposa do Leonildo (registro ainda a localizar)."
+  },
+  "facts": [],
+  "photo": "assets/img/fotos/maria-manhente-com-odair.webp"
+ },
+ {
+  "id": "helena-braym",
+  "name": "Helena Braym",
+  "sex": "F",
+  "gen": 7,
+  "line": true,
+  "living": true,
+  "parents": [
+   "leonildo-braym",
+   "maria-manhente"
+  ],
+  "spouses": [],
+  "born": null,
+  "died": null,
+  "summary": {
+   "en": "Living person: details kept private.",
+   "pt": "Pessoa viva: dados mantidos em privado."
+  },
+  "facts": [],
+  "photo": null
+ },
+ {
+  "id": "daniel-braym",
+  "name": "Daniel Braym",
+  "sex": "M",
+  "gen": 8,
+  "line": true,
+  "living": true,
+  "parents": [
+   "helena-braym"
+  ],
+  "spouses": [],
+  "born": null,
+  "died": null,
+  "summary": {
+   "en": "The narrator: the one writing the letter home.",
+   "pt": "O narrador: quem escreve a carta para casa."
+  },
+  "facts": [],
+  "photo": null
+ }
+]

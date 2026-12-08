@@ -1,0 +1,231 @@
+[
+ {
+  "id": "doc-heirs-1847",
+  "date": "1847-02-02",
+  "type": "deed",
+  "seal": "doc",
+  "sources": [
+   "src-edgecombe-heirs-1847"
+  ],
+  "people": [
+   "dempsey-bryan",
+   "william-d-bryan",
+   "mary-williams-lee"
+  ],
+  "image": "assets/img/docs/1847-02-02_acordo-herdeiros-Dempsey.webp",
+  "original": "genealogia-bryan/fontes/1847-02-02_Edgecombe-Deeds_pp286-287_acordo-herdeiros-Dempsey-Bryan.jpg",
+  "title": {
+   "en": "Agreement of Dempsey Bryan's heirs, 1847",
+   "pt": "Acordo dos herdeiros de Dempsey Bryan, 1847"
+  },
+  "desc": {
+   "en": "Edgecombe deed book, pp. 286–287. Names \"the children and legatees\" of Dempsey, first signature \"W. D. Bryan\". Direct proof that William D. was Dempsey's son.",
+   "pt": "Livro de escrituras de Edgecombe, pp. 286–287. Cita \"os filhos e legatários\" de Dempsey; a primeira assinatura é \"W. D. Bryan\". Prova direta de que William D. era filho de Dempsey."
+  }
+ },
+ {
+  "id": "doc-deeds-1837-1848",
+  "date": "1837-11-24",
+  "type": "deed",
+  "seal": "doc",
+  "sources": [
+   "src-edgecombe-heirs-1847"
+  ],
+  "people": [
+   "dempsey-bryan"
+  ],
+  "image": "assets/img/docs/1837-1848_escrituras-Dempsey-Hugh.webp",
+  "original": "genealogia-bryan/fontes/1837-1848_Edgecombe-Deeds_pp202-203_Dempsey-e-Hugh-B-Bryan.jpg",
+  "title": {
+   "en": "Land deeds of Dempsey and Hugh B. Bryan, 1837–1848",
+   "pt": "Escrituras de terras de Dempsey e Hugh B. Bryan, 1837–1848"
+  },
+  "desc": {
+   "en": "Edgecombe deed book, pp. 202–203, recorded May Term 1850.",
+   "pt": "Livro de escrituras de Edgecombe, pp. 202–203, registradas no May Term de 1850."
+  }
+ },
+ {
+  "id": "doc-csr-1862",
+  "date": "1862-06-27",
+  "type": "military",
+  "seal": "doc",
+  "sources": [
+   "src-csr-15thal"
+  ],
+  "people": [
+   "leonidas-bryan"
+  ],
+  "image": "assets/img/docs/1862-1863_CSR-ficha_Lee-M-Bryan.webp",
+  "original": "genealogia-bryan/1862-1863_CSR-ficha_Lee-E-M-Bryan_Cap-CoL-15thAla_vice-RH-Hill.jpg",
+  "title": {
+   "en": "Service card: Capt. Lee M. Bryan, Co. L, 15th Alabama",
+   "pt": "Ficha de serviço: Cap. Lee M. Bryan, Co. L, 15º Alabama"
+  },
+  "desc": {
+   "en": "Compiled service record card, 1862–1863 (front).",
+   "pt": "Ficha do registro de serviço, 1862–1863 (frente)."
+  }
+ },
+ {
+  "id": "doc-csr-1862-verso",
+  "date": "1863-03-28",
+  "type": "military",
+  "seal": "doc",
+  "sources": [
+   "src-csr-15thal",
+   "src-so75-1863"
+  ],
+  "people": [
+   "leonidas-bryan"
+  ],
+  "image": "assets/img/docs/1862-1863_CSR-ficha_Lee-M-Bryan_verso.webp",
+  "original": "genealogia-bryan/1862-1863_CSR-ficha_Lee-E-M-Bryan_verso.jpg",
+  "title": {
+   "en": "Service card (back) and resignation, 1863",
+   "pt": "Ficha de serviço (verso) e renúncia, 1863"
+  },
+  "desc": {
+   "en": "Back of the service card; resignation accepted 28 Mar 1863 (S.O. 75).",
+   "pt": "Verso da ficha; renúncia aceita em 28/3/1863 (S.O. 75)."
+  }
+ },
+ {
+  "id": "doc-iguape-1867",
+  "date": "1867-11-09",
+  "type": "census",
+  "seal": "strong",
+  "sources": [
+   "src-griggs-1982",
+   "src-petition-1867"
+  ],
+  "people": [
+   "leonidas-bryan"
+  ],
+  "image": null,
+  "original": null,
+  "title": {
+   "en": "\"L. M. Bryan\" in Brazil, 1867",
+   "pt": "\"L. M. Bryan\" no Brasil, 1867"
+  },
+  "desc": {
+   "en": "Colony census of Iguape and the settlers' petition. Identity with Leonidas: strong evidence, not yet proof.",
+   "pt": "Censo da colônia de Iguape e petição dos colonos. Identidade com Leonidas: provável, ainda não prova."
+  }
+ },
+ {
+  "id": "doc-marriage-1876",
+  "date": "1876-07-01",
+  "type": "marriage",
+  "seal": "doc",
+  "sources": [
+   "src-marriage-campinas-1876"
+  ],
+  "people": [
+   "leonidas-bryan",
+   "anna-gabriela"
+  ],
+  "image": null,
+  "original": null,
+  "title": {
+   "en": "Marriage of Leonidas and Anna Gabriela, Campinas, 1876",
+   "pt": "Casamento de Leonidas e Anna Gabriela, Campinas, 1876"
+  },
+  "desc": {
+   "en": "Matriz of Campinas. He is \"son of Guilherme Bryan and Margarida Bryan\". Image to be added.",
+   "pt": "Matriz de Campinas. Ele é \"filho de Guilherme Bryan e de Margarida Bryan\". Imagem a incluir."
+  }
+ },
+ {
+  "id": "doc-oficina-1909",
+  "date": "1900",
+  "type": "photo",
+  "seal": "trad",
+  "sources": [
+   "src-family-memory",
+   "src-ontem-oficina"
+  ],
+  "people": [
+   "guilherme-bryan-1877"
+  ],
+  "image": "assets/img/fotos/oficina-1909.webp",
+  "original": null,
+  "title": {
+   "en": "The workshop, early twentieth century",
+   "pt": "A oficina, início do século XX"
+  },
+  "desc": {
+   "en": "Guilherme and his sons at the workshop the family says came from Leonidas. A newspaper caption says “1909,” but that year is not confirmed.",
+   "pt": "Guilherme e os filhos na oficina que, segundo a família, veio do Leonidas. Uma legenda de jornal diz “1909”, mas o ano não está confirmado."
+  }
+ },
+ {
+  "id": "doc-marriage-1916",
+  "date": "1916-10-21",
+  "type": "marriage",
+  "seal": "doc",
+  "sources": [
+   "src-marriage-saosimao-1916"
+  ],
+  "people": [
+   "octavio-brayn",
+   "maria-franco"
+  ],
+  "image": null,
+  "original": null,
+  "title": {
+   "en": "Marriage of Octávio and Maria Franco, São Simão, 1916",
+   "pt": "Casamento de Octávio e Maria Franco, São Simão, 1916"
+  },
+  "desc": {
+   "en": "Civil and religious marriage the same day.",
+   "pt": "Casamento civil e religioso no mesmo dia."
+  }
+ },
+ {
+  "id": "doc-familia-1924",
+  "date": "1925",
+  "type": "photo",
+  "seal": "trad",
+  "sources": [
+   "src-photo-1924-caption",
+   "src-family-memory"
+  ],
+  "people": [
+   "anna-gabriela",
+   "leonildo-braym"
+  ],
+  "image": "assets/img/fotos/familia-1924.webp",
+  "original": null,
+  "title": {
+   "en": "“Família Brayn”, c. 1925–26",
+   "pt": "“Família Brayn”, c. 1925–26"
+  },
+  "desc": {
+   "en": "The matriarch Anna Gabriela with children, grandchildren and great-grandchildren. Dated c. 1925–26 by Daniel, from the age of Leonildo as a toddler. The identification of “Luisinho” in the photograph is uncertain.",
+   "pt": "A matriarca Anna Gabriela com filhos, netos e bisnetos. Datação c. 1925–26 do Daniel, pela idade do Leonildo de colo. A identificação do “Luisinho” na foto é incerta."
+  }
+ },
+ {
+  "id": "doc-death-1953",
+  "date": "1953-06-15",
+  "type": "death",
+  "seal": "doc",
+  "sources": [
+   "src-death-octavio-1953"
+  ],
+  "people": [
+   "octavio-brayn"
+  ],
+  "image": null,
+  "original": null,
+  "title": {
+   "en": "Death of Octávio, Luiz Antônio, 1953",
+   "pt": "Óbito de Octávio, Luiz Antônio, 1953"
+  },
+  "desc": {
+   "en": "Civil death record.",
+   "pt": "Registro civil de óbito."
+  }
+ }
+]

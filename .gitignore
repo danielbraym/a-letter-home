@@ -1,0 +1,9 @@
+previews/
+__pycache__/
+*.zip
+www/
+data-local/
+content-backup-*/
+*.bak-rachel*
+*.pyc
+.env

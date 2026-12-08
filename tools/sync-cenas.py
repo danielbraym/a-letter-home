@@ -1,30 +1,81 @@
 #!/usr/bin/env python3
-"""Copies Natasha's scene art into the site at web size and rebuilds assets/img/cenas/manifest.js.
-Usage: python3 tools/sync-cenas.py [source_dir]   (default /workspace/genealogia-bryan/site/cenas)
-Accepted names: cenaNN_{fundo,meio,figura,principal}.{jpg,jpeg,png,webp}, extra_*.jpg  (NN = 01..07)
-- jpg/opaque  -> 1920px wide .jpg (q82)      - png with transparency -> 1920px wide .webp (alpha)"""
-import sys, os, re, json
+"""Copies Natasha's scene art into the site as responsive WebP (828/1280/1920 w) and rebuilds
+assets/img/cenas/manifest.js.
+Usage: python3 tools/sync-cenas.py [source_dir]     (default /workspace/genealogia-bryan/site/cenas)
+Names: cenaNN_{fundo,meio,figura,principal}.{jpg,png,webp} (NN 01..07) and extra_*.jpg
+- A corrupt/truncated file is reported as a WARNING. If <source>/_work/LNN_<layer>.png exists it is used
+  instead (same colour grade as Natasha's final.py). Exit code 1 if any file was skipped with no fallback.
+- _work/ is otherwise ignored, except LNN_* layers that have no exported file yet (e.g. cena04_meio)."""
+import sys, os, re, json, glob
+import numpy as np
 from PIL import Image
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else "/workspace/genealogia-bryan/site/cenas"
+WORK = os.path.join(SRC, "_work")
 DST = os.path.join(SITE, "assets", "img", "cenas"); os.makedirs(DST, exist_ok=True)
-pat = re.compile(r"^((cena0[1-7])_(fundo|meio|figura|principal)|extra_[a-z0-9_-]+)\.(jpe?g|png|webp)$", re.I)
-man = {}
-for f in sorted(os.listdir(SRC)) if os.path.isdir(SRC) else []:
-    m = pat.match(f)
-    if not m: continue
-    key = os.path.splitext(f)[0].lower()
-    try:
-        im = Image.open(os.path.join(SRC, f)); im.load()
-    except Exception as e:
-        print(f"SKIP {f}: {e}"); continue
+WIDTHS = [828, 1280, 1920]
+pat = re.compile(r"^((cena0[1-7])_(fundo|meio|figura|principal)|extra_[a-z0-9_-]+|abertura_0[1-9]_[a-z0-9_-]+)\.(jpe?g|png|webp)$", re.I)
+
+def grade(rgb):  # identical to _work/final.py grade()
+    a = np.asarray(rgb).astype(np.float32)
+    l = (0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2])[..., None]
+    out = a * 0.88 + (l * np.array([1.07, 0.98, 0.84])) * 0.12
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8))
+
+def load(path):
+    im = Image.open(path); im.load(); return im
+
+def from_work(key):
+    m = re.match(r"cena(0[1-7])_(\w+)$", key)
+    if not m: return None
+    p = os.path.join(WORK, f"L{m.group(1)}_{m.group(2)}.png")
+    if not os.path.exists(p): return None
+    im = load(p).convert("RGBA"); rgb = grade(im.convert("RGB")); rgb.putalpha(im.getchannel("A"))
+    return rgb
+
+def export(key, im):
     alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
-    if im.width > 1920: im = im.resize((1920, round(im.height * 1920 / im.width)), Image.LANCZOS)
-    if alpha:
-        out = key + ".webp"; im.convert("RGBA").save(os.path.join(DST, out), "WEBP", quality=82, method=6)
-    else:
-        out = key + ".jpg"; im.convert("RGB").save(os.path.join(DST, out), "JPEG", quality=82, optimize=True, progressive=True)
-    man[key] = out
-    print(f"{f} -> {out} {os.path.getsize(os.path.join(DST, out))//1024} KB")
+    if key.startswith("abertura_"): alpha = False
+    if im.width < 1920:  # quality upscale fallback (no Real-ESRGAN on this box): LANCZOS + light unsharp
+        from PIL import ImageFilter
+        im = im.resize((1920, round(im.height * 1920 / im.width)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=1.6, percent=45, threshold=3))
+    im = im.convert("RGBA" if alpha else "RGB")
+    out = []
+    for w in WIDTHS:
+        r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS) if im.width != w else im
+        fn = f"{key}-{w}.webp"; r.save(os.path.join(DST, fn), "WEBP", quality=80, method=6); out.append(w)
+    return out
+
+for old in glob.glob(os.path.join(DST, "*")):
+    if not old.endswith("manifest.js"): os.remove(old)
+man, failed = {}, []
+files = sorted(os.listdir(SRC)) if os.path.isdir(SRC) else []
+keys = {}
+for f in files:
+    m = pat.match(f)
+    if m: keys[os.path.splitext(f)[0].lower()] = f
+# opening (abertura/) sub-folder: 3 crossfading full frames
+ABER = os.path.join(SRC, "abertura")
+for f in (sorted(os.listdir(ABER)) if os.path.isdir(ABER) else []):
+    if pat.match(f): keys[os.path.splitext(f)[0].lower()] = os.path.join("abertura", f)
+# layers that only exist in _work (never exported)
+for p in glob.glob(os.path.join(WORK, "L0[1-7]_*.png")):
+    n, layer = re.match(r"L(0[1-7])_(\w+)\.png", os.path.basename(p)).groups()
+    keys.setdefault(f"cena{n}_{layer}", None)
+for key in sorted(keys):
+    f = keys[key]; im = None
+    if f:
+        try: im = load(os.path.join(SRC, f))
+        except Exception as e:
+            print(f"WARNING: {f} is corrupt ({e})", file=sys.stderr)
+    if im is None:
+        im = from_work(key)
+        if im is not None: print(f"  using _work/ layer for {key}")
+        elif f: failed.append(f); print(f"WARNING: SKIPPED {f} (no _work fallback)", file=sys.stderr); continue
+        else: continue
+    man[key] = export(key, im)
+    print(f"{key}: {man[key]}  ({os.path.getsize(os.path.join(DST, key + '-1920.webp')) // 1024} KB @1920)")
 with open(os.path.join(DST, "manifest.js"), "w") as fh:
-    fh.write("/* generated by tools/sync-cenas.py — scene art present in this folder */\nwindow.ALH_CENAS = " + json.dumps(man, indent=1) + ";\n")
+    fh.write("/* generated by tools/sync-cenas.py — key: available widths of <key>-<w>.webp */\nwindow.ALH_CENAS = "
+             + json.dumps(man) + ";\n")
+if failed: print("ERROR: skipped " + ", ".join(failed), file=sys.stderr); sys.exit(1)

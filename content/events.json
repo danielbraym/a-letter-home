@@ -1,0 +1,212 @@
+[
+ {
+  "id": "ev-1809",
+  "date": "1809",
+  "place": {
+   "en": "Edgecombe Co., North Carolina",
+   "pt": "Edgecombe, Carolina do Norte"
+  },
+  "seal": "doc",
+  "sources": [
+   "src-smith-will-1809"
+  ],
+  "people": [
+   "smith-bryan"
+  ],
+  "en": "Smith Bryan writes his will, naming his son Dempsey.",
+  "pt": "Smith Bryan faz o testamento e cita o filho Dempsey."
+ },
+ {
+  "id": "ev-1835",
+  "date": "1835-08-11",
+  "place": {
+   "en": "Edgecombe Co., North Carolina",
+   "pt": "Edgecombe, Carolina do Norte"
+  },
+  "seal": "doc",
+  "sources": [
+   "src-marriage-bond-1835"
+  ],
+  "people": [
+   "william-d-bryan",
+   "margaret-benton"
+  ],
+  "en": "William D. Bryan and Margaret C. Benton: marriage bond.",
+  "pt": "William D. Bryan e Margaret C. Benton: bond de casamento."
+ },
+ {
+  "id": "ev-1847",
+  "date": "1847-01-19",
+  "place": {
+   "en": "Edgecombe Co., North Carolina",
+   "pt": "Edgecombe, Carolina do Norte"
+  },
+  "seal": "doc",
+  "sources": [
+   "src-edgecombe-heirs-1847"
+  ],
+  "people": [
+   "dempsey-bryan"
+  ],
+  "en": "Death of Dempsey Bryan; William D. is his executor.",
+  "pt": "Morre Dempsey Bryan; William D. é o testamenteiro."
+ },
+ {
+  "id": "ev-1862",
+  "date": "1862-06-27",
+  "place": {
+   "en": "Gaines' Mill, Virginia",
+   "pt": "Gaines' Mill, Virgínia"
+  },
+  "seal": "doc",
+  "sources": [
+   "src-csr-15thal"
+  ],
+  "people": [
+   "leonidas-bryan"
+  ],
+  "en": "Leonidas is wounded at Gaines' Mill.",
+  "pt": "Leonidas é ferido em Gaines' Mill."
+ },
+ {
+  "id": "ev-1863",
+  "date": "1863-03-28",
+  "place": {
+   "en": "Confederate Army",
+   "pt": "Exército Confederado"
+  },
+  "seal": "doc",
+  "sources": [
+   "src-so75-1863"
+  ],
+  "people": [
+   "leonidas-bryan"
+  ],
+  "en": "His resignation is accepted.",
+  "pt": "A renúncia dele é aceita."
+ },
+ {
+  "id": "ev-1867",
+  "date": "1867-11-09",
+  "place": {
+   "en": "Iguape, São Paulo",
+   "pt": "Iguape, São Paulo"
+  },
+  "seal": "strong",
+  "sources": [
+   "src-griggs-1982",
+   "src-petition-1867"
+  ],
+  "people": [
+   "leonidas-bryan"
+  ],
+  "en": "\"L. M. Bryan, 28\" appears in the American colony in Brazil.",
+  "pt": "\"L. M. Bryan, 28\" aparece na colônia americana no Brasil."
+ },
+ {
+  "id": "ev-1876",
+  "date": "1876-07-01",
+  "place": {
+   "en": "Campinas, São Paulo",
+   "pt": "Campinas, São Paulo"
+  },
+  "seal": "doc",
+  "sources": [
+   "src-marriage-campinas-1876"
+  ],
+  "people": [
+   "leonidas-bryan",
+   "anna-gabriela"
+  ],
+  "en": "Leonidas marries Anna Gabriela de Souza Campos.",
+  "pt": "Leonidas casa com Anna Gabriela de Souza Campos."
+ },
+ {
+  "id": "ev-1909",
+  "date": "1900",
+  "place": {
+   "en": "São Paulo state",
+   "pt": "Interior de São Paulo"
+  },
+  "seal": "trad",
+  "sources": [
+   "src-family-memory"
+  ],
+  "people": [
+   "guilherme-bryan-1877"
+  ],
+  "en": "In the early twentieth century, Guilherme and his sons were photographed at the workshop.",
+  "pt": "No início do século XX, Guilherme e os filhos foram fotografados na oficina."
+ },
+ {
+  "id": "ev-1916",
+  "date": "1916-10-21",
+  "place": {
+   "en": "São Simão, São Paulo",
+   "pt": "São Simão, São Paulo"
+  },
+  "seal": "doc",
+  "sources": [
+   "src-marriage-saosimao-1916"
+  ],
+  "people": [
+   "octavio-brayn",
+   "maria-franco"
+  ],
+  "en": "Octávio marries Maria Franco de Camargo.",
+  "pt": "Octávio casa com Maria Franco de Camargo."
+ },
+ {
+  "id": "ev-1924",
+  "date": "1925",
+  "place": {
+   "en": "São Paulo state",
+   "pt": "Interior de São Paulo"
+  },
+  "seal": "trad",
+  "sources": [
+   "src-photo-1924-caption",
+   "src-family-memory"
+  ],
+  "people": [
+   "anna-gabriela",
+   "leonildo-braym"
+  ],
+  "en": "Around 1925–26: the family portrait around the matriarch (dated by Daniel from Leonildo’s age). The identification of “Luisinho” in the photograph is uncertain.",
+  "pt": "Por volta de 1925–26: o retrato da família em volta da matriarca (datação do Daniel pela idade do Leonildo). A identificação do “Luisinho” na foto é incerta."
+ },
+ {
+  "id": "ev-1953",
+  "date": "1953-06-15",
+  "place": {
+   "en": "Luiz Antônio, São Paulo",
+   "pt": "Luiz Antônio, São Paulo"
+  },
+  "seal": "doc",
+  "sources": [
+   "src-death-octavio-1953"
+  ],
+  "people": [
+   "octavio-brayn"
+  ],
+  "en": "Death of Octávio.",
+  "pt": "Morre Octávio."
+ },
+ {
+  "id": "ev-1876-abjure",
+  "date": "1876-06-27",
+  "place": {
+   "en": "Campinas, São Paulo",
+   "pt": "Campinas, São Paulo"
+  },
+  "seal": "doc",
+  "sources": [
+   "src-abjuration-1876"
+  ],
+  "people": [
+   "leonidas-bryan"
+  ],
+  "en": "Leonidas abjures and professes the Catholic faith at the Matriz of Campinas (fols. 29v–30).",
+  "pt": "Leonidas faz abjuração e profissão da fé católica na Matriz de Campinas (fls. 29v–30)."
+ }
+]

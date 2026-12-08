@@ -1,0 +1,163 @@
+"""A Letter Home · tests (stdlib unittest).   python3 -m unittest discover -s tests -v"""
+import json, re, subprocess, sys, time, unittest, urllib.request, urllib.error, socket, html.parser, xml.etree.ElementTree as ET
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent; WWW = ROOT / "www"
+sys.path.insert(0, str(ROOT / "tools")); from validate import validate
+
+class Links(html.parser.HTMLParser):
+    def __init__(self): super().__init__(); self.refs = []; self.robots = None; self.ids = set()
+    def handle_starttag(self, tag, a):
+        a = dict(a)
+        if "id" in a: self.ids.add(a["id"])
+        for k in ("href", "src"):
+            if a.get(k) and not (tag == "link" and a.get("rel") in ("canonical", "alternate")) and not (tag == "use"): self.refs.append(a[k])
+        if tag == "meta" and a.get("name") == "robots": self.robots = a.get("content")
+
+def build():
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "build.py")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+class T1Content(unittest.TestCase):
+    def test_integrity(self): self.assertEqual(validate(), [])
+    def test_bridge_is_strong_not_doc(self):
+        seals = json.loads((ROOT / "content/seals.json").read_text()); self.assertEqual(seals["petition"]["level"], "strong")
+    def test_placeholders_are_marked(self):
+        for s in json.loads((ROOT / "content/sources.json").read_text()):
+            if s["status"] == "placeholder": self.assertIn("PLACEHOLDER", s["citation"])
+    def test_no_unproven_titles(self):
+        for p in json.loads((ROOT / "content/people.json").read_text()): self.assertNotRegex(p["name"], r"^Dr\.?\s", p["id"])
+    def test_photo_captions_sealed(self):
+        h = (ROOT / "index.html").read_text(encoding="utf-8")
+        for k, sid in (("cap.leonidas", "photo03"), ("cap.oval", "photo03"), ("cap.couple", "photo03"),
+                       ("cap.family03", "photo03"), ("mini.p1", "photo03"), ("mini.p2", "photo03"),
+                       ("cap.1924", "baby1924"), ("cap.workshop", "workshop")):
+            self.assertRegex(h, r'data-i18n="%s"></span><em>.*data-seals="%s"' % (re.escape(k), sid), k)
+        self.assertNotIn("legend__seals", h)
+        self.assertIn("foot.know", h)
+
+    def test_one_mark_per_home_paragraph(self):
+        home = json.loads((ROOT / "content/home.json").read_text(encoding="utf-8"))
+        tok = re.compile(r"\[\[seal:(doc|strong|trad):([a-z0-9]+)\]\]")
+        for lang in ("en", "pt"):
+            for k, v in home[lang].items():
+                found = tok.findall(v)
+                if not found: continue
+                self.assertEqual(len(found), len(set(found)), k)  # no duplicates
+                self.assertRegex(v, r"(?:\[\[seal:(?:doc|strong|trad):[a-z0-9]+\]\])+$", k)
+    def test_living_people_private(self):
+        for p in json.loads((ROOT / "content/people.json").read_text()):
+            if p["living"]: self.assertFalse(p.get("born") or p.get("died"), p["id"])
+
+class T2Build(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls): build(); cls.pages = sorted(WWW.rglob("*.html"))
+    def test_page_count_and_languages(self):
+        en = [p for p in self.pages if not str(p.relative_to(WWW)).startswith("pt/") and p.name == "index.html" and p.parent != WWW]
+        pt = [p for p in self.pages if str(p.relative_to(WWW)).startswith("pt/") and p.parent != WWW / "pt"]
+        self.assertEqual(len(en), len(pt)); self.assertGreaterEqual(len(en), 20)
+    def test_noindex_everywhere(self):
+        site = json.loads((ROOT / "content/site.json").read_text())
+        if not site["noindex"]: self.skipTest("launched")
+        for p in self.pages:
+            L = Links(); L.feed(p.read_text(encoding="utf-8")); self.assertIsNotNone(L.robots, p); self.assertIn("noindex", L.robots, p)
+        self.assertIn("Disallow: /", (WWW / "robots.txt").read_text())
+        self.assertIn("noindex", (WWW / "_headers").read_text())
+    def test_internal_links_resolve(self):
+        bad = []
+        for p in self.pages:
+            L = Links(); L.feed(p.read_text(encoding="utf-8"))
+            for ref in L.refs:
+                if re.match(r"^(https?:|mailto:|data:|#|javascript:)", ref): continue
+                path = ref.split("#")[0].split("?")[0]
+                if not path: continue
+                t = (WWW / path.lstrip("/")).resolve() if path.startswith("/") else (p.parent / path).resolve()
+                if t.is_dir(): t = t / "index.html"
+                if not t.exists(): bad.append("%s -> %s" % (p.relative_to(WWW), ref))
+        self.assertEqual(bad, [])
+    def test_no_raw_tokens_and_seals_have_sources(self):
+        for p in self.pages:
+            s = p.read_text(encoding="utf-8"); self.assertNotIn("[[seal:", s, p)
+            for m in re.finditer(r'<button type="button" class="src-mark[^>]*>', s):
+                tag = m.group(0)
+                self.assertTrue("data-src=\"src-" in tag or "data-seals=\"" in tag, (p, tag))
+        # generated story: at most one source mark per paragraph
+        for rel in ("the-story/index.html", "pt/the-story/index.html"):
+            html = (WWW / rel).read_text(encoding="utf-8")
+            for para in re.findall(r"<p\b[^>]*>(.*?)</p>", html, re.S):
+                self.assertLessEqual(para.count("class=\"src-mark"), 1, rel)
+    def test_sitemap(self):
+        root = ET.parse(WWW / "sitemap.xml").getroot(); locs = [u[0].text for u in root]
+        self.assertIn("https://aletterhomegen.com/pt/family-tree/", locs); self.assertEqual(len(locs), len(set(locs)))
+    def test_generated_seals_link_sources(self):
+        js = (ROOT / "js/content.js").read_text(encoding="utf-8")
+        data = json.loads(re.search(r"window.ALH_SEALS = (\{.*?\});\n", js, re.S).group(1))
+        for k, v in data.items(): self.assertTrue(v["src"], k); self.assertIn(v["level"], ("doc", "strong", "trad"))
+    def test_gedcom(self):
+        g = (WWW / "data/tree.ged").read_text(encoding="utf-8")
+        self.assertTrue(g.startswith("0 HEAD") and g.rstrip().endswith("0 TRLR"))
+        self.assertIn("1 NAME Living /Braym/", g); self.assertNotIn("Daniel", g)
+    def test_home_routes(self):
+        s = (WWW / "index.html").read_text(encoding="utf-8")
+        for r in re.findall(r'data-route="([^"]+)"', s):
+            self.assertTrue((WWW / r / "index.html").exists(), r); self.assertTrue((WWW / "pt" / r / "index.html").exists(), r)
+
+class T3Server(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        s = socket.socket(); s.bind(("127.0.0.1", 0)); cls.port = s.getsockname()[1]; s.close()
+        cls.msgs = ROOT / "data-local/messages.jsonl"; cls.before = cls.msgs.read_text() if cls.msgs.exists() else None
+        cls.proc = subprocess.Popen([sys.executable, str(ROOT / "tools/serve.py"), "--port", str(cls.port)], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        for _ in range(50):
+            try: urllib.request.urlopen("http://127.0.0.1:%d/" % cls.port, timeout=1); break
+            except Exception: time.sleep(.2)
+    @classmethod
+    def tearDownClass(cls):
+        cls.proc.terminate(); cls.proc.wait()
+        if cls.before is None and cls.msgs.exists(): cls.msgs.unlink()
+        elif cls.before is not None: cls.msgs.write_text(cls.before)
+    def post(self, data):
+        req = urllib.request.Request("http://127.0.0.1:%d/api/contact" % self.port, data=urllib.parse.urlencode(data).encode(), method="POST")
+        try: return urllib.request.urlopen(req, timeout=5).status
+        except urllib.error.HTTPError as e: return e.code
+    def test_pages_served(self):
+        for path in ("/", "/pt/family-tree/", "/ancestors/leonidas-bryan/", "/documents/", "/robots.txt", "/admin/"):
+            self.assertEqual(urllib.request.urlopen("http://127.0.0.1:%d%s" % (self.port, path), timeout=5).status, 200, path)
+    def test_contact(self):
+        import urllib.parse
+        ok = {"form-name": "contact", "name": "Teste", "email": "teste@example.com", "message": "Olá", "consent": "on"}
+        self.assertEqual(self.post(ok), 200)
+        self.assertEqual(self.post({**ok, "email": "nope"}), 400)
+        self.assertEqual(self.post({**ok, "bot-field": "x"}), 400)
+        self.assertEqual(self.post({k: v for k, v in ok.items() if k != "consent"}), 400)
+        self.assertIn("teste@example.com", self.msgs.read_text())
+
+class T4V13(unittest.TestCase):
+    """v1.3: Rachel's round-2 corrections + imagined-scene illustration."""
+    @classmethod
+    def setUpClass(cls): build()
+    def test_abjuration_age_is_36(self):
+        txt = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "content").glob("*.json"))
+        self.assertNotRegex(txt, r"\b33 (anos|years)")
+        self.assertRegex(txt, r"36 (anos|years|, which)|age as 36")
+        self.assertIn("trinta e seis", (ROOT / "content/sources.json").read_text(encoding="utf-8"))
+    def test_pinheiro_not_witness_and_1887_homonym_unlinked(self):
+        for src in json.loads((ROOT / "content/sources.json").read_text(encoding="utf-8")):
+            if src["id"] == "src-abjuration-1876": self.assertNotIn("Pinheiro", json.dumps(src, ensure_ascii=False))
+        site = "".join(p.read_text(encoding="utf-8") for p in WWW.rglob("*.html"))
+        self.assertNotIn("Pinheiro", site); self.assertNotIn("1878", site)
+    def test_illustration_present_credited_and_not_a_photo(self):
+        il = json.loads((ROOT / "content/illustrations.json").read_text(encoding="utf-8"))["moinho"]
+        self.assertTrue((ROOT / il["image"]).stat().st_size < 400_000)
+        for lang, pre, credit in (("en", "", "Illustration \u2014 imagined scene"), ("pt", "pt/", "Ilustra\u00e7\u00e3o \u2014 cena imaginada")):
+            for route in ("the-story", "ancestors/leonidas-bryan", "ancestors/guilherme-bryan-1877"):
+                h = (WWW / (pre + route) / "index.html").read_text(encoding="utf-8")
+                fig = re.search(r'<figure class="illus">.*?</figure>', h, re.S)
+                self.assertTrue(fig, route); fig = fig.group(0)
+                self.assertIn(credit, fig); self.assertIn(il["alt"][lang].replace("\u2014", "\u2014"), fig.replace("&#x27;", "'"))
+                self.assertEqual(fig.count("<button"), 1)
+                self.assertIn("src-mark--trad", fig)
+    def test_galvao_not_added_as_fact(self):
+        self.assertNotIn("Galv\u00e3o", "".join(p.read_text(encoding="utf-8") for p in (ROOT / "content").glob("people.json")))
+
+import urllib.parse  # noqa
+if __name__ == "__main__": unittest.main()

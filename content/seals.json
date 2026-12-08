@@ -1,0 +1,92 @@
+{
+ "_doc": "Home seals (window.ALH_SEALS). level: doc | strong | trad. sources -> ids in sources.json. Citations filled by Rachel on 01/12/2026 (see /workspace/genealogia-bryan/site/fontes-selos-v1.md); “[a completar: …]” marks data still missing.",
+ "dempsey": {
+  "level": "doc",
+  "sources": [
+   "src-edgecombe-heirs-1847",
+   "src-equity-1847",
+   "src-bullock-1904"
+  ],
+  "en": "Dempsey Bryan died on January 19, 1847, in Edgecombe County, North Carolina, as recorded in his heirs' agreement of February 2, 1847. His birth year, c. 1774 (September 4, 1774, in family tradition), comes from a 1904 family compilation and is not yet documented.",
+  "pt": "Dempsey Bryan morreu em 19 de janeiro de 1847, em Edgecombe, Carolina do Norte, como registra o acordo dos herdeiros de 2/2/1847. O ano de nascimento, c. 1774 (4/9/1774 na tradição), vem de uma compilação familiar de 1904 e ainda não tem documento."
+ },
+ "william": {
+  "level": "doc",
+  "sources": [
+   "src-edgecombe-heirs-1847",
+   "src-marriage-bond-1835",
+   "src-census-1850-russell",
+   "src-census-1860-pike",
+   "src-pardon-1865"
+  ],
+  "en": "William D. Bryan was Dempsey's son: he signs “W. D. Bryan” among the children and legatees in the 1847 agreement. He married Margaret C. Benton in Edgecombe in 1835 and was in Alabama by 1850, in Russell County. In 1860 he lived at Perote, Pike County. On August 25, 1865, aged 51, he described himself as a planter of Perote and former Confederate postmaster of the village when he applied for a special pardon.",
+  "pt": "William D. Bryan era filho de Dempsey: assina “W. D. Bryan” entre os filhos e legatários no acordo de 1847. Casou em Edgecombe em 1835 com Margaret C. Benton e já estava no Alabama em 1850, no condado de Russell. Em 1860 vivia em Perote, condado de Pike. Em 25/8/1865, aos 51 anos, declarou-se fazendeiro (planter) de Perote e ex-agente postal confederado da vila ao pedir perdão especial."
+ },
+ "service": {
+  "level": "doc",
+  "sources": [
+   "src-csr-15thal",
+   "src-so75-1863",
+   "src-oates-1905",
+   "src-cutler-roster"
+  ],
+  "en": "Leonidas M. Bryan (“Lee M. Bryan” in the rosters), of Perote, was elected first lieutenant of Company L (“Pike Sharpshooters”), 15th Alabama Infantry, and promoted to captain on March 1, 1863. He was severely wounded at Gaines' Mill (First Cold Harbor) on June 27, 1862. His resignation was accepted by Special Orders No. 75 of March 28, 1863.",
+  "pt": "Leonidas M. Bryan (“Lee M. Bryan” nas listas), de Perote, foi eleito primeiro-tenente da Companhia L (“Pike Sharpshooters”) do 15º Alabama e promovido a capitão em 1º/3/1863. Foi gravemente ferido em Gaines' Mill (1ª Cold Harbor), em 27/6/1862. A renúncia foi aceita pela Special Orders nº 75, de 28/3/1863."
+ },
+ "petition": {
+  "level": "strong",
+  "sources": [
+   "src-petition-1867",
+   "src-griggs-1982",
+   "src-oates-1905",
+   "src-marriage-campinas-1876"
+  ],
+  "en": "An “L. M. Bryan” signs, with J. C. Cobb, N. B. McAlpine and other Rio São Lourenço settlers (Iguape), the petition against handing the colony over to G. S. Barnsley; William Bowen enclosed it with his letter of November 9, 1867, to the provincial president. In the colony census of the same date, “L. M. Bryan,” 28, lives with the Cobb family. That he is the Leonidas of Perote is not yet proven. In favor: his age (born c. 1839, like the “Leonadas,” 10, of 1850), the initials, the 1876 marriage of a Leonidas “son of Guilherme and Margarida Bryan,” and Oates (1905), who says the captain lived in the Empire of Brazil.",
+  "pt": "Um “L. M. Bryan” assina, com J. C. Cobb, N. B. McAlpine e outros colonos do Rio São Lourenço (Iguape), a petição contra a entrega da colônia a G. S. Barnsley; William Bowen a anexou à carta de 9/11/1867 ao presidente da província. No censo da colônia da mesma data, “L. M. Bryan”, 28 anos, vive com a família Cobb. Que ele seja o Leonidas de Perote ainda não está provado. A favor: a idade (nascido c. 1839, como o “Leonadas” de 10 anos em 1850), as iniciais, o casamento de 1876 de um Leonidas “filho de Guilherme e Margarida Bryan” e Oates (1905), que diz que o capitão vivia no Império do Brasil."
+ },
+ "marriage": {
+  "level": "doc",
+  "sources": [
+   "src-marriage-campinas-1876",
+   "src-curia-2004"
+  ],
+  "en": "The marriage entry of 1 July 1876, at the Matriz of Campinas, names the groom “Leonides Mac' Donne Bryan,” a native of the United States, son of Guilherme Bryan and Margarida Bryan, and the bride “Dona Anna Gabriela de Campos,” daughter of Vicente de Souza Campos and Maria Joaquina de Campos. A Corrigendum in the margin, dated Campinas, 30 October 1956, corrects “Bryam” to “Bryan.”",
+  "pt": "O assento de casamento de 1º/7/1876, na Matriz de Campinas, registra o noivo como “Leonides Mac' Donne Bryan”, natural dos Estados Unidos, filho de Guilherme Bryan e Margarida Bryan, e a noiva como “Dona Anna Gabriela de Campos”, filha de Vicente de Souza Campos e Maria Joaquina de Campos. Um Corrigendum na margem, datado de Campinas, 30 de outubro de 1956, corrige “Bryam” para “Bryan”."
+ },
+ "separadeiras": {
+  "level": "trad",
+  "sources": [
+   "src-family-memory",
+   "src-ontem-separadeiras"
+  ],
+  "en": "The family remembers Leonidas inventing coffee-processing machines, the “separadeiras.” An undated newspaper clipping (“Ontem”) also names him among the designers of these machines.",
+  "pt": "A família lembra do Leonidas inventando máquinas de beneficiar café, as separadeiras. Um recorte de jornal sem data (“Ontem”) também o cita entre os idealizadores dessas máquinas."
+ },
+ "baby1924": {
+  "level": "trad",
+  "sources": [
+   "src-family-memory",
+   "src-photo-1924-caption",
+   "src-marriage-saosimao-1916"
+  ],
+  "en": "The family identifies the baby on the left as Leonildo, my grandfather, and dates the portrait to about 1925–26, when he would have been a toddler (Daniel’s dating). The identification of “Luisinho” in the same photograph is uncertain (it conflicts with that date). The line Octávio → Leonildo → Helena → Daniel comes from family memory; Octávio as the son of Leonidas and Anna Gabriela is documented. The seal turns green when the birth certificates of Leonildo and Helena arrive.",
+  "pt": "A família identifica o bebê à esquerda como o Leonildo, meu avô, e data o retrato de cerca de 1925–26, quando ele estaria de colo (datação do Daniel). A identificação do “Luisinho” na mesma foto é incerta (conflita com essa data). A linha Octávio → Leonildo → Helena → Daniel vem da memória da família; Octávio como filho de Leonidas e Anna Gabriela é documentado. O selo fica verde quando chegarem as certidões de nascimento do Leonildo e da Helena."
+ },
+ "photo03": {
+  "level": "trad",
+  "sources": [
+   "src-family-memory"
+  ],
+  "en": "The people in the family portraits (Leonidas, the boy Octávio, Octávio and Maria Franco, Leonildo, Maria Manhente and her son Odair) were identified by Daniel Braym, from family memory. The images are artistic restorations or compositions based on originals in the family collection.",
+  "pt": "As pessoas dos retratos de família (Leonidas, o menino Octávio, Octávio e Maria Franco, Leonildo, Maria Manhente e o filho Odair) foram identificadas por Daniel Braym, pela memória da família. As imagens são restaurações ou composições artísticas feitas a partir de originais do acervo da família."
+ },
+ "workshop": {
+  "level": "trad",
+  "sources": [
+   "src-family-memory",
+   "src-ontem-oficina"
+  ],
+  "en": "According to the family, the workshop of Guilherme and his sons was inherited from Leonidas.",
+  "pt": "Segundo a família, a oficina do Guilherme e dos filhos foi herdada do Leonidas."
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "_doc": "Imagined-scene illustrations. Always shown with a visible, discreet credit; never as a real photograph. Source: genealogia-bryan/site/cenas/leonidas-guilherme-moinho/LEIA-ME.md (approved by Daniel, 3 Dec 2026).",
+ "moinho": {
+  "image": "assets/img/ilustracoes/leonidas-guilherme-moinho-1600.webp",
+  "thumb": "assets/img/ilustracoes/leonidas-guilherme-moinho-800.webp",
+  "width": 1600,
+  "height": 900,
+  "seal": "separadeiras",
+  "people": [
+   "leonidas-bryan",
+   "guilherme-bryan-1877"
+  ],
+  "chapter": "s5",
+  "alt": {
+   "en": "Sepia illustration of an imagined scene, c. 1890: Leonidas, about 50, rests a hand on the back of his teenage son Guilherme, who tightens a bolt on the gears of a coffee-processing machine while three small siblings watch, on a coffee estate in São Paulo.",
+   "pt": "Ilustração em sépia de uma cena imaginada, por volta de 1890: Leonidas, de uns 50 anos, com a mão nas costas do filho adolescente Guilherme, que aperta um parafuso nas engrenagens de uma máquina de beneficiar café, enquanto três irmãos pequenos observam, numa fazenda de café paulista."
+  },
+  "caption": {
+   "en": "According to family tradition, Leonidas was an inventor of coffee machines.",
+   "pt": "Segundo a tradição da família, Leonidas era inventor de máquinas de café."
+  },
+  "credit": {
+   "en": "Illustration — imagined scene",
+   "pt": "Ilustração — cena imaginada"
+  }
+ }
+}

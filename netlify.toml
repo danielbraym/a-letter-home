@@ -1,0 +1,4 @@
+# Reference config (NOT deployed). Only if Daniel chooses Netlify (free tier; Netlify Forms picks up data-netlify forms).
+[build]
+  command = "python3 tools/build.py"
+  publish = "www"

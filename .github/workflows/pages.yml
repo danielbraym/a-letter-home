@@ -1,0 +1,42 @@
+name: Build, test and deploy to GitHub Pages
+# The site is static: tools/build.py (Python stdlib only) turns content/*.json into www/.
+# Pages serves it at https://<owner>.github.io/<repo>/ (a sub-path), so ALH_BASE_URL sets canonical/sitemap/404 paths.
+# Internal links and assets are relative. noindex/robots Disallow stay ON until launch (content/site.json).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      ALH_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate content and run tests
+        run: |
+          python3 tools/validate.py
+          python3 -m unittest discover -s tests -v
+      - name: Build for the Pages sub-path
+        run: python3 tools/build.py
+      - name: Crawl the built site under the sub-path (links, assets, 404)
+        run: python3 tools/check_subpath.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+      - id: deployment
+        uses: actions/deploy-pages@v4

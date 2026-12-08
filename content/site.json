@@ -1,0 +1,12 @@
+{
+  "name": "A Letter Home",
+  "domain": "aletterhomegen.com",
+  "base_url": "https://aletterhomegen.com",
+  "noindex": true,
+  "_noindex_note": "Keep true until launch (Daniel decides). The build writes robots meta + robots.txt Disallow while true.",
+  "contact_email": "PLACEHOLDER@aletterhomegen.com",
+  "_contact_note": "PLACEHOLDER: the domain is not registered yet. Daniel picks the real address.",
+  "form_endpoint": "",
+  "_form_note": "Empty = local/dev fallback (POST /api/contact on tools/serve.py, or mailto). Set to a Formspree URL, or leave empty and deploy on Netlify (data-netlify form) / Cloudflare Pages (functions/api/contact.js).",
+  "languages": ["en", "pt"]
+}

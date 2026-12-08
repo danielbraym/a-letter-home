@@ -7,10 +7,15 @@
 <meta name="description" content="A Letter Home: the Bryan family's story, from Edgecombe County and Alabama to Campinas, Brazil, told as a letter by Daniel Braym.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1a1511">
+<meta property="og:title" content="A Letter Home">
+<meta property="og:description" content="The Bryan family, from Alabama to Brazil.">
+<meta property="og:image" content="assets/img/og-image.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/v3.css">
 <script>/* language + motion flags before paint */
 (function(){var q=new URLSearchParams(location.search).get('lang');var s=null;try{s=localStorage.getItem('alh-lang')}catch(e){}
 var l=(q==='pt'||q==='en')?q:(s||'en');document.documentElement.lang=l==='pt'?'pt-BR':'en';document.documentElement.dataset.lang=l;
@@ -27,10 +32,10 @@ document.documentElement.classList.add('js');})();</script>
     <span class="brand__name">A Letter Home</span>
   </a>
   <nav class="top__nav" aria-label="Main">
-    <a href="#" data-i18n="nav.story">The Story</a>
-    <a href="#" data-i18n="nav.tree">Family Tree</a>
-    <a href="#" data-i18n="nav.docs">Documents</a>
-    <a href="#" data-i18n="nav.services">Services</a>
+    <a href="the-story/" data-route="the-story" data-i18n="nav.story">The Story</a>
+    <a href="family-tree/" data-route="family-tree" data-i18n="nav.tree">Family Tree</a>
+    <a href="documents/" data-route="documents" data-i18n="nav.docs">Documents</a>
+    <a href="services/" data-route="services" data-i18n="nav.services">Services</a>
   </nav>
   <div class="top__tools">
     <div class="lang" role="group" aria-label="Language">
@@ -44,15 +49,15 @@ document.documentElement.classList.add('js');})();</script>
   <div class="drawer__paper">
     <button class="drawer__close" type="button" data-i18n-aria="nav.close" aria-label="Close">×</button>
     <ol class="drawer__list">
-      <li><a href="#" data-i18n="nav.all.story">The Story</a></li>
-      <li><a href="#" data-i18n="nav.all.tree">Family Tree</a></li>
-      <li><a href="#" data-i18n="nav.all.ancestors">Ancestors</a></li>
-      <li><a href="#" data-i18n="nav.all.docs">Documents &amp; Research</a></li>
-      <li><a href="#" data-i18n="nav.all.timeline">Timeline &amp; Map</a></li>
-      <li><a href="#" data-i18n="nav.all.stories">Family Stories</a></li>
-      <li><a href="#" data-i18n="nav.all.bryan">Are you a Bryan?</a></li>
-      <li><a href="#" data-i18n="nav.all.services">Services</a></li>
-      <li><a href="#" data-i18n="nav.all.about">About &amp; method</a></li>
+      <li><a href="the-story/" data-route="the-story" data-i18n="nav.all.story">The Story</a></li>
+      <li><a href="family-tree/" data-route="family-tree" data-i18n="nav.all.tree">Family Tree</a></li>
+      <li><a href="ancestors/" data-route="ancestors" data-i18n="nav.all.ancestors">Ancestors</a></li>
+      <li><a href="documents/" data-route="documents" data-i18n="nav.all.docs">Documents &amp; Research</a></li>
+      <li><a href="timeline/" data-route="timeline" data-i18n="nav.all.timeline">Timeline &amp; Map</a></li>
+      <li><a href="family-stories/" data-route="family-stories" data-i18n="nav.all.stories">Family Stories</a></li>
+      <li><a href="are-you-a-bryan/" data-route="are-you-a-bryan" data-i18n="nav.all.bryan">Are you a Bryan?</a></li>
+      <li><a href="services/" data-route="services" data-i18n="nav.all.services">Services</a></li>
+      <li><a href="about/" data-route="about" data-i18n="nav.all.about">About &amp; method</a></li>
     </ol>
     <p class="drawer__sig">aletterhomegen.com</p>
   </div>
@@ -66,12 +71,16 @@ document.documentElement.classList.add('js');})();</script>
 <!-- Each scene: 3 image layers (fundo = slow back, meio = middle, figura = front).
      src = placeholder SVG; data-art = Natasha's file key. JS swaps in assets/img/cenas/<key>.* when listed in manifest.js -->
 
-<!-- ============ 1 · OPENING ============ -->
-<section class="scene scene--dark" id="s1" data-scene="01" style="--len:230">
+<!-- ============ 1 · OPENING (v3): three frames crossfade — cold table → light on, the narrator writes → newspapers ============ -->
+<section class="scene scene--dark scene--open" id="s1" data-scene="01" style="--len:280">
   <div class="stage">
-    <img class="layer layer--fundo"  src="assets/img/placeholders/cena01_fundo.svg"  data-art="cena01_fundo"  alt="" aria-hidden="true">
-    <img class="layer layer--meio"   src="assets/img/placeholders/cena01_meio.svg"   data-art="cena01_meio"   alt="" aria-hidden="true">
-    <img class="layer layer--figura" src="assets/img/placeholders/cena01_figura.svg" data-art="cena01_figura" alt="" aria-hidden="true">
+    <p class="sr-only" data-i18n="s1.alt"></p>
+    <div class="kb" aria-hidden="true">
+      <img class="frame frame--1" data-frame="abertura_01_mesa" alt="">
+      <img class="frame frame--2" data-frame="abertura_02_escrevendo" alt="">
+      <img class="frame frame--3" data-frame="abertura_03_jornal" alt="">
+    </div>
+    <div class="dust" aria-hidden="true"><i></i><i></i></div>
     <div class="veil"></div>
 
     <div class="hero">
@@ -81,34 +90,22 @@ document.documentElement.classList.add('js');})();</script>
       <a class="hero__start" href="#s1-letter"><span data-i18n="s1.start">Begin reading</span> <span aria-hidden="true">↓</span></a>
     </div>
 
-    <div class="envelope" aria-hidden="true">
-      <div class="envelope__back"></div>
-      <div class="envelope__paper"></div>
-      <div class="envelope__front"></div>
-      <div class="envelope__flap"></div>
-      <svg class="envelope__wax" viewBox="0 0 40 40"><use href="#wax"/></svg>
-      <p class="envelope__addr"><span data-i18n="env.to"></span><span class="envelope__from" data-i18n="env.from"></span></p>
-    </div>
-
-    <article class="letter letter--center letter--open" id="s1-letter" tabindex="-1">
+    <article class="letter letter--open" id="s1-letter" tabindex="-1">
       <p class="letter__body letter__body--lead" data-i18n-html="s1.body"></p>
       <p class="letter__hook" data-i18n="s1.hook"></p>
-      <div class="legend">
-        <span class="legend__seals"><span class="seal seal--doc seal--static"></span><span class="seal seal--strong seal--static"></span><span class="seal seal--trad seal--static"></span></span>
-        <span data-i18n="legend"></span>
-      </div>
-      <a class="cta" href="#"><span data-i18n="s1.cta">Read the full story</span><i aria-hidden="true">→</i></a>
+      <a class="cta" href="the-story/" data-route="the-story"><span data-i18n="s1.cta">Read the full story</span><i aria-hidden="true">→</i></a>
     </article>
-    <p class="ph-note" data-i18n="ph.note">Scene art in progress</p>
+    <p class="ph-note credit"></p>
   </div>
 </section>
 
 <!-- ============ 2 · NORTH CAROLINA ============ -->
-<section class="scene scene--paper" id="s2" data-scene="02" style="--len:170">
+<section class="scene scene--paper side-beat" id="s2" data-scene="02" style="--len:170">
   <div class="stage">
-    <img class="layer layer--fundo"  src="assets/img/placeholders/cena02_fundo.svg"  data-art="cena02_fundo"  alt="" aria-hidden="true">
-    <img class="layer layer--meio"   src="assets/img/placeholders/cena02_meio.svg"   data-art="cena02_meio"   alt="" aria-hidden="true">
-    <img class="layer layer--figura" src="assets/img/placeholders/cena02_figura.svg" data-art="cena02_figura" alt="" aria-hidden="true">
+    <p class="sr-only" data-i18n="s2.alt"></p>
+    <img class="layer layer--fundo" data-ph="assets/img/placeholders/cena02_fundo.svg"  data-art="cena02_fundo"  alt="" aria-hidden="true">
+    <img class="layer layer--meio" data-ph="assets/img/placeholders/cena02_meio.svg"   data-art="cena02_meio"   alt="" aria-hidden="true">
+    <img class="layer layer--figura" data-ph="assets/img/placeholders/cena02_figura.svg" data-art="cena02_figura" alt="" aria-hidden="true">
     <div class="veil"></div>
     <div class="grid">
       <article class="letter letter--left reveal">
@@ -117,9 +114,9 @@ document.documentElement.classList.add('js');})();</script>
         <p class="letter__year" data-i18n="s2.year"></p>
         <p class="letter__body" data-i18n-html="s2.body"></p>
         <p class="letter__hook" data-i18n="s2.hook"></p>
-        <a class="cta" href="#"><span data-i18n="s2.cta"></span><i aria-hidden="true">→</i></a>
+        <a class="cta" href="family-tree/" data-route="family-tree"><span data-i18n="s2.cta"></span><i aria-hidden="true">→</i></a>
       </article>
-      <div class="artifacts art-hide reveal reveal--late">
+      <div class="artifacts reveal reveal--late">
         <figure class="tree-card" aria-hidden="true">
           <span class="tree-card__n tree-card__n--1">Dempsey Bryan<small>1774–1847</small></span>
           <span class="tree-card__line"></span>
@@ -129,19 +126,20 @@ document.documentElement.classList.add('js');})();</script>
         </figure>
       </div>
     </div>
-    <p class="ph-note" data-i18n="ph.note"></p>
+    <p class="ph-note credit"></p>
   </div>
 </section>
 
 <!-- ============ 3 · ALABAMA & THE WAR ============ -->
-<section class="scene scene--map" id="s3" data-scene="03" style="--len:170">
+<section class="scene scene--map two-beats" id="s3" data-scene="03" style="--len:170">
   <div class="stage">
-    <img class="layer layer--fundo"  src="assets/img/placeholders/cena03_fundo.svg"  data-art="cena03_fundo"  alt="" aria-hidden="true">
-    <img class="layer layer--meio"   src="assets/img/placeholders/cena03_meio.svg"   data-art="cena03_meio"   alt="" aria-hidden="true">
-    <img class="layer layer--figura" src="assets/img/placeholders/cena03_figura.svg" data-art="cena03_figura" alt="" aria-hidden="true">
+    <p class="sr-only" data-i18n="s3.alt"></p>
+    <img class="layer layer--fundo" data-ph="assets/img/placeholders/cena03_fundo.svg"  data-art="cena03_fundo"  alt="" aria-hidden="true">
+    <img class="layer layer--meio" data-ph="assets/img/placeholders/cena03_meio.svg"   data-art="cena03_meio"   alt="" aria-hidden="true">
+    <img class="layer layer--figura" data-ph="assets/img/placeholders/cena03_figura.svg" data-art="cena03_figura" alt="" aria-hidden="true">
     <div class="veil"></div>
     <div class="grid">
-      <div class="artifacts art-hide reveal reveal--late">
+      <div class="artifacts reveal reveal--late">
         <div class="record" aria-hidden="false">
           <p class="record__head" data-i18n="s3.card.head"></p>
           <p class="record__unit" data-i18n="s3.card.unit"></p>
@@ -152,8 +150,8 @@ document.documentElement.classList.add('js');})();</script>
           <span class="record__stamp">15 AL</span>
         </div>
         <figure class="photo photo--portrait photo--tilt-r standin">
-          <img src="assets/img/fotos/leonidas-rosto.jpg" alt="Leonidas Bryan" loading="lazy" width="825" height="1100">
-          <figcaption><span data-i18n="cap.leonidas"></span><em data-i18n="credit.restore"></em></figcaption>
+          <img src="assets/img/fotos/leonidas-rosto.webp" alt="Leonidas Bryan" loading="lazy" width="825" height="1100">
+          <figcaption><span data-i18n="cap.leonidas"></span><em><span data-i18n="credit.restore"></span> · <button type="button" class="src-mark src-mark--credit" data-seals="photo03" data-level="trad" data-i18n="src.mark" data-i18n-aria="src.mark.aria" aria-haspopup="dialog" aria-expanded="false" aria-label="See source">Source</button></em></figcaption>
         </figure>
       </div>
       <article class="letter letter--right reveal">
@@ -163,21 +161,21 @@ document.documentElement.classList.add('js');})();</script>
         <p class="letter__body" data-i18n-html="s3.body"></p>
         <p class="letter__hook" data-i18n="s3.hook"></p>
         <div class="cta-row">
-          <a class="cta" href="#"><span data-i18n="s3.cta"></span><i aria-hidden="true">→</i></a>
-          <a class="cta cta--quiet" href="#"><span data-i18n="s3.cta2"></span><i aria-hidden="true">→</i></a>
+          <a class="cta" href="documents/" data-route="documents"><span data-i18n="s3.cta"></span><i aria-hidden="true">→</i></a>
+          <a class="cta cta--quiet" href="ancestors/leonidas-bryan/" data-route="ancestors/leonidas-bryan"><span data-i18n="s3.cta2"></span><i aria-hidden="true">→</i></a>
         </div>
       </article>
     </div>
-    <p class="ph-note" data-i18n="ph.note"></p>
+    <p class="ph-note credit"></p>
   </div>
 </section>
 
 <!-- ============ 4 · THE CROSSING (longest pause) ============ -->
 <section class="scene scene--dark" id="s4" data-scene="04" style="--len:290">
   <div class="stage">
-    <img class="layer layer--fundo"  src="assets/img/placeholders/cena04_fundo.svg"  data-art="cena04_fundo"  alt="" aria-hidden="true">
-    <img class="layer layer--meio"   src="assets/img/placeholders/cena04_meio.svg"   data-art="cena04_meio"   alt="" aria-hidden="true">
-    <svg class="ship standin" viewBox="0 0 320 240" aria-hidden="true">
+    <p class="sr-only" data-i18n="s4.alt"></p>
+    <img class="layer layer--fundo" data-ph="assets/img/placeholders/cena04_fundo.svg"  data-art="cena04_fundo"  alt="" aria-hidden="true">
+    <svg class="ship" viewBox="0 0 320 240" aria-hidden="true">
       <g fill="#120f0d">
         <path d="M20 170 L300 170 L270 205 L50 205 Z"/>
         <rect x="96" y="40" width="5" height="132"/><rect x="176" y="22" width="6" height="150"/><rect x="246" y="58" width="4" height="114"/>
@@ -186,7 +184,8 @@ document.documentElement.classList.add('js');})();</script>
         <path d="M300 170 L320 150" stroke="#120f0d" stroke-width="3"/>
       </g>
     </svg>
-    <img class="layer layer--figura" src="assets/img/placeholders/cena04_figura.svg" data-art="cena04_figura" alt="" aria-hidden="true">
+    <img class="layer layer--meio" data-ph="assets/img/placeholders/cena04_meio.svg"   data-art="cena04_meio"   alt="" aria-hidden="true">
+    <img class="layer layer--figura" data-ph="assets/img/placeholders/cena04_figura.svg" data-art="cena04_figura" alt="" aria-hidden="true">
     <div class="veil"></div>
     <div class="grid">
       <article class="letter letter--left letter--turn reveal">
@@ -195,9 +194,9 @@ document.documentElement.classList.add('js');})();</script>
         <p class="letter__year" data-i18n="s4.year"></p>
         <p class="letter__body" data-i18n-html="s4.body"></p>
         <p class="letter__hook" data-i18n="s4.hook"></p>
-        <a class="cta" href="#"><span data-i18n="s4.cta"></span><i aria-hidden="true">→</i></a>
+        <a class="cta" href="timeline/" data-route="timeline"><span data-i18n="s4.cta"></span><i aria-hidden="true">→</i></a>
       </article>
-      <div class="artifacts art-hide reveal reveal--late">
+      <div class="artifacts artifacts--route reveal reveal--late">
         <figure class="route" aria-hidden="true">
           <svg viewBox="0 0 400 420">
             <path class="route__coast" d="M40 30 C 70 60, 60 110, 110 120 S 150 160, 140 190"/>
@@ -211,19 +210,20 @@ document.documentElement.classList.add('js');})();</script>
         </figure>
       </div>
     </div>
-    <p class="ph-note" data-i18n="ph.note"></p>
+    <p class="ph-note credit"></p>
   </div>
 </section>
 
 <!-- ============ 5 · CAMPINAS 1876 ============ -->
-<section class="scene scene--paper" id="s5" data-scene="05" style="--len:210">
+<section class="scene scene--paper two-beats" id="s5" data-scene="05" style="--len:210">
   <div class="stage">
-    <img class="layer layer--fundo"  src="assets/img/placeholders/cena05_fundo.svg"  data-art="cena05_fundo"  alt="" aria-hidden="true">
-    <img class="layer layer--meio"   src="assets/img/placeholders/cena05_meio.svg"   data-art="cena05_meio"   alt="" aria-hidden="true">
-    <img class="layer layer--figura" src="assets/img/placeholders/cena05_figura.svg" data-art="cena05_figura" alt="" aria-hidden="true">
+    <p class="sr-only" data-i18n="s5.alt"></p>
+    <img class="layer layer--fundo" data-ph="assets/img/placeholders/cena05_fundo.svg"  data-art="cena05_fundo"  alt="" aria-hidden="true">
+    <img class="layer layer--meio" data-ph="assets/img/placeholders/cena05_meio.svg"   data-art="cena05_meio"   alt="" aria-hidden="true">
+    <img class="layer layer--figura" data-ph="assets/img/placeholders/cena05_figura.svg" data-art="cena05_figura" alt="" aria-hidden="true">
     <div class="veil"></div>
     <div class="grid">
-      <div class="artifacts art-hide reveal reveal--late">
+      <div class="artifacts reveal reveal--late">
         <div class="registry">
           <p class="registry__head" data-i18n="s5.reg.head"></p>
           <p class="registry__line" data-i18n="s5.reg.line"></p>
@@ -232,12 +232,8 @@ document.documentElement.classList.add('js');})();</script>
           <span class="registry__margin" data-i18n="s5.reg.margin">Bryan</span>
         </div>
         <figure class="photo photo--portrait photo--tilt-l standin">
-          <img src="assets/img/fotos/leonidas-familia.jpg" alt="" loading="lazy" width="825" height="1100" data-i18n-alt="cap.family03">
-          <figcaption><span data-i18n="cap.family03"></span><button class="seal seal--trad" data-seal="photo03" data-level="trad" type="button"></button><em data-i18n="credit.restore"></em></figcaption>
-        </figure>
-        <figure class="photo photo--wide photo--tilt-r standin">
-          <img src="assets/img/fotos/oficina-1909.jpg" alt="" loading="lazy" width="1100" height="619" data-i18n-alt="cap.workshop">
-          <figcaption><span data-i18n="cap.workshop"></span><button class="seal seal--trad" data-seal="workshop" data-level="trad" type="button"></button><em data-i18n="credit.restore"></em></figcaption>
+          <img src="assets/img/fotos/leonidas-familia.webp" alt="" loading="lazy" width="825" height="1100" data-i18n-alt="cap.family03">
+          <figcaption><span data-i18n="cap.family03"></span><em><span data-i18n="credit.restore"></span> · <button type="button" class="src-mark src-mark--credit" data-seals="photo03" data-level="trad" data-i18n="src.mark" data-i18n-aria="src.mark.aria" aria-haspopup="dialog" aria-expanded="false" aria-label="See source">Source</button></em></figcaption>
         </figure>
       </div>
       <article class="letter letter--right reveal">
@@ -246,19 +242,43 @@ document.documentElement.classList.add('js');})();</script>
         <p class="letter__year" data-i18n="s5.year"></p>
         <p class="letter__body" data-i18n-html="s5.body"></p>
         <p class="letter__hook" data-i18n="s5.hook"></p>
-        <a class="cta" href="#"><span data-i18n="s5.cta"></span><i aria-hidden="true">→</i></a>
+        <button class="cta" type="button" data-open-seal="marriage"><span data-i18n="s5.cta"></span><i aria-hidden="true">→</i></button>
       </article>
     </div>
-    <p class="ph-note" data-i18n="ph.note"></p>
+    <p class="ph-note credit"></p>
+  </div>
+</section>
+
+<!-- ============ V½ · BRIDGE: THE WORKSHOP, early 20th century (not in the I–VII rail) ============ -->
+<section class="scene scene--dark scene--bridge" id="s5b" data-scene="extra" style="--len:130">
+  <div class="stage">
+    <p class="sr-only" data-i18n="s5b.alt"></p>
+    <img class="layer layer--fundo" data-art="extra_oficina_principal" data-ph="assets/img/placeholders/cena06_fundo.svg" alt="" aria-hidden="true">
+    <div class="veil"></div>
+    <div class="grid">
+      <article class="letter letter--band reveal">
+        <h2 class="letter__title"><span class="letter__num">V½</span><span data-i18n="s5b.title"></span></h2>
+        <p class="letter__year" data-i18n="s5b.year"></p>
+        <p class="letter__body" data-i18n-html="s5b.body"></p>
+      </article>
+      <div class="artifacts reveal reveal--late">
+        <figure class="photo photo--wide photo--tilt-r">
+          <img src="assets/img/fotos/oficina-1909.webp" alt="" loading="lazy" decoding="async" width="1100" height="619" data-i18n-alt="cap.workshop">
+          <figcaption><span data-i18n="cap.workshop"></span><em><span data-i18n="credit.restore"></span> · <button type="button" class="src-mark src-mark--credit" data-seals="workshop" data-level="trad" data-i18n="src.mark" data-i18n-aria="src.mark.aria" aria-haspopup="dialog" aria-expanded="false" aria-label="See source">Source</button></em></figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="ph-note credit"></p>
   </div>
 </section>
 
 <!-- ============ 6 · FROM BRYAN TO BRAYM ============ -->
-<section class="scene scene--gold" id="s6" data-scene="06" style="--len:230">
+<section class="scene scene--gold late-letter" id="s6" data-scene="06" style="--len:230">
   <div class="stage">
-    <img class="layer layer--fundo"  src="assets/img/placeholders/cena06_fundo.svg"  data-art="cena06_fundo"  alt="" aria-hidden="true">
-    <img class="layer layer--meio"   src="assets/img/placeholders/cena06_meio.svg"   data-art="cena06_meio"   alt="" aria-hidden="true">
-    <img class="layer layer--figura" src="assets/img/placeholders/cena06_figura.svg" data-art="cena06_figura" alt="" aria-hidden="true">
+    <p class="sr-only" data-i18n="s6.alt"></p>
+    <img class="layer layer--fundo" data-ph="assets/img/placeholders/cena06_fundo.svg"  data-art="cena06_fundo"  alt="" aria-hidden="true">
+    <img class="layer layer--meio" data-ph="assets/img/placeholders/cena06_meio.svg"   data-art="cena06_meio"   alt="" aria-hidden="true">
+    <img class="layer layer--figura" data-ph="assets/img/placeholders/cena06_figura.svg" data-art="cena06_figura" alt="" aria-hidden="true">
     <div class="veil"></div>
     <div class="morph" aria-hidden="true">
       <span class="morph__w is-on">Bryan</span><span class="morph__w">Bryam</span><span class="morph__w">Brayn</span><span class="morph__w">Braym</span>
@@ -270,36 +290,37 @@ document.documentElement.classList.add('js');})();</script>
         <p class="letter__year" data-i18n="s6.year"></p>
         <p class="letter__body" data-i18n-html="s6.body"></p>
         <ol class="thread" aria-label="Leonidas, Octávio, Leonildo, Helena, Daniel">
-          <li>Leonidas</li><li>Octávio</li><li>Leonildo</li><li>Helena</li><li>Daniel</li>
+          <li>Leonidas</li><li>Octávio</li><li><button type="button" class="thread__btn" aria-expanded="false" aria-controls="mini" data-i18n-aria="thread.more">Leonildo</button></li><li>Helena</li><li>Daniel</li>
         </ol>
         <p class="letter__hook" data-i18n="s6.hook"></p>
-        <a class="cta" href="#"><span data-i18n="s6.cta"></span><i aria-hidden="true">→</i></a>
+        <a class="cta" href="family-stories/" data-route="family-stories"><span data-i18n="s6.cta"></span><i aria-hidden="true">→</i></a>
       </article>
-      <div class="artifacts artifacts--album art-hide reveal reveal--late">
+      <div class="artifacts artifacts--album reveal reveal--late">
         <figure class="photo photo--wide photo--main photo--glow standin">
-          <img src="assets/img/fotos/familia-1924.jpg" alt="" loading="lazy" width="1100" height="825" data-i18n-alt="cap.1924">
-          <figcaption><span data-i18n="cap.1924"></span><button class="seal seal--trad" data-seal="baby1924" data-level="trad" type="button"></button><em data-i18n="credit.restore"></em></figcaption>
+          <img src="assets/img/fotos/familia-1924.webp" alt="" loading="lazy" width="1100" height="825" data-i18n-alt="cap.1924">
+          <figcaption><span data-i18n="cap.1924"></span><em><span data-i18n="credit.restore"></span> · <button type="button" class="src-mark src-mark--credit" data-seals="baby1924" data-level="trad" data-i18n="src.mark" data-i18n-aria="src.mark.aria" aria-haspopup="dialog" aria-expanded="false" aria-label="See source">Source</button></em></figcaption>
         </figure>
         <figure class="photo photo--oval photo--tilt-l standin">
-          <img src="assets/img/fotos/octavio-maria-franco.jpg" alt="" loading="lazy" width="1100" height="619" data-i18n-alt="cap.oval">
-          <figcaption><span data-i18n="cap.oval"></span><em data-i18n="credit.restore"></em></figcaption>
+          <img src="assets/img/fotos/octavio-maria-franco.webp" alt="" loading="lazy" width="1100" height="619" data-i18n-alt="cap.oval">
+          <figcaption><span data-i18n="cap.oval"></span><em><span data-i18n="credit.restore"></span> · <button type="button" class="src-mark src-mark--credit" data-seals="photo03" data-level="trad" data-i18n="src.mark" data-i18n-aria="src.mark.aria" aria-haspopup="dialog" aria-expanded="false" aria-label="See source">Source</button></em></figcaption>
         </figure>
         <figure class="photo photo--portrait photo--small photo--tilt-r standin">
-          <img src="assets/img/fotos/leonildo-e-maria.jpg" alt="" loading="lazy" width="825" height="1100" data-i18n-alt="cap.couple">
-          <figcaption><span data-i18n="cap.couple"></span><em data-i18n="credit.compose"></em></figcaption>
+          <img src="assets/img/fotos/leonildo-e-maria.webp" alt="" loading="lazy" width="825" height="1100" data-i18n-alt="cap.couple">
+          <figcaption><span data-i18n="cap.couple"></span><em><span data-i18n="credit.compose"></span> · <button type="button" class="src-mark src-mark--credit" data-seals="photo03" data-level="trad" data-i18n="src.mark" data-i18n-aria="src.mark.aria" aria-haspopup="dialog" aria-expanded="false" aria-label="See source">Source</button></em></figcaption>
         </figure>
       </div>
     </div>
-    <p class="ph-note" data-i18n="ph.note"></p>
+    <p class="ph-note credit"></p>
   </div>
 </section>
 
 <!-- ============ 7 · CLOSING ============ -->
-<section class="scene scene--light" id="s7" data-scene="07" style="--len:150">
+<section class="scene scene--light" id="s7" data-scene="07" style="--len:200">
   <div class="stage">
-    <img class="layer layer--fundo"  src="assets/img/placeholders/cena07_fundo.svg"  data-art="cena07_fundo"  alt="" aria-hidden="true">
-    <img class="layer layer--meio"   src="assets/img/placeholders/cena07_meio.svg"   data-art="cena07_meio"   alt="" aria-hidden="true">
-    <img class="layer layer--figura" src="assets/img/placeholders/cena07_figura.svg" data-art="cena07_figura" alt="" aria-hidden="true">
+    <p class="sr-only" data-i18n="s7.alt"></p>
+    <img class="layer layer--fundo" data-ph="assets/img/placeholders/cena07_fundo.svg"  data-art="cena07_fundo"  alt="" aria-hidden="true">
+    <img class="layer layer--meio" data-ph="assets/img/placeholders/cena07_meio.svg"   data-art="cena07_meio"   alt="" aria-hidden="true">
+    <img class="layer layer--figura" data-ph="assets/img/placeholders/cena07_figura.svg" data-art="cena07_figura" alt="" aria-hidden="true">
     <div class="veil"></div>
     <div class="fused" aria-hidden="true"><span>Bryan</span><span>Bryam</span><span>Brayn</span><span>Braym</span></div>
     <div class="closing reveal">
@@ -307,22 +328,22 @@ document.documentElement.classList.add('js');})();</script>
       <p class="closing__sign"><span data-i18n="s7.sign.pre"></span><span class="closing__name">Daniel Braym</span><span data-i18n="s7.sign.place"></span></p>
       <p class="closing__line" data-i18n="s7.line"></p>
       <div class="doors">
-        <a class="door" href="#">
+        <a class="door" href="are-you-a-bryan/" data-route="are-you-a-bryan">
           <span class="door__k" data-i18n="s7.door1.k"></span>
           <span class="door__t" data-i18n="s7.door1.t"></span>
           <span class="door__d" data-i18n="s7.door1.d"></span>
           <span class="door__go" aria-hidden="true">→</span>
         </a>
-        <a class="door door--dark" href="#">
+        <a class="door door--dark" href="services/" data-route="services">
           <span class="door__k" data-i18n="s7.door2.k"></span>
           <span class="door__t" data-i18n="s7.door2.t"></span>
           <span class="door__d" data-i18n="s7.door2.d"></span>
           <span class="door__go" aria-hidden="true">→</span>
         </a>
       </div>
-      <a class="cta cta--quiet cta--center" href="#"><span data-i18n="s7.cta.timeline"></span><i aria-hidden="true">→</i></a>
+      <a class="cta cta--quiet cta--center" href="timeline/" data-route="timeline"><span data-i18n="s7.cta.timeline"></span><i aria-hidden="true">→</i></a>
     </div>
-    <p class="ph-note" data-i18n="ph.note"></p>
+    <p class="ph-note credit"></p>
   </div>
 </section>
 </main>
@@ -331,9 +352,10 @@ document.documentElement.classList.add('js');})();</script>
   <div class="foot__in">
     <a class="brand brand--foot" href="#s1"><svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><use href="#wax"/></svg><span class="brand__name">A Letter Home</span></a>
     <nav class="foot__nav" aria-label="Footer">
-      <a href="#" data-i18n="foot.about"></a><a href="#" data-i18n="foot.contact"></a><a href="#" data-i18n="foot.social"></a>
+      <a href="about/" data-route="about" data-i18n="foot.about"></a><a href="contact/" data-route="contact" data-i18n="foot.contact"></a><a href="#" data-i18n="foot.social"></a>
     </nav>
     <p class="foot__note" data-i18n="foot.note"></p>
+    <p class="foot__know"><a href="documents/" data-route="documents" data-i18n="foot.know">How we know</a></p>
     <p class="foot__preview" data-i18n="foot.preview"></p>
   </div>
 </footer>
@@ -341,11 +363,22 @@ document.documentElement.classList.add('js');})();</script>
 <!-- seal popover -->
 <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-title" hidden>
   <button class="pop__close" type="button" aria-label="Close">×</button>
+  <div class="pop__scroll">
   <p class="pop__title" id="pop-title"></p>
   <p class="pop__level"><span class="seal seal--static"></span><strong></strong><span class="pop__desc"></span></p>
   <p class="pop__fact"></p>
-  <p class="pop__src"><b></b> <span></span></p>
-  <a class="pop__more" href="#"></a>
+  <div class="pop__src"><b></b><ul class="pop__srcs"></ul></div>
+  <a class="pop__more" href="documents/" data-route="documents"></a>
+  </div>
+</div>
+
+<div class="mini pop" id="mini" role="dialog" aria-labelledby="mini-title" hidden>
+  <button class="pop__close" type="button" data-i18n-aria="pop.close" aria-label="Close">×</button>
+  <p class="pop__title" id="mini-title" data-i18n="mini.title"></p>
+  <div class="mini__photos">
+    <figure><img src="assets/img/fotos/leonildo-3x4.webp" alt="" loading="lazy" decoding="async" data-i18n-alt="mini.p1"><figcaption><span data-i18n="mini.p1"></span><em><span data-i18n="credit.restore"></span> · <button type="button" class="src-mark src-mark--credit" data-seals="photo03" data-level="trad" data-i18n="src.mark" data-i18n-aria="src.mark.aria" aria-haspopup="dialog" aria-expanded="false" aria-label="See source">Source</button></em></figcaption></figure>
+    <figure><img src="assets/img/fotos/maria-manhente-com-odair.webp" alt="" loading="lazy" decoding="async" data-i18n-alt="mini.p2"><figcaption><span data-i18n="mini.p2"></span><em><span data-i18n="credit.restore"></span> · <button type="button" class="src-mark src-mark--credit" data-seals="photo03" data-level="trad" data-i18n="src.mark" data-i18n-aria="src.mark.aria" aria-haspopup="dialog" aria-expanded="false" aria-label="See source">Source</button></em></figcaption></figure>
+  </div>
 </div>
 
 <!-- shared wax-seal symbol -->
