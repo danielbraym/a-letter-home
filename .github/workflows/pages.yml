@@ -19,8 +19,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    env:
-      ALH_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,6 +29,8 @@ jobs:
           python3 tools/validate.py
           python3 -m unittest discover -s tests -v
       - name: Build for the Pages sub-path
+        env:
+          ALH_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: python3 tools/build.py
       - name: Crawl the built site under the sub-path (links, assets, 404)
         run: python3 tools/check_subpath.py
