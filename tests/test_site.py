@@ -285,22 +285,27 @@ class T7Cunhados(unittest.TestCase):
             self.assertIn("<strong>Leonidas, 20 anos, lavrador</strong>" if pre else "<strong>", a)
             self.assertIn("<em>", a)
             marks = re.findall(r'class="src-mark src-mark--(\w+)"', a)
-            self.assertEqual(marks.count("doc"), 22); self.assertEqual(marks.count("strong"), 7); self.assertEqual(marks.count("trad"), 0)
+            self.assertEqual(marks.count("doc"), 27); self.assertEqual(marks.count("strong"), 9); self.assertEqual(marks.count("trad"), 0)
     def test_document_figures_labelled(self):
         for pre, obit in (("pt/", "recorte de jornal, título e data a identificar"), ("", "newspaper clipping, title and date to be identified")):
             a = self.art(self.rd(pre + "letters/tres-cunhados-e-uma-guerra/index.html"))
             figs = re.findall(r'<figure class="docfig.*?</figure>', a, flags=re.S)
-            self.assertEqual(len(figs), 3)
+            self.assertEqual(len(figs), 5)
             for f in figs: self.assertIn("docfig__credit", f)
-            self.assertIn("casamento-nicholson-bryan-bullock-1870-p47.webp", figs[0])
-            self.assertIn(obit, figs[1])
+            self.assertIn("censo-1860-perote-bryan-hill.webp", figs[0])
+            self.assertIn("casamento-nicholson-bryan-bullock-1870-p47.webp", figs[1])
+            self.assertIn("jornal-savannah-morning-news-1902-carraker.webp", figs[4])
+            self.assertIn(obit, figs[2])
             for img in ("obituario-margaret-nicholson-completo.webp", "obituario-margaret-nicholson-nota-curta.webp"):
                 self.assertIn(img, a); self.assertTrue((WWW / "assets/img/cartas" / img).exists())
-    def test_sources_box_lists_f1_to_f18(self):
+    def test_sources_box_lists_f1_to_f31(self):
+        boxes = {}
         for pre in ("pt/", ""):
             h = self.rd(pre + "letters/tres-cunhados-e-uma-guerra/index.html")
             box = h[h.index('<section class="sources"'):]
-            for n in range(1, 19): self.assertIn("[F%d]" % n, box)
+            nums = re.findall(r"\[F(\d+)\]", box)
+            self.assertEqual(nums, [str(n) for n in range(1, 32) if n != 19])   # numbering skips F19 in the source texts
+            boxes[pre] = nums
             self.assertIn('class="src-plain"', box)
             self.assertRegex(box, r'<a href="https://archive.org/details/wpafilesbullock01"')
     def test_listing_card(self):
@@ -319,4 +324,13 @@ class T7Cunhados(unittest.TestCase):
             self.assertIn('data-level="secondary"', card)
             self.assertIn(lab, card); self.assertIn(title, card)
             self.assertNotIn("src-mark", card)
+    def test_new_section_and_savannah_source(self):
+        for pre, sec in (("pt/", "O que veio depois"), ("", "What came after")):
+            a = self.art(self.rd(pre + "letters/tres-cunhados-e-uma-guerra/index.html"))
+            self.assertIn("<h2>%s</h2>" % sec, a)
+            self.assertIn('href="https://gahistoricnewspapers.galileo.usg.edu/lccn/sn89053684/1902-04-01/ed-1/seq-5/"', a)
+        for pre in ("pt/", ""):
+            h = self.rd(pre + "documents/index.html")
+            verso = re.search(r'<article class="dcard"[^>]*id="doc-csr-1862-verso">.*?</article>', h, flags=re.S).group(0)
+            self.assertIn('data-level="doc"', verso)
 

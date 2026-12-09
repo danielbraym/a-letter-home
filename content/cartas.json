@@ -147,8 +147,8 @@
   },
   "obituario-completo": {
    "src": "assets/img/cartas/obituario-margaret-nicholson-completo.webp",
-   "w": 900,
-   "h": 2267,
+   "w": 800,
+   "h": 2015,
    "tipo": "recorte",
    "pos": "50% 0%",
    "alt": {
@@ -176,6 +176,28 @@
    "alt": {
     "pt": "Metade superior da página 47 do livro de casamentos do condado de Bullock, Alabama: licença, certificado e fiança de P. W. Nicholson e Miss M. E. Bryan, janeiro de 1870.",
     "en": "Upper half of page 47 of the Bullock County, Alabama, marriage book: the license, certificate and bond of P. W. Nicholson and Miss M. E. Bryan, January 1870."
+   }
+  },
+  "censo-1860-perote": {
+   "src": "assets/img/cartas/censo-1860-perote-bryan-hill.webp",
+   "w": 1200,
+   "h": 1247,
+   "tipo": "censo",
+   "pos": "50% 50%",
+   "alt": {
+    "pt": "Censo Federal dos EUA de 1860, Pike Co., Alabama, Eastern Division, P.O. Perote: linhas das famílias de Wm D. Bryan (1274/1292) e de Robert Hill (1293).",
+    "en": "1860 U.S. Census, Pike Co., Alabama, Eastern Division, P.O. Perote: rows of the households of Wm D. Bryan (1274/1292) and Robert Hill (1293)."
+   }
+  },
+  "jornal-savannah-1902": {
+   "src": "assets/img/cartas/jornal-savannah-morning-news-1902-carraker.webp",
+   "w": 714,
+   "h": 600,
+   "tipo": "recorte",
+   "pos": "50% 50%",
+   "alt": {
+    "pt": "Recorte do Savannah Morning News de 1º de abril de 1902, página 5, seção “OBITUARY.”, nota “Mrs. Carraker, Talbotton, Ga.”",
+    "en": "Clipping from the Savannah Morning News, April 1, 1902, page 5, “OBITUARY.” section, item “Mrs. Carraker, Talbotton, Ga.”"
    }
   }
  },
@@ -211,6 +233,10 @@
   "recorte-largo": {
    "en": "Newspaper clipping",
    "pt": "Recorte de jornal"
+  },
+  "censo": {
+   "pt": "Foto de documento · censo federal",
+   "en": "Document photo · federal census"
   }
  },
  "ui": {
