@@ -34,7 +34,7 @@ LANGS = ["en", "pt"]
 ROUTES = [  # (route, nav key in home.json, ui title key)
     ("the-story", "nav.all.story", "story.title"), ("family-tree", "nav.all.tree", "tree.title"),
     ("ancestors", "nav.all.ancestors", "anc.title"), ("documents", "nav.all.docs", "docs.title"),
-    ("timeline", "nav.all.timeline", "time.title"), ("family-stories", "nav.all.stories", "stories.title"),
+    ("timeline", "nav.all.timeline", "time.title"), ("letters", "nav.all.cartas", "cartas.title"), ("family-stories", "nav.all.stories", "stories.title"),
     ("are-you-a-bryan", "nav.all.bryan", "bryan.title"), ("services", "nav.all.services", "services.title"),
     ("about", "nav.all.about", "about.title"), ("contact", "foot.contact", "contact.title")]
 WAX = (lambda s: s[s.index("<svg", s.index("<!-- shared wax-seal symbol -->")):s.index("</svg>", s.index("<!-- shared wax-seal symbol -->"))+6])((ROOT / "index.html").read_text(encoding="utf-8"))
@@ -111,13 +111,16 @@ def person_link(depth, lang, pid):
 def children_of(pid): return [p for p in PEOPLE if pid in p.get("parents", [])]
 
 # ---------------------------------------------------------------- layout
-def layout(lang, route, depth, title, lede, body, extra_head=""):
+def layout(lang, route, depth, title, lede, body, extra_head="", main_html=None):
     other = "pt" if lang == "en" else "en"
     nav = "".join('<a href="%s"%s>%s</a>' % (link(depth, lang, r), ' aria-current="page"' if route.split("/")[0] == r else "", e(h(lang, k)))
                   for r, k, _ in ROUTES[:4] if r != "ancestors") 
     nav = "".join('<a href="%s"%s>%s</a>' % (link(depth, lang, r), ' aria-current="page"' if route.split("/")[0] == r else "", e(h(lang, k)))
-                  for r, k in [("the-story", "nav.story"), ("family-tree", "nav.tree"), ("documents", "nav.docs"), ("services", "nav.services")])
-    drawer = "".join('<li><a href="%s">%s</a></li>' % (link(depth, lang, r), e(h(lang, k))) for r, k, _ in ROUTES[:-1])
+                  for r, k in [("the-story", "nav.story"), ("family-tree", "nav.tree"), ("documents", "nav.docs")] + ([("letters", "nav.cartas")] if CCFG["nav_separado"] else []) + [("services", "nav.services")])
+    dr = [x for x in ROUTES[:-1] if CCFG["nav_separado"] or x[0] != "letters"] + ([] if CCFG["nav_separado"] else [x for x in ROUTES if x[0] == "letters"])
+    if not CCFG["nav_separado"]:   # letters right after family-stories, as a sub-item
+        dr.remove(next(x for x in dr if x[0] == "letters")); dr.insert([x[0] for x in dr].index("family-stories") + 1, next(x for x in ROUTES if x[0] == "letters"))
+    drawer = "".join('<li%s><a href="%s">%s</a></li>' % ("" if (r != "letters" or CCFG["nav_separado"]) else ' class="drawer__sub"', link(depth, lang, r), e(h(lang, k))) for r, k, _ in dr)
     foot = "".join('<a href="%s">%s</a>' % (link(depth, lang, r), e(h(lang, k))) for r, k in [("about", "foot.about"), ("contact", "foot.contact")])
     robots = '<meta name="robots" content="noindex, nofollow">' if SITE["noindex"] else ""
     canon = SITE["base_url"].rstrip("/") + "/" + page_url(lang, route)
@@ -157,11 +160,11 @@ def layout(lang, route, depth, title, lede, body, extra_head=""):
   <button class="drawer__close" type="button" aria-label="{e(h(lang, 'nav.close'))}">×</button>
   <ol class="drawer__list"><li><a href="{link(depth, lang)}">{e(u(lang, 'home'))}</a></li>{drawer}</ol>
 </div></div>
-<main id="main" class="page page--{route.split('/')[0]}">
+{main_html or f"""<main id="main" class="page page--{route.split('/')[0]}">
   <header class="page__head"><p class="page__kicker"><a href="{link(depth, lang)}">← {e(u(lang, 'back.home'))}</a></p>
   <h1 class="page__title">{e(title)}</h1><p class="page__lede">{lede}</p></header>
   {body}
-</main>
+</main>"""}
 <footer class="foot foot--inner">
   <a class="brand brand--foot" href="{link(depth, lang)}"><svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><use href="#wax"/></svg><span class="brand__name">A Letter Home</span></a>
   <nav class="foot__nav" aria-label="Footer">{foot}</nav>
@@ -359,7 +362,181 @@ def p_about(lang, depth):
     return '<section class="prose"><h2>%s</h2><ul class="method">%s</ul><p>%s</p></section>' % (e(u(lang, "about.method")), m, e(u(lang, "about.bridge")))
 def p_contact(lang, depth): return form(lang, depth, "contact")
 
-BUILDERS = {"the-story": (p_story, "story.lede"), "family-tree": (p_tree, "tree.lede"), "ancestors": (p_ancestors, "anc.lede"),
+# ---------------------------------------------------------------- Cartas / Letters
+CART = load("cartas.json"); CCFG = CART["config"]; CUI = CART["ui"]
+LEVEL_ALIAS = {"hipotese": "strong", "provavel": "strong", "comprovado": "doc", "tradicao": "trad", "lacuna": "gap", "ilustracao": "gap"}
+SELO_KIND = {"comprovado": "doc", "provavel": "strong", "tradicao": "trad", "lacuna": "gap"}
+
+def cu(lang, k): return CUI[lang].get(k) or CUI["en"].get(k, k)
+
+def parse_md(text):
+    """Tiny front-matter + body parser (stdlib only). Front-matter: `key: value` (quoted string, true/false, number or bare text)."""
+    m = re.match(r"\A---\n(.*?)\n---[ \t]*\n?(.*)\Z", text.replace("\r\n", "\n"), re.S)
+    if not m: raise SystemExit("cartas: front-matter missing")
+    meta = {}
+    for line in m.group(1).split("\n"):
+        if not line.strip() or line.lstrip().startswith("#"): continue
+        k, _, v = line.partition(":"); k = k.strip(); v = v.strip()
+        if v.startswith('"'):
+            end = v.rfind('"'); v = json.loads(v[:end + 1])
+        else:
+            v = re.sub(r"\s+#.*$", "", v).strip()
+            if v in ("true", "false"): v = (v == "true")
+            elif re.fullmatch(r"\d+", v): v = int(v)
+        meta[k] = v
+    return meta, m.group(2).strip("\n")
+
+def load_cartas():
+    out = []
+    for f in sorted((C / "cartas").glob("*.pt.md")):
+        slug = f.name[:-len(".pt.md")]
+        base, body_pt = parse_md(f.read_text(encoding="utf-8"))
+        L = {"slug": slug, "pt": dict(base, body=body_pt), "en": None}
+        en = C / "cartas" / (slug + ".en.md")
+        if en.exists():
+            m, b = parse_md(en.read_text(encoding="utf-8")); L["en"] = dict(base, **m, body=b)
+        out.append(L)
+    out.sort(key=lambda L: (L["pt"].get("ordem", 999), L["slug"]))
+    return out
+
+def carta_cover(lang, key):
+    key = CCFG[key[len("config:"):]] if key.startswith("config:") else key
+    im = dict(CART["imagens"][key])
+    if im.get("illustration"):
+        il = ILLUS[im["illustration"]]
+        im.update(src=il["image"], w=il["width"], h=il["height"], alt=il["alt"])
+    tipo = im["tipo"]; im["credit"] = CART["credito"][tipo][lang]; im["alt_t"] = im["alt"][lang]; im["key"] = key
+    return im
+
+def pill(lang, kind, text, inline=False):
+    kind = {"ilustracao": "gap"}.get(kind, kind)
+    return '<span class="selo selo--%s"><i class="selo__dot"%s>%s</i>%s</span>' % (kind, "", "✓" if kind == "doc" else "", e(text))
+
+def kind_label(lang, kind):
+    return cu(lang, "gap") if kind == "gap" else h(lang, "seal." + kind)
+
+def card_pill(lang, d):
+    kind = SELO_KIND[d["selo"]]; nota = d.get("selo_nota", "")
+    text = nota if kind == "gap" and nota else (kind_label(lang, kind) + (" · " + nota if nota else ""))
+    return pill(lang, kind, text)
+
+def md_body(lang, depth, d, slug):
+    """body -> (html, fontes_html). Paragraphs; '> ' pull quote; '## ' heading; ':::fontes' block (level | text | note)."""
+    body = re.sub(r"\[\[selo:(\w+):", lambda m: "[[seal:%s:" % LEVEL_ALIAS.get(m.group(1), m.group(1)), d["body"])
+    lines = body.split("\n"); html_out, par, i, first, fontes = [], [], 0, True, ""
+    def flush():
+        nonlocal par, first
+        if par:
+            txt = " ".join(x.strip() for x in par); par = []
+            html_out.append('<p%s>%s</p>' % (' class="article__lead"' if first else "", render_tokens(lang, txt))); first = False
+    while i < len(lines):
+        ln = lines[i]
+        if ln.strip() == ":::fontes":
+            flush(); i += 1; items = []
+            while i < len(lines) and lines[i].strip() != ":::":
+                if lines[i].strip():
+                    parts = [x.strip() for x in lines[i].split("|")]; parts += [""] * (3 - len(parts))
+                    kind, text, note = parts[0], parts[1], parts[2]
+                    lbl = cu(lang, "illustration") if kind == "ilustracao" else kind_label(lang, LEVEL_ALIAS.get(kind, kind))
+                    items.append('<li>%s<div>%s%s</div></li>' % (pill(lang, LEVEL_ALIAS.get(kind, kind), lbl), e(text), ("<small>%s</small>" % e(note)) if note else ""))
+                i += 1
+            fontes = ('<section class="sources" aria-labelledby="fontes"><h2 id="fontes">%s</h2><p class="sources__sub">%s</p><ul>%s</ul></section>'
+                      % (e(cu(lang, "sources")), e(cu(lang, "sources.sub")), "".join(items)))
+        elif not ln.strip(): flush()
+        elif ln.startswith("## "): flush(); html_out.append("<h2>%s</h2>" % e(ln[3:].strip()))
+        elif ln.startswith("> "): flush(); html_out.append('<blockquote class="pull">%s</blockquote>' % e(ln[2:].strip()))
+        else: par.append(ln)
+        i += 1
+    flush()
+    return "".join(html_out), fontes
+
+def video_block(lang, depth, d):
+    P = prefix(depth); v = (d.get("video") or "").strip()
+    if v:
+        m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/))([\w-]{6,})", v); vm = re.search(r"vimeo\.com/(\d+)", v)
+        src = ("https://www.youtube-nocookie.com/embed/" + m.group(1)) if m else (("https://player.vimeo.com/video/" + vm.group(1)) if vm else v)
+        inner = '<iframe class="video__frame" src="%s" title="%s" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' % (e(src), e(d["titulo"]))
+        return '<h2>%s</h2><div class="video video--live">%s</div>' % (e(cu(lang, "watch")), inner)
+    if not d.get("video_capa"): return ""
+    bg = carta_cover(lang, d["video_capa"])
+    return ('<h2>%s</h2><div class="video" role="img" aria-label="%s"><img src="%s%s" alt="" loading="lazy" decoding="async"><div class="video__in"><div class="video__play" aria-hidden="true"></div>'
+            '<p class="video__t">%s</p><p class="video__d">%s</p></div></div><p class="figcap"><span>%s</span></p>'
+            % (e(cu(lang, "watch")), e(cu(lang, "video.soon.d")), P, bg["src"], e(cu(lang, "video.soon")), e(cu(lang, "video.soon.d")), e(cu(lang, "video.note"))))
+
+def carta_href(depth, lang, slug): return link(depth, lang, "letters/" + slug)
+def carta_published(L): return L["pt"].get("status", "publicado") == "publicado"
+def carta_meta(lang, d, extra=True):
+    bits = ['<span class="cat">%s</span>' % e(next(c[lang] for c in CART["categorias"] if c["id"] == d["categoria"]))]
+    if d.get("data_texto"): bits.append("<span>%s</span>" % e(d["data_texto"]))
+    if extra and d.get("leitura"): bits.append("<span>%d %s</span>" % (d["leitura"], e(cu(lang, "min"))))
+    return '<p class="meta">%s</p>' % '<span class="dot">·</span>'.join(bits)
+
+def cover_img(depth, c, cls=""):
+    return '<img src="%s%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async" style="object-position:%s">' % (prefix(depth), c["src"], c["w"], c["h"], e(c["alt_t"]), c["pos"])
+
+def p_cartas_list(lang, depth):
+    Ls = load_cartas(); P = prefix(depth)
+    cats = CART["categorias"]
+    n_all = len(Ls)
+    flt = ['<button type="button" data-filter="all" aria-pressed="true">%s <span class="n">%d</span></button>' % (e(cu(lang, "all")), n_all)]
+    for c in cats:
+        n = sum(1 for L in Ls if L["pt"]["categoria"] == c["id"])
+        if n: flt.append('<button type="button" data-filter="%s" aria-pressed="false">%s <span class="n">%d</span></button>' % (c["id"], e(c[lang]), n))
+    feat = next((L for L in Ls if L["pt"].get("destaque") and carta_published(L)), None)
+    parts = []
+    if feat:
+        d = feat[lang]; c = carta_cover(lang, d["capa"])
+        parts.append(f'''<a class="featured" data-cat="{d['categoria']}" href="{carta_href(depth, lang, feat['slug'])}">
+      <div class="featured__media">{cover_img(depth, c)}<span class="credit-badge">{e(c['credit'])}</span></div>
+      <div class="featured__body"><svg class="featured__wax" viewBox="0 0 40 40" aria-hidden="true"><use href="#wax"/></svg>
+        <p class="featured__flag">{e(cu(lang, 'featured'))}</p>{carta_meta(lang, d)}
+        <h2 class="featured__title">{e(d['titulo'])}</h2><p class="featured__teaser">{e(d['chamada'])}</p>
+        <div class="featured__foot">{card_pill(lang, d)}<span class="cta">{e(cu(lang, 'read'))} <i>→</i></span></div></div></a>''')
+    cards = []
+    for L in Ls:
+        if L is feat: continue
+        d = L[lang]; c = carta_cover(lang, d["capa"]); soon = not carta_published(L)
+        media_cls = "card__media card__media--photo" if c.get("contain") else "card__media"
+        play = '<span class="play" aria-hidden="true"></span>' if d["categoria"] == "videos" else ""
+        flag = '<span class="soon">%s</span>' % e(cu(lang, "soon")) if soon else ""
+        go = cu(lang, "soon") if soon else (cu(lang, "series") if d["categoria"] == "videos" else cu(lang, "photos") if d["categoria"] == "fotos-restauradas" else cu(lang, "read")) + " →"
+        tag, attr = ("div", ' aria-disabled="true"') if soon else ("a", ' href="%s"' % carta_href(depth, lang, L["slug"]))
+        cards.append(f'''<{tag} class="card{' card--soon' if soon else ''}" data-cat="{d['categoria']}"{attr}>
+        <div class="{media_cls}">{cover_img(depth, c)}{play}{flag}<span class="credit-badge">{e(c['credit'])}</span></div>
+        <div class="card__body">{carta_meta(lang, d, extra=False)}<h3 class="card__title">{e(d['titulo'])}</h3><p class="card__teaser">{e(d['chamada'])}</p>
+          <div class="card__foot">{card_pill(lang, d)}<span class="card__go">{e(go)}</span></div></div></{tag}>''')
+    legend = "".join('<span class="l">%s %s</span>' % (pill(lang, k, kind_label(lang, k)), e(cu(lang, "legend." + k))) for k in ("doc", "strong", "trad", "gap"))
+    return f'''<section class="cartas-head"><span class="cartas-head__script" aria-hidden="true">{e(cu('en', 'script'))}</span>
+    <p class="cartas-head__kicker">{e(cu(lang, 'kicker'))}</p><h1 class="cartas-head__title">{e(cu(lang, 'title'))}</h1>
+    <p class="cartas-head__intro">{e(cu(lang, 'intro'))}</p><div class="rule" aria-hidden="true"><span>❦</span></div></section>
+  <div class="wrap"><div class="filters cfilters" role="group" aria-label="{e(cu(lang, 'filter'))}">{"".join(flt)}</div>
+    <div id="cfeat">{"".join(parts)}</div>
+    <p class="section-label">{e(cu(lang, 'more'))}</p><div class="cgrid" id="cgrid">{"".join(cards)}</div>
+    <p class="cempty" hidden>{e(cu(lang, 'empty'))}</p>
+    <div class="legend-c" aria-label="{e(cu(lang, 'legend'))}">{legend}</div></div>'''
+
+def p_carta(lang, depth, slug):
+    Ls = [L for L in load_cartas() if carta_published(L)]; L = next(x for x in Ls if x["slug"] == slug); d = L[lang]
+    c = carta_cover(lang, d["capa"]); text, fontes = md_body(lang, depth, d, slug)
+    i = Ls.index(L)
+    def pn(other, nxt):
+        od = other[lang]; oc = carta_cover(lang, od["capa"])
+        k = cu(lang, "next" if nxt else "prev")
+        img = '<img src="%s%s" alt="" loading="lazy" style="object-position:%s">' % (prefix(depth), oc["src"], oc["pos"])
+        txt = '<span><span class="pn__k">%s</span><span class="pn__t">%s</span></span>' % (e(k), e(od["titulo"]))
+        return '<a class="pn%s" href="%s">%s</a>' % (" pn--next" if nxt else "", carta_href(depth, lang, other["slug"]), txt + img if nxt else img + txt)
+    nav = (pn(Ls[i - 1], False) if i > 0 else "<span></span>") + (pn(Ls[i + 1], True) if i + 1 < len(Ls) else "<span></span>")
+    return f'''<section class="letter-hero letter-hero--{c['tipo']}"><div class="wrap back-wrap"><a class="back" href="{link(depth, lang, 'letters')}">{e(cu(lang, 'back'))}</a></div>
+    {cover_img(depth, c).replace('loading="lazy"', 'fetchpriority="high"')}<span class="credit-badge">{e(c['credit'])}</span>
+    <div class="letter-hero__in"><div class="wrap">{carta_meta(lang, d)}<h1 class="letter-hero__title">{e(d['titulo'])}</h1>
+    <p class="letter-hero__sub">{e(d.get('subtitulo') or d['chamada'])}</p></div></div></section>
+  <article class="article">{text}{video_block(lang, depth, d)}{fontes}</article>
+  <nav class="prevnext" aria-label="{e(cu(lang, 'title'))}">{nav}</nav>'''
+
+def cartas_main(lang, depth, body, route):
+    return '<main id="main" class="cartas cartas--trad-%s">%s</main>' % (CCFG["tradicao_cor"], body)
+
+BUILDERS = {"letters": (lambda lang, depth: "", "cartas.lede"), "the-story": (p_story, "story.lede"), "family-tree": (p_tree, "tree.lede"), "ancestors": (p_ancestors, "anc.lede"),
             "documents": (p_documents, "docs.lede"), "timeline": (p_timeline, "time.lede"), "family-stories": (p_stories, "stories.lede"),
             "are-you-a-bryan": (p_bryan, "bryan.lede"), "services": (p_services, "services.lede"), "about": (p_about, "about.lede"), "contact": (p_contact, "bryan.lede")}
 
@@ -430,11 +607,28 @@ def build():
     for d in ("css", "js", "assets"): shutil.copytree(ROOT / d, OUT / d)
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     if SITE["noindex"] and 'name="robots"' not in home: raise SystemExit("index.html lost its noindex meta")
+    if not CCFG["nav_separado"]:   # Cartas not a top-bar item: drop the marked top-bar link from the static home
+        home = re.sub(r'\s*<a href="letters/" data-route="letters" data-nav="top"[^>]*>.*?</a>', "", home, flags=re.S)
+        m = re.search(r'\s*<li><a href="letters/"[^\n]*</li>', home); li = m.group(0).strip().replace("<li>", '<li class="drawer__sub">', 1)
+        home = home.replace(m.group(0), "", 1)
+        fs = re.search(r'<li><a href="family-stories/"[^\n]*</li>', home); home = home.replace(fs.group(0), fs.group(0) + "\n      " + li, 1)
     (OUT / "index.html").write_text(home, encoding="utf-8")
+    for L in load_cartas():
+        if L["pt"].get("data_provisoria"): print("WARNING: letter %r has a PLACEHOLDER date (%s): confirm with Daniel (front-matter data_texto)" % (L["slug"], L["pt"].get("data_texto")))
     urls = [""]
     for lang in LANGS:
         for route, navk, tk in ROUTES:
             fn, ledek = BUILDERS[route]; depth = route.count("/") + 1 + (1 if lang == "pt" else 0)
+            if route == "letters":   # Cartas / Letters: own masthead + one page per published letter
+                css = '<link rel="stylesheet" href="%scss/cartas.css">' % prefix(depth)
+                write(lang, route, layout(lang, route, depth, cu(lang, "title"), e(cu(lang, "lede")), "", css, cartas_main(lang, depth, p_cartas_list(lang, depth), route)))
+                urls.append(page_url(lang, route))
+                for L in load_cartas():
+                    if not carta_published(L): continue
+                    r2 = "letters/" + L["slug"]; d2 = depth + 1
+                    write(lang, r2, layout(lang, r2, d2, L[lang]["titulo"], e(L[lang]["chamada"]), "", '<link rel="stylesheet" href="%scss/cartas.css">' % prefix(d2), cartas_main(lang, d2, p_carta(lang, d2, L["slug"]), r2)))
+                    urls.append(page_url(lang, r2))
+                continue
             body = fn(lang, depth)
             title = u(lang, tk)
             write(lang, route, layout(lang, route, depth, title, lede_txt(lang, ledek), body))

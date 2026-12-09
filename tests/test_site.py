@@ -159,5 +159,65 @@ class T4V13(unittest.TestCase):
     def test_galvao_not_added_as_fact(self):
         self.assertNotIn("Galv\u00e3o", "".join(p.read_text(encoding="utf-8") for p in (ROOT / "content").glob("people.json")))
 
+class T5Cartas(unittest.TestCase):
+    """Cartas / Letters section (Natasha's proposal, defaults pending Daniel's confirmation)."""
+    @classmethod
+    def setUpClass(cls):
+        build(); sys.path.insert(0, str(ROOT / "tools")); import importlib, build as B; cls.B = importlib.reload(B)
+    def page(self, p): return (WWW / p / "index.html").read_text(encoding="utf-8")
+    def test_pages_exist_pt_en(self):
+        for pre in ("", "pt/"):
+            self.assertIn("cartas--trad-purple", self.page(pre + "letters"))
+            for slug in ("o-inventor-e-o-moinho", "a-guerra-e-o-mar", "27-de-junho-de-1876", "fotos-que-voltaram-a-vida"):
+                self.assertTrue((WWW / pre / "letters" / slug / "index.html").exists(), pre + slug)
+            self.assertFalse((WWW / pre / "letters" / "a-carta-para-casa").exists())   # "em breve": card only, no page
+    def test_default_1_trad_seal_is_purple(self):
+        css = (ROOT / "css/cartas.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.selo--trad\{color:#4a2a52;border-color:#5d3866")
+        self.assertIn("selo--trad", self.page("pt/letters/o-inventor-e-o-moinho"))
+        self.assertEqual(json.loads((ROOT / "content/cartas.json").read_text(encoding="utf-8"))["config"]["tradicao_cor"], "purple")
+    def test_default_2_abjuration_card_uses_register_photo_not_scene05(self):
+        card = re.search(r'<a class="card"[^>]*27-de-junho-de-1876.*?</a>', self.page("pt/letters"), re.S).group(0)
+        self.assertIn("abjuracao-1876-reg13.webp", card); self.assertNotIn("cena05", card)
+        self.assertTrue((ROOT / "assets/img/cartas/abjuracao-1876-reg13.webp").exists())
+        hero = self.page("pt/letters/27-de-junho-de-1876"); self.assertIn("abjuracao-1876-reg13.webp", hero); self.assertNotIn("cena05", hero)
+    def test_default_3_own_nav_item_separate_from_family_stories(self):
+        for p in ("index.html", "the-story/index.html", "pt/the-story/index.html"):
+            h = (WWW / p).read_text(encoding="utf-8"); top = re.search(r'<nav class="top__nav".*?</nav>', h, re.S).group(0)
+            self.assertIn("letters/", top, p); self.assertNotIn("family-stories", top)
+            self.assertRegex(h, r'href="[^"]*letters/"[^>]*>(Letters|Cartas)<')
+        self.assertIn("family-stories", self.page("pt/family-stories") and (WWW / "pt/family-stories/index.html").read_text(encoding="utf-8"))
+    def test_default_4_letter_date_is_front_matter_placeholder(self):
+        md = (ROOT / "content/cartas/o-inventor-e-o-moinho.pt.md").read_text(encoding="utf-8")
+        self.assertRegex(md, r'data_texto: "Dezembro de 2026"'); self.assertIn("data_provisoria: true", md)
+        self.assertNotIn("Dezembro de 2026", (ROOT / "tools/build.py").read_text(encoding="utf-8"))
+        self.assertIn("Dezembro de 2026", self.page("pt/letters/o-inventor-e-o-moinho")); self.assertIn("December 2026", self.page("letters/o-inventor-e-o-moinho"))
+    def test_flipping_each_default_is_one_config_value(self):
+        B = self.B; old = dict(B.CCFG)
+        try:
+            B.CCFG["tradicao_cor"] = "blue"; self.assertIn("cartas--trad-blue", B.cartas_main("pt", 2, "", "letters"))
+            B.CCFG["capa_abjuracao"] = "cena05"; self.assertIn("cena05_principal", B.p_cartas_list("pt", 2)); self.assertNotIn("reg13", B.p_cartas_list("pt", 2))
+            B.CCFG["nav_separado"] = False
+            top = re.search(r'<nav class="top__nav".*?</nav>', B.layout("pt", "the-story", 2, "t", "l", "b"), re.S).group(0); self.assertNotIn("letters/", top)
+            self.assertIn('class="drawer__sub"', B.layout("pt", "the-story", 2, "t", "l", "b"))
+        finally: B.CCFG.clear(); B.CCFG.update(old)
+    def test_seals_discreet_and_illustrations_labelled(self):
+        for pre, credit in (("pt/", "Ilustração — cena imaginada"), ("", "Illustration — imagined scene")):
+            for slug in ("o-inventor-e-o-moinho", "a-guerra-e-o-mar", "27-de-junho-de-1876", "fotos-que-voltaram-a-vida"):
+                h = self.page(pre + "letters/" + slug)
+                for par in re.findall(r"<p[ >].*?</p>", h, re.S): self.assertLessEqual(par.count("<button"), 1, slug)
+                self.assertIn("credit-badge", h)
+            mo = self.page(pre + "letters/o-inventor-e-o-moinho"); self.assertIn(credit, mo)
+            self.assertIn(credit, self.page(pre + "letters"))
+    def test_no_unconfirmed_claims(self):
+        site = "".join(p.read_text(encoding="utf-8") for p in (WWW / "pt/letters").rglob("*.html")) + "".join(p.read_text(encoding="utf-8") for p in (WWW / "letters").rglob("*.html"))
+        self.assertNotIn("Mac Donnel", site); self.assertNotRegex(site, r"33 (anos|years)"); self.assertNotIn("Pinheiro", site)
+        self.assertNotIn("Alabama = Campinas é fato", site)
+    def test_sitemap_has_letters_and_noindex(self):
+        sm = (WWW / "sitemap.xml").read_text(encoding="utf-8"); self.assertIn("/pt/letters/o-inventor-e-o-moinho/", sm)
+        self.assertIn('name="robots" content="noindex', self.page("pt/letters/o-inventor-e-o-moinho"))
+    def test_filters_and_counts(self):
+        h = self.page("pt/letters"); self.assertIn('data-filter="videos"', h); self.assertRegex(h, r'data-filter="all"[^>]*>Todas <span class="n">5</span>')
+
 import urllib.parse  # noqa
 if __name__ == "__main__": unittest.main()

@@ -124,7 +124,9 @@
   "s7.alt": "A desk with a sealed letter and two framed portraits: Leonildo and Maria Manhente; Octávio and Maria Franco. Artistic composition.",
   "src.mark": "Source",
   "src.mark.aria": "See source",
-  "foot.know": "How we know"
+  "foot.know": "How we know",
+  "nav.cartas": "Letters",
+  "nav.all.cartas": "Letters"
  },
  "pt": {
   "meta.title": "A Letter Home · A família Bryan, do Alabama ao Brasil",
@@ -250,6 +252,8 @@
   "s7.alt": "Uma mesa com uma carta lacrada e dois retratos: Leonildo e Maria Manhente; Octávio e Maria Franco. Composição artística.",
   "src.mark": "Fonte",
   "src.mark.aria": "Ver fonte",
-  "foot.know": "Como sabemos"
+  "foot.know": "Como sabemos",
+  "nav.cartas": "Cartas",
+  "nav.all.cartas": "Cartas"
  }
 }

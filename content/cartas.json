@@ -1,0 +1,215 @@
+{
+ "_doc": "Cartas / Letters section. Each letter = content/cartas/<slug>.pt.md + <slug>.en.md (front-matter + text). Defaults pending Daniel's confirmation: flip the 4 values in 'config'.",
+ "config": {
+  "tradicao_cor": "purple",
+  "_tradicao_cor": "'purple' (default, same as the rest of the site) or 'blue' (as in Natasha's mockup). Affects the Family-tradition pills and dots inside Cartas.",
+  "capa_abjuracao": "reg13",
+  "_capa_abjuracao": "Cover of the 27 Jun 1876 letter: 'reg13' (photo of the abjuration register, default) or 'cena05' (artistic composition of the 1 Jul wedding scene).",
+  "nav_separado": true,
+  "_nav_separado": "true (default): 'Cartas' is its own item in the top bar and menu. false: removed from the top bar and shown as a sub-item under 'Family Stories' in the menu.",
+  "data_carta_provisoria": "Dezembro de 2026",
+  "_data_carta_provisoria": "The date of the first letter is a placeholder: edit data_texto / data_provisoria in the letter's front-matter (content/cartas/*.md). Pages mark nothing visible; the build prints a warning while data_provisoria is true."
+ },
+ "categorias": [
+  {
+   "id": "historias",
+   "en": "Stories",
+   "pt": "Histórias"
+  },
+  {
+   "id": "videos",
+   "en": "Videos",
+   "pt": "Vídeos"
+  },
+  {
+   "id": "fotos-restauradas",
+   "en": "Restored photos",
+   "pt": "Fotos restauradas"
+  },
+  {
+   "id": "achados",
+   "en": "Research finds",
+   "pt": "Achados da pesquisa"
+  }
+ ],
+ "selos": {
+  "comprovado": {
+   "level": "doc",
+   "gap": false
+  },
+  "provavel": {
+   "level": "strong",
+   "gap": false
+  },
+  "tradicao": {
+   "level": "trad",
+   "gap": false
+  },
+  "lacuna": {
+   "level": "gap",
+   "gap": true
+  }
+ },
+ "imagens": {
+  "moinho": {
+   "illustration": "moinho",
+   "tipo": "ilustracao",
+   "pos": "50% 45%"
+  },
+  "guerra-mar": {
+   "src": "assets/img/cartas/capa-guerra-e-o-mar-parte1.webp",
+   "w": 1280,
+   "h": 720,
+   "tipo": "composicao",
+   "pos": "60% 40%",
+   "alt": {
+    "en": "Cover of the slide series “Leonidas Bryan — Part 1: War and the Sea”: a young officer in a grey coat before drifting battle smoke and a pale sea horizon. Artistic composition.",
+    "pt": "Capa da série em slides “Leonidas Bryan — Parte 1: A Guerra e o Mar”: um jovem oficial de casaca cinza diante de fumaça de batalha e de um horizonte de mar pálido. Composição artística."
+   }
+  },
+  "carta-casa": {
+   "src": "assets/img/cartas/capa-carta-para-casa-parte2.webp",
+   "w": 1280,
+   "h": 720,
+   "tipo": "composicao",
+   "pos": "50% 40%",
+   "alt": {
+    "en": "Cover of the slide series “Leonidas Bryan — Part 2: The Letter Home”. Artistic composition.",
+    "pt": "Capa da série em slides “Leonidas Bryan — Parte 2: A Carta para Casa”. Composição artística."
+   }
+  },
+  "reg13": {
+   "src": "assets/img/cartas/abjuracao-1876-reg13.webp",
+   "w": 1600,
+   "h": 1099,
+   "tipo": "documento",
+   "pos": "50% 45%",
+   "alt": {
+    "en": "Photo of the open parish register of the Matriz of Campinas, fols. 29v–30, with the abjuration entry of 27 June 1876.",
+    "pt": "Foto do livro paroquial aberto da Matriz de Campinas, fls. 29v–30, com o termo de abjuração de 27 de junho de 1876."
+   }
+  },
+  "cena05": {
+   "src": "assets/img/cenas/cena05_principal-1920.webp",
+   "w": 1920,
+   "h": 1080,
+   "tipo": "composicao",
+   "pos": "30% 40%",
+   "alt": {
+    "en": "Leonidas and Anna Gabriela before the Matriz church of Campinas, 1876. Artistic composition.",
+    "pt": "Leonidas e Anna Gabriela diante da igreja Matriz de Campinas, 1876. Composição artística."
+   }
+  },
+  "octavio-maria": {
+   "src": "assets/img/fotos/octavio-maria-franco.webp",
+   "w": 1100,
+   "h": 619,
+   "tipo": "restauracao",
+   "pos": "50% 50%",
+   "contain": true,
+   "alt": {
+    "en": "Restored oval portrait of Octávio and Maria Franco.",
+    "pt": "Retrato oval restaurado de Octávio e Maria Franco."
+   }
+  },
+  "mesa": {
+   "src": "assets/img/cenas/cena07_principal-1280.webp",
+   "w": 1280,
+   "h": 720,
+   "tipo": "composicao",
+   "pos": "50% 50%",
+   "alt": {
+    "en": "",
+    "pt": ""
+   }
+  }
+ },
+ "credito": {
+  "ilustracao": {
+   "en": "Illustration — imagined scene",
+   "pt": "Ilustração — cena imaginada"
+  },
+  "composicao": {
+   "en": "Artistic composition",
+   "pt": "Composição artística"
+  },
+  "documento": {
+   "en": "Document photo · parish register",
+   "pt": "Foto de documento · livro paroquial"
+  },
+  "restauracao": {
+   "en": "Artistic restoration",
+   "pt": "Restauração artística"
+  }
+ },
+ "ui": {
+  "en": {
+   "title": "Letters",
+   "kicker": "New stories from the Bryan family",
+   "script": "Letters",
+   "intro": "Each letter is a piece of the story that came back home.",
+   "all": "All",
+   "featured": "Featured letter",
+   "more": "More letters",
+   "read": "Read the letter",
+   "series": "See the series",
+   "photos": "See the photos",
+   "soon": "Coming soon",
+   "min": "min read",
+   "watch": "Watch",
+   "video.soon": "Video of this letter",
+   "video.soon.d": "Reserved space · coming soon",
+   "video.note": "When there is a video, it goes here, right after the story.",
+   "sources": "Sources and proofs",
+   "sources.sub": "How we know what this letter tells.",
+   "prev": "← Previous letter",
+   "next": "Next letter →",
+   "legend": "How to read the seals",
+   "legend.doc": "a document with a cited source",
+   "legend.strong": "strong evidence; the last link is still unproven",
+   "legend.trad": "told by the family; no document yet",
+   "legend.gap": "a document or piece of information is missing",
+   "back": "← All letters",
+   "gap": "Gap",
+   "illustration": "Illustration",
+   "filter": "Filter letters",
+   "empty": "No letters in this category yet.",
+   "lede": "Stories, videos, restored photos and research finds, one new letter at a time.",
+   "main": "Letters"
+  },
+  "pt": {
+   "title": "Cartas",
+   "kicker": "Novas histórias da família Bryan",
+   "script": "Letters",
+   "intro": "Cada carta é um pedaço da história que voltou para casa.",
+   "all": "Todas",
+   "featured": "Carta em destaque",
+   "more": "Mais cartas",
+   "read": "Ler a carta",
+   "series": "Ver a série",
+   "photos": "Ver as fotos",
+   "soon": "Em breve",
+   "min": "min de leitura",
+   "watch": "Assista",
+   "video.soon": "Vídeo desta carta",
+   "video.soon.d": "Espaço reservado · em breve",
+   "video.note": "Quando houver um vídeo, ele entra aqui, logo depois da história.",
+   "sources": "Fontes e provas",
+   "sources.sub": "Como sabemos o que esta carta conta.",
+   "prev": "← Carta anterior",
+   "next": "Próxima carta →",
+   "legend": "Como ler os selos",
+   "legend.doc": "há documento com fonte citada",
+   "legend.strong": "indícios fortes; falta provar o elo final",
+   "legend.trad": "tradição oral, sem documento ainda",
+   "legend.gap": "falta documento ou informação",
+   "back": "← Todas as cartas",
+   "gap": "Lacuna",
+   "illustration": "Ilustração",
+   "filter": "Filtrar cartas",
+   "empty": "Ainda não há cartas nesta categoria.",
+   "lede": "Histórias, vídeos, fotos restauradas e achados da pesquisa, uma carta nova de cada vez.",
+   "main": "Cartas"
+  }
+ }
+}

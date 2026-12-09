@@ -88,5 +88,13 @@
   ],
   "en": "According to the family, the workshop of Guilherme and his sons was inherited from Leonidas.",
   "pt": "Segundo a família, a oficina do Guilherme e dos filhos foi herdada do Leonidas."
+ },
+ "abjuration": {
+  "level": "doc",
+  "sources": [
+   "src-abjuration-1876"
+  ],
+  "en": "The abjuration entry of 27 Jun 1876 (Matriz of Santa Cruz de Campinas, baptism book, fols. 29v–30) records “Leonides Mac Donnah Bryan”, “of American nation, thirty-six years old”, who abjures the heresy (probably “Lutherana”) and professes the Catholic faith. The last syllable of the middle name is an uncertain reading; the book number and fol. 29 are still to be completed.",
+  "pt": "O termo de abjuração de 27/6/1876 (Matriz de Santa Cruz de Campinas, livro de batismos, fls. 29v–30) registra “Leonides Mac Donnah Bryan”, “de nação Americana, de trinta e seis annos”, que abjura a heresia (provavelmente “Lutherana”) e professa a fé católica. A última sílaba do nome do meio é leitura incerta; o número do livro e a fl. 29 ainda estão a completar."
  }
 }

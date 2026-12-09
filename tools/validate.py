@@ -7,7 +7,7 @@ LEVELS = {"doc", "strong", "trad"}; STATUS = {"draft", "placeholder", "tradition
 TOKEN = re.compile(r"\[\[seal:(doc|strong|trad):([a-z0-9]+)\]\]")
 
 def validate(data=None):
-    d = data or {n: json.loads((ROOT / "content" / (n + ".json")).read_text(encoding="utf-8")) for n in ("site", "home", "seals", "sources", "people", "documents", "events", "pages", "illustrations")}
+    d = data or {n: json.loads((ROOT / "content" / (n + ".json")).read_text(encoding="utf-8")) for n in ("site", "home", "seals", "sources", "people", "documents", "events", "pages", "illustrations", "cartas")}
     err = []; src = {s["id"] for s in d["sources"]}; ppl = {p["id"] for p in d["people"]}
     seals = {k: v for k, v in d["seals"].items() if not k.startswith("_")}
     def refs(where, ids):
@@ -80,6 +80,48 @@ def validate(data=None):
         if il["seal"] not in seals: err.append("%s: unknown seal" % w)
         for i in il.get("people", []):
             if i not in ppl: err.append("%s: unknown person %s" % (w, i))
+    # ---- Cartas / Letters (content/cartas.json + content/cartas/*.md)
+    ct = d["cartas"]; cfg = ct["config"]; cdir = ROOT / "content" / "cartas"
+    if cfg["tradicao_cor"] not in ("purple", "blue"): err.append("cartas.config.tradicao_cor must be purple|blue")
+    if cfg["capa_abjuracao"] not in ("reg13", "cena05"): err.append("cartas.config.capa_abjuracao must be reg13|cena05")
+    if not isinstance(cfg["nav_separado"], bool): err.append("cartas.config.nav_separado must be true|false")
+    if set(ct["ui"]["en"]) != set(ct["ui"]["pt"]): err.append("cartas.ui: en/pt keys differ: %s" % sorted(set(ct["ui"]["en"]) ^ set(ct["ui"]["pt"])))
+    for k, im in ct["imagens"].items():
+        if im.get("illustration"):
+            if im["illustration"] not in d["illustrations"]: err.append("cartas image %s: unknown illustration" % k)
+            continue
+        if not (ROOT / im["src"]).exists(): err.append("cartas image %s: file missing" % k)
+        if k != "mesa" and (not im["alt"].get("en") or not im["alt"].get("pt")): err.append("cartas image %s: alt en/pt needed" % k)
+    if "imagin" not in ct["credito"]["ilustracao"]["en"].lower() or "imagin" not in ct["credito"]["ilustracao"]["pt"].lower(): err.append("RULE: illustration credit must say 'imagined scene'")
+    cats = {c["id"] for c in ct["categorias"]}; slugs = sorted(p.name[:-6] for p in cdir.glob("*.pt.md")); feat = 0
+    for slug in slugs:
+        w = "carta " + slug
+        if not (cdir / (slug + ".en.md")).exists(): err.append(w + ": missing .en.md"); continue
+        for lang in ("pt", "en"):
+            txt = (cdir / ("%s.%s.md" % (slug, lang))).read_text(encoding="utf-8")
+            fm = re.match(r"\A---\n(.*?)\n---", txt, re.S)
+            if not fm: err.append("%s.%s: front-matter missing" % (w, lang)); continue
+            keys = dict(l.split(":", 1) for l in fm.group(1).split("\n") if ":" in l and not l.startswith("#"))
+            need = ("titulo", "chamada", "data_texto") + (("categoria", "capa", "selo", "status", "ordem") if lang == "pt" else ())
+            for k in need:
+                if k not in keys: err.append("%s.%s: front-matter field %s missing" % (w, lang, k))
+            if lang == "pt":
+                if keys.get("categoria", "").strip() not in cats: err.append(w + ": unknown categoria")
+                if keys.get("selo", "").strip() not in ("comprovado", "provavel", "tradicao", "lacuna"): err.append(w + ": bad selo")
+                if keys.get("status", "").strip() not in ("publicado", "em-breve"): err.append(w + ": bad status")
+                cap = keys.get("capa", "").strip().strip('"')
+                capk = cfg[cap[7:]] if cap.startswith("config:") else cap
+                if capk not in ct["imagens"]: err.append(w + ": unknown capa " + capk)
+                if keys.get("destaque", "").strip() == "true": feat += 1
+            body = txt.split("\n---", 1)[1] if "\n---" in txt else ""
+            for par in re.split(r"\n\s*\n", body):
+                toks = TOKEN.findall(re.sub(r"\[\[selo:", "[[seal:", par))
+                if len(re.findall(r"\[\[seal?o?:", par)) > 3: err.append("%s.%s: too many seal tokens in a paragraph" % (w, lang))
+                for lvl, sid in toks:
+                    if sid not in seals: err.append("%s.%s: token for unknown seal %s" % (w, lang, sid))
+                    elif seals[sid]["level"] != lvl: err.append("%s.%s: token level %s != seal level (%s)" % (w, lang, lvl, sid))
+                if toks and not re.search(r"(?:\[\[seal:(?:doc|strong|trad):[a-z0-9]+\]\])+\s*$", par): err.append("%s.%s: seal token must end the paragraph" % (w, lang))
+    if feat > 1: err.append("cartas: more than one featured letter")
     # Rule from the project: the Alabama = Campinas bridge is 'strong', never 'doc'.
     if seals.get("petition", {}).get("level") != "strong": err.append("RULE: seal 'petition' (Alabama=Campinas bridge) must stay 'strong'")
     for p in d["people"]:

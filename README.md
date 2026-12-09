@@ -79,3 +79,11 @@ Se o envio falhar, a página mostra um link `mailto:` já preenchido. Sem JS, ap
 - Live (pre-launch, `noindex`): https://danielbraym.github.io/a-letter-home/ — deployed by `.github/workflows/pages.yml` on every push to `main` (validate → tests → build → sub-path crawl → Pages).
 - `ALH_BASE_URL=https://danielbraym.github.io/a-letter-home python3 tools/build.py` sets canonical/sitemap/404 for the sub-path; without it the build uses `content/site.json` `base_url` (custom domain). `python3 tools/check_subpath.py` crawls `www/` under `/a-letter-home/`.
 - Not active on Pages: the contact form (no backend; the page falls back to a mailto link whose address is still a PLACEHOLDER), `_headers`, `netlify.toml`, `functions/`. Search engines are told to stay away (`robots.txt` Disallow + noindex meta) until launch.
+
+## Cartas / Letters (Dec 2026, branch `cartas`, NOT published)
+- New section at `/letters/` (EN "Letters") and `/pt/letters/` (PT "Cartas"), from Natasha's proposal (`genealogia-bryan/site/proposta-cartas/`). Own item in the top bar and menu.
+- One letter = two Markdown files with front-matter: `content/cartas/<slug>.pt.md` (+ `<slug>.en.md`). Fields: `titulo, chamada, subtitulo, categoria (historias|videos|fotos-restauradas|achados), data_texto, data_provisoria, leitura, capa, destaque, status (publicado|em-breve), ordem, selo, selo_nota, video (YouTube/Vimeo link), video_capa`. Body: paragraphs, `> pull quote`, `[[seal:level:id]]` at the end of a paragraph (the site's discreet dot, one per paragraph), and a `:::fontes` block (`level | text | note` per line).
+- `content/cartas.json`: categories, cover images (`imagens`), credits, UI strings and `config` with the four defaults pending Daniel — flip with one value each:
+  `tradicao_cor` (`purple` | `blue`), `capa_abjuracao` (`reg13` | `cena05`), `nav_separado` (`true` | `false`); the letter date is the `data_texto` / `data_provisoria` front-matter field (currently a PLACEHOLDER, "Dezembro de 2026").
+- Imagined scenes always carry the credit "Ilustração — cena imaginada" (checked by `tools/validate.py` and the tests).
+- `tools/shots_cartas.py` takes the previews.

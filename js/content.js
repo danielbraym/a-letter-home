@@ -124,7 +124,9 @@ window.ALH_CONTENT = {
   "s7.alt": "A desk with a sealed letter and two framed portraits: Leonildo and Maria Manhente; Octávio and Maria Franco. Artistic composition.",
   "src.mark": "Source",
   "src.mark.aria": "See source",
-  "foot.know": "How we know"
+  "foot.know": "How we know",
+  "nav.cartas": "Letters",
+  "nav.all.cartas": "Letters"
  },
  "pt": {
   "meta.title": "A Letter Home · A família Bryan, do Alabama ao Brasil",
@@ -250,7 +252,9 @@ window.ALH_CONTENT = {
   "s7.alt": "Uma mesa com uma carta lacrada e dois retratos: Leonildo e Maria Manhente; Octávio e Maria Franco. Composição artística.",
   "src.mark": "Fonte",
   "src.mark.aria": "Ver fonte",
-  "foot.know": "Como sabemos"
+  "foot.know": "Como sabemos",
+  "nav.cartas": "Cartas",
+  "nav.all.cartas": "Cartas"
  }
 };
 window.ALH_SEALS = {
@@ -494,6 +498,20 @@ window.ALH_SEALS = {
     "id": "src-ontem-oficina",
     "t": "Newspaper “Ontem” (undated): photo of the workshop, “1909”",
     "c": "Clipping from the newspaper “Ontem,” undated (secondary source), photo caption: “O detalhe fotográfico colhido em 1909 mostra Mário Brayn (E), Guilherme Brayn, José Br[ayn] e Roberto Brayn” [leitura parcial; a completar: título completo, data e página].",
+    "url": "",
+    "st": "confirmed"
+   }
+  ]
+ },
+ "abjuration": {
+  "level": "doc",
+  "en": "The abjuration entry of 27 Jun 1876 (Matriz of Santa Cruz de Campinas, baptism book, fols. 29v–30) records “Leonides Mac Donnah Bryan”, “of American nation, thirty-six years old”, who abjures the heresy (probably “Lutherana”) and professes the Catholic faith. The last syllable of the middle name is an uncertain reading; the book number and fol. 29 are still to be completed.",
+  "pt": "O termo de abjuração de 27/6/1876 (Matriz de Santa Cruz de Campinas, livro de batismos, fls. 29v–30) registra “Leonides Mac Donnah Bryan”, “de nação Americana, de trinta e seis annos”, que abjura a heresia (provavelmente “Lutherana”) e professa a fé católica. A última sílaba do nome do meio é leitura incerta; o número do livro e a fl. 29 ainda estão a completar.",
+  "src": [
+   {
+    "id": "src-abjuration-1876",
+    "t": "Abjuration of Leonidas, Matriz of Campinas (27 Jun 1876)",
+    "c": "Igreja Católica, Matriz de Santa Cruz de Campinas (SP), livro de batismos [a completar: nº do livro], fls. 29v–30 (a fl. 29, com o início da petição, ainda não foi localizada), termo de abjuração de Leonides Mac Donnah Bryan, “de nação Americana, de trinta e seis annos”, 27 jun. 1876; petição e despacho em São Paulo, 20 jun. 1876; certidão de exame do Coadjutor Padre Haroldo de Camargo Dauntre, 27 jun. 1876; Vigário Francisco de Abreu Sampaio; testemunhas [Joa…] de Souza Campos [leitura incerta], José Gonsalves de Sampaio, Elezer Pereira Maia, Porphirio do Amaral e Jorge Francisco de Ramos. Imagem enviada por Daniel Braym, 1/12/2026 (FamilySearch, link a completar).",
     "url": "",
     "st": "confirmed"
    }

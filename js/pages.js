@@ -56,11 +56,23 @@
   var lastY = scrollY; addEventListener("scroll", function () { if (pop.hidden) { lastY = scrollY; return; } if (Math.abs(scrollY - lastY) > 120) closePop(); }, { passive: true });
 
   /* documents filter */
-  $$(".filters button").forEach(function (b) {
+  $$(".filters:not(.cfilters) button").forEach(function (b) {
     b.addEventListener("click", function () {
       var f = b.dataset.filter;
-      $$(".filters button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      $$(".filters:not(.cfilters) button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       $$("#dgrid .dcard").forEach(function (c) { c.hidden = !(f === "all" || c.dataset.level === f); });
+    });
+  });
+
+  /* cartas (letters) filter by category */
+  $$(".cfilters button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.dataset.filter, shown = 0;
+      $$(".cfilters button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      $$(".cartas [data-cat]").forEach(function (c) { var on = f === "all" || c.dataset.cat === f; c.hidden = !on; if (on) shown++; });
+      var lab = $(".cartas .section-label"), g = $("#cgrid"), em = $(".cempty");
+      if (g && lab) lab.hidden = !$$("[data-cat]", g).some(function (c) { return !c.hidden; });
+      if (em) em.hidden = shown > 0;
     });
   });
 
