@@ -450,13 +450,39 @@ def md_body(lang, depth, d, slug):
     flush()
     return "".join(html_out), fontes
 
+VIDEO = CART.get("video", {})
+def yt_id(url):
+    m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{6,})", url or "")
+    return m.group(1) if m else None
+
+def ytlite(lang, depth, vid, poster=None, poster_small=None, alt="", eager=False):
+    """Lite YouTube player: local poster + play <button>; js/ytlite.js injects the youtube-nocookie iframe only on click."""
+    P = prefix(depth); v = VIDEO
+    poster = poster or v.get("poster"); poster_small = poster_small or v.get("poster_small", poster)
+    srcset = (' srcset="%s%s 640w, %s%s 960w" sizes="(max-width: 860px) 100vw, 640px"' % (P, poster_small, P, poster)) if poster_small != poster else ""
+    return (f'<div class="ytlite" data-yt="{e(vid)}" data-title="{e(v.get("title", "YouTube video"))}">'
+            f'<button type="button" class="ytlite__btn" aria-label="{e(v["play"][lang])}">'
+            f'<img class="ytlite__img" src="{P}{poster}"{srcset} width="960" height="540" alt="{e(alt)}" loading="{"eager" if eager else "lazy"}" decoding="async">'
+            f'<span class="ytlite__play" aria-hidden="true"></span></button>'
+            f'<noscript><p class="ytlite__noscript"><a href="https://youtu.be/{e(vid)}" rel="noopener">{e(v["noscript"][lang])}</a></p></noscript></div>')
+
 def video_block(lang, depth, d):
     P = prefix(depth); v = (d.get("video") or "").strip()
     if v:
-        m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/))([\w-]{6,})", v); vm = re.search(r"vimeo\.com/(\d+)", v)
-        src = ("https://www.youtube-nocookie.com/embed/" + m.group(1)) if m else (("https://player.vimeo.com/video/" + vm.group(1)) if vm else v)
-        inner = '<iframe class="video__frame" src="%s" title="%s" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' % (e(src), e(d["titulo"]))
-        return '<h2>%s</h2><div class="video video--live">%s</div>' % (e(cu(lang, "watch")), inner)
+        yid = yt_id(v)
+        if yid:
+            known = yid == VIDEO.get("id")
+            poster = VIDEO.get("poster") if known else None
+            if not poster:
+                bg = carta_cover(lang, d["video_capa"]) if d.get("video_capa") else None
+                poster = bg["src"] if bg else VIDEO.get("poster")
+            player = ytlite(lang, depth, yid, poster, VIDEO.get("poster_small") if known else poster, VIDEO["poster_alt"][lang] if known else "")
+            byline = ('<p class="figcap doc-byline"><span>%s</span><em><a href="%s" rel="noopener">%s</a></em></p>'
+                      % (e(cu(lang, "doc.byline")), e(VIDEO.get("url", "https://youtu.be/" + yid)), e(cu(lang, "doc.youtube")))) if known else ""
+            return '<h2>%s</h2>%s%s' % (e(cu(lang, "watch")), player, byline)
+        vm = re.search(r"vimeo\.com/(\d+)", v)
+        src = ("https://player.vimeo.com/video/" + vm.group(1)) if vm else v
+        return '<h2>%s</h2><div class="video video--live"><iframe class="video__frame" src="%s" title="%s" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' % (e(cu(lang, "watch")), e(src), e(d["titulo"]))
     if not d.get("video_capa"): return ""
     bg = carta_cover(lang, d["video_capa"])
     return ('<h2>%s</h2><div class="video" role="img" aria-label="%s"><img src="%s%s" alt="" loading="lazy" decoding="async"><div class="video__in"><div class="video__play" aria-hidden="true"></div>'
@@ -526,15 +552,18 @@ def p_carta(lang, depth, slug):
         txt = '<span><span class="pn__k">%s</span><span class="pn__t">%s</span></span>' % (e(k), e(od["titulo"]))
         return '<a class="pn%s" href="%s">%s</a>' % (" pn--next" if nxt else "", carta_href(depth, lang, other["slug"]), txt + img if nxt else img + txt)
     nav = (pn(Ls[i - 1], False) if i > 0 else "<span></span>") + (pn(Ls[i + 1], True) if i + 1 < len(Ls) else "<span></span>")
-    return f'''<section class="letter-hero letter-hero--{c['tipo']}"><div class="wrap back-wrap"><a class="back" href="{link(depth, lang, 'letters')}">{e(cu(lang, 'back'))}</a></div>
+    if c["tipo"] == "video":
+        hero_in, cover_title = "", f'<div class="letter-cover"><div class="letter-cover__in"><a class="letter-cover__back" href="{link(depth, lang, 'letters')}">{e(cu(lang, 'back'))}</a>{carta_meta(lang, d)}<h1 class="letter-cover__title">{e(d["titulo"])}</h1><p class="letter-cover__sub">{e(d.get("subtitulo") or d["chamada"])}</p></div></div>'
+    else:
+        hero_in, cover_title = f'<div class="letter-hero__in"><div class="wrap">{carta_meta(lang, d)}<h1 class="letter-hero__title">{e(d["titulo"])}</h1><p class="letter-hero__sub">{e(d.get("subtitulo") or d["chamada"])}</p></div></div>', ""
+    return f'''<section class="letter-hero letter-hero--{c['tipo']}">{"" if c['tipo'] == "video" else f'<div class="wrap back-wrap"><a class="back" href="{link(depth, lang, "letters")}">{e(cu(lang, "back"))}</a></div>'}
     {cover_img(depth, c).replace('loading="lazy"', 'fetchpriority="high"')}<span class="credit-badge">{e(c['credit'])}</span>
-    <div class="letter-hero__in"><div class="wrap">{carta_meta(lang, d)}<h1 class="letter-hero__title">{e(d['titulo'])}</h1>
-    <p class="letter-hero__sub">{e(d.get('subtitulo') or d['chamada'])}</p></div></div></section>
+    {hero_in}</section>{cover_title}
   <article class="article">{text}{video_block(lang, depth, d)}{fontes}</article>
   <nav class="prevnext" aria-label="{e(cu(lang, 'title'))}">{nav}</nav>'''
 
-def cartas_main(lang, depth, body, route):
-    return '<main id="main" class="cartas cartas--trad-%s">%s</main>' % (CCFG["tradicao_cor"], body)
+def cartas_main(lang, depth, body, route, extra=""):
+    return '<main id="main" class="cartas cartas--trad-%s%s">%s</main>' % (CCFG["tradicao_cor"], extra, body)
 
 BUILDERS = {"letters": (lambda lang, depth: "", "cartas.lede"), "the-story": (p_story, "story.lede"), "family-tree": (p_tree, "tree.lede"), "ancestors": (p_ancestors, "anc.lede"),
             "documents": (p_documents, "docs.lede"), "timeline": (p_timeline, "time.lede"), "family-stories": (p_stories, "stories.lede"),
@@ -620,13 +649,13 @@ def build():
         for route, navk, tk in ROUTES:
             fn, ledek = BUILDERS[route]; depth = route.count("/") + 1 + (1 if lang == "pt" else 0)
             if route == "letters":   # Cartas / Letters: own masthead + one page per published letter
-                css = '<link rel="stylesheet" href="%scss/cartas.css">' % prefix(depth)
+                css = '<link rel="stylesheet" href="%scss/ytlite.css"><link rel="stylesheet" href="%scss/cartas.css"><script src="%sjs/ytlite.js" defer></script>' % (prefix(depth), prefix(depth), prefix(depth))
                 write(lang, route, layout(lang, route, depth, cu(lang, "title"), e(cu(lang, "lede")), "", css, cartas_main(lang, depth, p_cartas_list(lang, depth), route)))
                 urls.append(page_url(lang, route))
                 for L in load_cartas():
                     if not carta_published(L): continue
                     r2 = "letters/" + L["slug"]; d2 = depth + 1
-                    write(lang, r2, layout(lang, r2, d2, L[lang]["titulo"], e(L[lang]["chamada"]), "", '<link rel="stylesheet" href="%scss/cartas.css">' % prefix(d2), cartas_main(lang, d2, p_carta(lang, d2, L["slug"]), r2)))
+                    write(lang, r2, layout(lang, r2, d2, L[lang]["titulo"], e(L[lang]["chamada"]), "", '<link rel="stylesheet" href="%scss/ytlite.css"><link rel="stylesheet" href="%scss/cartas.css"><script src="%sjs/ytlite.js" defer></script>' % (prefix(d2), prefix(d2), prefix(d2)), cartas_main(lang, d2, p_carta(lang, d2, L["slug"]), r2)))
                     urls.append(page_url(lang, r2))
                 continue
             body = fn(lang, depth)

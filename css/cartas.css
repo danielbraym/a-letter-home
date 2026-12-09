@@ -196,3 +196,16 @@ html.inner body{background:var(--paper) var(--grain)}
 
 .letter-hero--documento img{filter:brightness(.55) contrast(1.05) sepia(.25)}
 @media (max-width:900px){.letter-hero{aspect-ratio:auto;height:auto;min-height:min(86vh,640px)}.letter-hero__in{padding-top:130px}}
+/* documentary letter: the cover itself carries the title, so the page title sits below the cover (no text over text) */
+.letter-cover{background:var(--paper) var(--grain);padding:30px clamp(20px,4vw,32px) 0}
+.letter-cover__in{max-width:760px;margin:0 auto}
+.letter-cover .meta{color:var(--sepia)}
+.letter-cover .meta .cat{color:var(--wax)}
+.letter-cover__title{margin:0 0 10px;font-family:var(--display);font-weight:500;font-size:clamp(38px,4.6vw,64px);line-height:1.02;color:var(--ink)}
+.letter-cover__sub{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(19px,1.8vw,25px);line-height:1.3;color:var(--ink-2)}
+.letter-cover + .article{padding-top:26px}
+.letter-hero--video img{object-position:50% 50%}
+.letter-hero--video{height:auto;min-height:0;aspect-ratio:16/9;max-height:none}
+@media (max-width:900px){.letter-hero--video{aspect-ratio:16/9;min-height:0;max-height:none}}
+.letter-cover__back{display:inline-block;margin:0 0 14px;font-family:var(--sc);font-size:14px;letter-spacing:.1em;color:var(--sepia);text-decoration:none}
+.letter-cover__back:hover{color:var(--wax)}

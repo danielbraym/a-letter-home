@@ -126,7 +126,15 @@
   "src.mark.aria": "See source",
   "foot.know": "How we know",
   "nav.cartas": "Letters",
-  "nav.all.cartas": "Letters"
+  "nav.all.cartas": "Letters",
+  "doc.kicker": "The documentary · video",
+  "doc.title": "Watch the documentary",
+  "doc.text": "The story this letter tells, now in video: the Bryan family’s story, from Alabama to Brazil. Documentary by Daniel Braym, on YouTube.",
+  "doc.letter": "Read the letter →",
+  "doc.youtube": "Watch on YouTube ↗",
+  "doc.play": "Play the video: A LETTER HOME - From Tarboro to Campinas: The Genealogical History of the Bryan Family in Brazil",
+  "doc.noscript": "Watch the video on YouTube",
+  "doc.alt": "Thumbnail of the documentary: a sepia workshop with a table of coffee beans and the words “A Letter Home — From Alabama to Brazil”."
  },
  "pt": {
   "meta.title": "A Letter Home · A família Bryan, do Alabama ao Brasil",
@@ -254,6 +262,14 @@
   "src.mark.aria": "Ver fonte",
   "foot.know": "Como sabemos",
   "nav.cartas": "Cartas",
-  "nav.all.cartas": "Cartas"
+  "nav.all.cartas": "Cartas",
+  "doc.kicker": "O documentário · vídeo",
+  "doc.title": "Assista ao documentário",
+  "doc.text": "A história que esta carta conta, agora em vídeo: a história da família Bryan, do Alabama ao Brasil. Documentário de Daniel Braym, no YouTube.",
+  "doc.letter": "Ler a carta →",
+  "doc.youtube": "Ver no YouTube ↗",
+  "doc.play": "Reproduzir o vídeo: A LETTER HOME - From Tarboro to Campinas: The Genealogical History of the Bryan Family in Brazil",
+  "doc.noscript": "Assistir ao vídeo no YouTube",
+  "doc.alt": "Miniatura do documentário: uma oficina em sépia, com uma mesa de grãos de café e as palavras “A Letter Home — From Alabama to Brazil”."
  }
 }

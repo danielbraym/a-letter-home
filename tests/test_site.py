@@ -217,7 +217,44 @@ class T5Cartas(unittest.TestCase):
         sm = (WWW / "sitemap.xml").read_text(encoding="utf-8"); self.assertIn("/pt/letters/o-inventor-e-o-moinho/", sm)
         self.assertIn('name="robots" content="noindex', self.page("pt/letters/o-inventor-e-o-moinho"))
     def test_filters_and_counts(self):
-        h = self.page("pt/letters"); self.assertIn('data-filter="videos"', h); self.assertRegex(h, r'data-filter="all"[^>]*>Todas <span class="n">5</span>')
+        h = self.page("pt/letters"); self.assertIn('data-filter="videos"', h); self.assertRegex(h, r'data-filter="all"[^>]*>Todas <span class="n">6</span>')
+
+class T6Documentary(unittest.TestCase):
+    """Lite YouTube player (click-to-load), documentary letter, home documentary block."""
+    @classmethod
+    def setUpClass(cls): build()
+    def rd(self, p): return (WWW / p).read_text(encoding="utf-8")
+    def test_no_youtube_iframe_before_click_and_local_poster(self):
+        for p in ("index.html", "pt/letters/o-documentario/index.html", "letters/o-documentario/index.html"):
+            h = self.rd(p)
+            self.assertNotRegex(h, r"<iframe[^>]+youtube", p)
+            self.assertIn('class="ytlite" data-yt="zESyb6nIaMU"', h, p)
+            self.assertIn('assets/img/video/documentario-capa-960.webp', h, p)
+            self.assertNotIn("i.ytimg.com", h, p)
+            self.assertIn("<noscript>", h, p); self.assertIn("https://youtu.be/zESyb6nIaMU", h, p)
+            self.assertRegex(h, r'<button type="button" class="ytlite__btn" [^>]*aria-label="[^"]+"', p)
+            self.assertIn("js/ytlite.js", h, p)
+        js = (ROOT / "js/ytlite.js").read_text(encoding="utf-8")
+        self.assertIn("https://www.youtube-nocookie.com/embed/", js); self.assertIn("autoplay=1", js)
+    def test_documentary_letter_pt_en_dated_and_near_top(self):
+        for pre, date in (("pt/", "9 de dezembro de 2026"), ("", "December 9, 2026")):
+            h = self.rd(pre + "letters/o-documentario/index.html")
+            self.assertIn(date, h); self.assertIn("From Tarboro to Campinas: The Genealogical History of the Bryan Family in Brazil", h)
+            self.assertIn('name="robots" content="noindex', h)
+        lst = self.rd("pt/letters/index.html")
+        cards = re.findall(r'data-cat="([^"]+)"', lst)
+        self.assertEqual(cards[0], "historias")           # featured stays "O inventor e o moinho"
+        self.assertIn("letters/o-documentario/", lst)
+        first_grid = lst[lst.index('id="cgrid"'):]
+        self.assertIn("o-documentario", re.search(r'href="[^"]+"', first_grid).group(0))
+    def test_home_block_pt_en_strings(self):
+        home = json.loads((ROOT / "content/home.json").read_text(encoding="utf-8"))
+        for l in ("en", "pt"):
+            for k in ("doc.kicker", "doc.title", "doc.text", "doc.letter", "doc.youtube", "doc.play", "doc.noscript", "doc.alt"): self.assertTrue(home[l].get(k), l + k)
+        self.assertIn('id="documentary"', self.rd("index.html"))
+    def test_seal_levels_in_documentary_letter(self):
+        h = self.rd("pt/letters/o-documentario/index.html")
+        for par in re.findall(r"<p[ >].*?</p>", h, re.S): self.assertLessEqual(par.count("<button"), 1)
 
 import urllib.parse  # noqa
 if __name__ == "__main__": unittest.main()

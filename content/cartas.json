@@ -122,6 +122,17 @@
     "en": "",
     "pt": ""
    }
+  },
+  "documentario": {
+   "src": "assets/img/video/documentario-capa-960.webp",
+   "w": 960,
+   "h": 540,
+   "tipo": "video",
+   "pos": "50% 50%",
+   "alt": {
+    "en": "Thumbnail of the documentary “A Letter Home”: a sepia workshop and the words “A Letter Home — From Alabama to Brazil”.",
+    "pt": "Miniatura do documentário “A Letter Home”: uma oficina em sépia e as palavras “A Letter Home — From Alabama to Brazil”."
+   }
   }
  },
  "credito": {
@@ -140,6 +151,10 @@
   "restauracao": {
    "en": "Artistic restoration",
    "pt": "Restauração artística"
+  },
+  "video": {
+   "en": "Video · YouTube",
+   "pt": "Vídeo · YouTube"
   }
  },
  "ui": {
@@ -156,7 +171,7 @@
    "photos": "See the photos",
    "soon": "Coming soon",
    "min": "min read",
-   "watch": "Watch",
+   "watch": "Watch the documentary",
    "video.soon": "Video of this letter",
    "video.soon.d": "Reserved space · coming soon",
    "video.note": "When there is a video, it goes here, right after the story.",
@@ -175,7 +190,9 @@
    "filter": "Filter letters",
    "empty": "No letters in this category yet.",
    "lede": "Stories, videos, restored photos and research finds, one new letter at a time.",
-   "main": "Letters"
+   "main": "Letters",
+   "doc.byline": "Documentary by Daniel Braym · YouTube",
+   "doc.youtube": "Watch on YouTube ↗"
   },
   "pt": {
    "title": "Cartas",
@@ -190,7 +207,7 @@
    "photos": "Ver as fotos",
    "soon": "Em breve",
    "min": "min de leitura",
-   "watch": "Assista",
+   "watch": "Assista ao documentário",
    "video.soon": "Vídeo desta carta",
    "video.soon.d": "Espaço reservado · em breve",
    "video.note": "Quando houver um vídeo, ele entra aqui, logo depois da história.",
@@ -209,7 +226,48 @@
    "filter": "Filtrar cartas",
    "empty": "Ainda não há cartas nesta categoria.",
    "lede": "Histórias, vídeos, fotos restauradas e achados da pesquisa, uma carta nova de cada vez.",
-   "main": "Cartas"
+   "main": "Cartas",
+   "doc.byline": "Documentário de Daniel Braym · YouTube",
+   "doc.youtube": "Ver no YouTube ↗"
+  }
+ },
+ "video": {
+  "_doc": "Documentary on YouTube (oEmbed checked 9 Dec 2026: title below, channel Daniel Braym @DanielBraym). Duration 4:07 and playableInEmbed=true read from the watch page (oEmbed has no duration). Thumbnail saved locally (sddefault, letterbox removed) so nothing is requested from YouTube before play.",
+  "id": "zESyb6nIaMU",
+  "url": "https://youtu.be/zESyb6nIaMU",
+  "title": "A LETTER HOME - From Tarboro to Campinas: The Genealogical History of the Bryan Family in Brazil",
+  "channel": "Daniel Braym",
+  "channel_url": "https://www.youtube.com/@DanielBraym",
+  "duration": "4:07",
+  "poster": "assets/img/video/documentario-capa-960.webp",
+  "poster_small": "assets/img/video/documentario-capa-640.webp",
+  "poster_alt": {
+   "en": "Thumbnail of the documentary: a sepia workshop with a table of coffee beans and the words “A Letter Home — From Alabama to Brazil”.",
+   "pt": "Miniatura do documentário: uma oficina em sépia, com uma mesa de grãos de café e as palavras “A Letter Home — From Alabama to Brazil”."
+  },
+  "home": {
+   "en": {
+    "kicker": "The documentary · video",
+    "title": "Watch the documentary",
+    "text": "The story this letter tells, now in video: the Bryan family’s story, from Alabama to Brazil. Documentary by Daniel Braym, on YouTube.",
+    "letter": "Read the letter →",
+    "youtube": "Watch on YouTube ↗"
+   },
+   "pt": {
+    "kicker": "O documentário · vídeo",
+    "title": "Assista ao documentário",
+    "text": "A história que esta carta conta, agora em vídeo: a história da família Bryan, do Alabama ao Brasil. Documentário de Daniel Braym, no YouTube.",
+    "letter": "Ler a carta →",
+    "youtube": "Ver no YouTube ↗"
+   }
+  },
+  "play": {
+   "en": "Play the video: A LETTER HOME - From Tarboro to Campinas: The Genealogical History of the Bryan Family in Brazil",
+   "pt": "Reproduzir o vídeo: A LETTER HOME - From Tarboro to Campinas: The Genealogical History of the Bryan Family in Brazil"
+  },
+  "noscript": {
+   "en": "Watch the video on YouTube",
+   "pt": "Assistir ao vídeo no YouTube"
   }
  }
 }

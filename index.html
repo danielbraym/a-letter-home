@@ -14,6 +14,7 @@
 <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ytlite.css">
 <link rel="stylesheet" href="css/v2.css">
 <link rel="stylesheet" href="css/v3.css">
 <script>/* language + motion flags before paint */
@@ -350,6 +351,27 @@ document.documentElement.classList.add('js');})();</script>
 </section>
 </main>
 
+<!-- documentary (lite YouTube player: the iframe is only loaded on click, js/ytlite.js) -->
+<section class="docu" id="documentary" aria-labelledby="docu-title">
+  <div class="docu__in">
+    <div class="docu__copy">
+      <p class="docu__k" data-i18n="doc.kicker"></p>
+      <h2 class="docu__title" id="docu-title" data-i18n="doc.title"></h2>
+      <p class="docu__text" data-i18n="doc.text"></p>
+      <p class="docu__links"><a href="letters/o-documentario/" data-route="letters/o-documentario" data-i18n="doc.letter"></a><a href="https://youtu.be/zESyb6nIaMU" rel="noopener" data-i18n="doc.youtube"></a></p>
+    </div>
+    <div class="docu__player">
+      <div class="ytlite" data-yt="zESyb6nIaMU" data-title="A LETTER HOME - From Tarboro to Campinas: The Genealogical History of the Bryan Family in Brazil">
+        <button type="button" class="ytlite__btn" data-i18n-aria="doc.play" aria-label="Play the video">
+          <img class="ytlite__img" src="assets/img/video/documentario-capa-960.webp" srcset="assets/img/video/documentario-capa-640.webp 640w, assets/img/video/documentario-capa-960.webp 960w" sizes="(max-width: 860px) 100vw, 640px" width="960" height="540" alt="" data-i18n-alt="doc.alt" loading="lazy" decoding="async">
+          <span class="ytlite__play" aria-hidden="true"></span>
+        </button>
+        <noscript><p class="ytlite__noscript"><a href="https://youtu.be/zESyb6nIaMU" rel="noopener" data-i18n="doc.noscript">Watch the video on YouTube</a></p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="foot__in">
     <a class="brand brand--foot" href="#s1"><svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><use href="#wax"/></svg><span class="brand__name">A Letter Home</span></a>
@@ -397,6 +419,7 @@ document.documentElement.classList.add('js');})();</script>
 
 <script src="assets/img/cenas/manifest.js"></script>
 <script src="js/content.js"></script>
+<script src="js/ytlite.js" defer></script>
 <script src="js/main.js"></script>
 </body>
 </html>
