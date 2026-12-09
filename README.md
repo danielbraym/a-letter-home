@@ -59,12 +59,7 @@ python3 -m unittest discover -s tests -v
 
 **Páginas geradas (EN em `/<rota>/`, PT em `/pt/<rota>/`):** the-story, family-tree, ancestors (+ 1 página por pessoa), documents (filtro por selo + registro dos selos + lista de fontes), timeline, family-stories, are-you-a-bryan, services, about, contact. Também `data/tree.ged` (GEDCOM 5.5.1, sem dados de vivos), `data/tree.json`, `sitemap.xml`, `robots.txt` (Disallow enquanto `noindex`), `_headers` (X-Robots-Tag noindex), `404.html`.
 
-**Formulário:** `content/site.json → form_endpoint`.
-- vazio = POST `api/contact` (servidor local grava em `data-local/messages.jsonl`; em Cloudflare Pages usa `functions/api/contact.js`);
-- Netlify: o formulário já tem `data-netlify` (usar `form_endpoint: "/"`);
-- Formspree: colar a URL `https://formspree.io/f/...`.
-
-Se o envio falhar, a página mostra um link `mailto:` já preenchido. Sem JS, aparece só o e-mail.
+**Formulário (desde 9/12/2026):** os formulários de Contato, Serviços e "Você é um Bryan?" são enviados por POST nativo para o FormSubmit (`https://formsubmit.co/daniel.braym@gmail.com`), que entrega em `content/site.json → contact_email`. Campos ocultos: `_subject`, `_template=table`, `_next` (página de agradecimento do site: `/thank-you/` EN, `/pt/obrigado/` PT, URL absoluta com o sub-caminho) e o honeypot `_honey`. O reCAPTCHA do FormSubmit fica ligado (padrão). O `js/pages.js` não intercepta mais o envio. O endereço precisa ser ativado uma vez pelo link do e-mail de ativação do FormSubmit.
 
 **Fontes da Rachel:** quando `genealogia-bryan/site/fontes-selos-v1.md` existir, atualizar `content/sources.json` (trocar `status` para `confirmed` e a `citation`). O build avisa quantas fontes ainda são placeholder/rascunho. Regra testada: o selo da ponte Alabama = Campinas (`petition`) precisa continuar `strong`.
 
@@ -78,7 +73,7 @@ Se o envio falhar, a página mostra um link `mailto:` já preenchido. Sem JS, ap
 ## GitHub Pages (Dec 2026)
 - Live (pre-launch, `noindex`): https://danielbraym.github.io/a-letter-home/ — deployed by `.github/workflows/pages.yml` on every push to `main` (validate → tests → build → sub-path crawl → Pages).
 - `ALH_BASE_URL=https://danielbraym.github.io/a-letter-home python3 tools/build.py` sets canonical/sitemap/404 for the sub-path; without it the build uses `content/site.json` `base_url` (custom domain). `python3 tools/check_subpath.py` crawls `www/` under `/a-letter-home/`.
-- Not active on Pages: the contact form (no backend; the page falls back to a mailto link whose address is now daniel.braym@gmail.com), `_headers`, `netlify.toml`, `functions/`. Search engines are told to stay away (`robots.txt` Disallow + noindex meta) until launch.
+- Contact form: sent by FormSubmit to daniel.braym@gmail.com (activation by Daniel pending). Not used on Pages: `_headers`, `netlify.toml`, `functions/`. Search engines are told to stay away (`robots.txt` Disallow + noindex meta) until launch.
 
 ## Cartas / Letters (Dec 2026, branch `cartas`, NOT published)
 - New section at `/letters/` (EN "Letters") and `/pt/letters/` (PT "Cartas"), from Natasha's proposal (`genealogia-bryan/site/proposta-cartas/`). Own item in the top bar and menu.

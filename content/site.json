@@ -7,7 +7,7 @@
   "contact_email": "daniel.braym@gmail.com",
   "_contact_note": "Contact address given by Daniel (9/12/2026).",
   "form_endpoint": "",
-  "_form_note": "Empty = local/dev fallback (POST /api/contact on tools/serve.py, or mailto). Set to a Formspree URL, or leave empty and deploy on Netlify (data-netlify form) / Cloudflare Pages (functions/api/contact.js).",
+  "_form_note": "Not used since 9/12/2026: the contact forms post directly to FormSubmit (https://formsubmit.co/<contact_email>), which emails Daniel. Kept empty.",
   "languages": ["en", "pt"],
   "social": {
     "_note": "Social accounts given by Daniel (9/12/2026). Facebook page is named 'A Letter Home'; no public URL confirmed, so it is shown as plain text.",

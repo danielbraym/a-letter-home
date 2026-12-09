@@ -336,7 +336,7 @@ class T7Cunhados(unittest.TestCase):
 
 
 class T8ContactSocial(unittest.TestCase):
-    """Contact email + social links (Daniel, 9/12/2026): footer everywhere, Contact and Services pages."""
+    """Contact email + social links (Daniel, 9/12/2026): footer everywhere with a compact email and one "X / Redes" menu; no box above the forms."""
     MAIL = "mailto:daniel.braym@gmail.com"
     X = '<a href="https://x.com/_aletterhome" rel="noopener">@_aletterhome</a>'
     IG = '<a href="https://www.instagram.com/_aletterhome/" rel="noopener">@_aletterhome</a>'
@@ -352,13 +352,21 @@ class T8ContactSocial(unittest.TestCase):
             self.assertIn(self.MAIL, f, str(p)); self.assertIn(self.X, f, str(p)); self.assertIn(self.IG, f, str(p))
             self.assertIn('<span class="soc__net">Facebook</span> <span class="soc__plain">A Letter Home</span>', f, str(p))
             self.assertNotIn("facebook.com", f, str(p))
-    def test_contact_and_services_pages_show_email(self):
+    def test_footer_social_is_one_details_menu(self):
+        for p in self.pages():
+            f = re.search(r"<footer.*?</footer>", p.read_text(encoding="utf-8"), flags=re.S).group(0)
+            self.assertEqual(f.count('<details class="socmenu">'), 1, str(p))
+            self.assertNotIn("foot__soc-list", f, str(p))
+            self.assertIn("js/socmenu.js", p.read_text(encoding="utf-8"), str(p))
+        self.assertIn('<span>X / Redes</span>', self.rd("pt/contact/index.html"))
+        self.assertIn('<span>X / Social</span>', self.rd("contact/index.html"))
+        self.assertIn('data-i18n="foot.social">X / Social</span>', self.rd("index.html"))
+    def test_no_contact_box_above_forms(self):
         for pre in ("pt/", ""):
             for route in ("contact", "services"):
-                h = self.rd(pre + route + "/index.html")
-                main = re.search(r"<main.*?</main>", h, flags=re.S).group(0)
-                self.assertIn('<div class="contact-direct">', main)
-                self.assertIn(self.MAIL, main); self.assertIn(self.X, main); self.assertIn(self.IG, main)
+                main = re.search(r"<main.*?</main>", self.rd(pre + route + "/index.html"), flags=re.S).group(0)
+                self.assertNotIn("contact-direct", main)
+                self.assertNotIn("socmenu", main)
     def test_no_contact_placeholders_left(self):
         for p in WWW.rglob("*.html"):
             h = p.read_text(encoding="utf-8")
@@ -368,3 +376,36 @@ class T8ContactSocial(unittest.TestCase):
     def test_footer_labels_pt_en(self):
         self.assertIn('<span class="soc__net">E-mail</span>', self.rd("pt/contact/index.html"))
         self.assertIn('data-i18n="foot.email">Email</span>', self.rd("index.html"))
+
+class T9FormSubmit(unittest.TestCase):
+    """Forms post natively to FormSubmit (Daniel's email) and redirect to the site's thank-you pages."""
+    BASE = "https://danielbraym.github.io/a-letter-home/"
+    def rd(self, p): return (WWW / p).read_text(encoding="utf-8")
+    def forms(self):
+        out = {}
+        for pre in ("pt/", ""):
+            for route in ("contact", "services", "are-you-a-bryan"):
+                h = self.rd(pre + route + "/index.html")
+                out[pre + route] = re.search(r'<form class="cform".*?</form>', h, flags=re.S).group(0)
+        return out
+    def test_action_and_hidden_fields(self):
+        for k, f in self.forms().items():
+            self.assertIn('method="POST" action="https://formsubmit.co/daniel.braym@gmail.com"', f, k)
+            self.assertIn('<input type="hidden" name="_template" value="table">', f, k)
+            self.assertIn('name="_honey"', f, k)
+            subj = "A Letter Home: nova mensagem do site" if k.startswith("pt/") else "A Letter Home: new message from the site"
+            self.assertIn('<input type="hidden" name="_subject" value="%s">' % subj, f, k)
+            nxt = "pt/obrigado/" if k.startswith("pt/") else "thank-you/"
+            self.assertRegex(f, r'<input type="hidden" name="_next" value="https://[^"]+/%s">' % re.escape(nxt), k)
+            for fld in ('name="name"', 'name="email"', 'name="message"'): self.assertIn(fld, f, k)
+            self.assertNotIn("_captcha", f, k)   # reCAPTCHA stays on (FormSubmit default)
+    def test_no_js_interception_or_mailto_fallback(self):
+        self.assertNotIn("cform", (ROOT / "js" / "pages.js").read_text(encoding="utf-8"))
+        for k, f in self.forms().items():
+            self.assertNotIn("data-mailto", f, k); self.assertNotIn("cform__fail", f, k); self.assertNotIn("noscript", f, k)
+    def test_thank_you_pages(self):
+        for p, title, other in (("thank-you/index.html", "Thank you", "pt/obrigado/"), ("pt/obrigado/index.html", "Obrigado", "thank-you/")):
+            h = self.rd(p)
+            self.assertIn("<h1 class=\"page__title\">%s</h1>" % title, h)
+            self.assertIn('name="robots" content="noindex', h)
+            self.assertIn(other + '"', h)

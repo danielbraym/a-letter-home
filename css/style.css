@@ -433,11 +433,23 @@ html.rm .scene.has-art .layer.is-art{transform:none!important}
 @media (max-width:600px){#pop{max-height:min(560px,72vh)}}
 
 /* ---------- footer: contact + social (email, X, Instagram, Facebook) ---------- */
-.foot__soc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:flex-end;font-family:var(--sc);font-size:15px;letter-spacing:.04em}
+.foot__soc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;justify-content:flex-end;font-family:var(--sc);font-size:15px;letter-spacing:.04em}
 .foot__soc-mail{margin:0}
-.foot__soc-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
-.foot__soc-list li{display:inline-flex;gap:6px;align-items:baseline}
-.soc__net{opacity:.6;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.foot__soc a,.foot--inner .foot__soc a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease),opacity .3s;opacity:.9}
+.foot__soc a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease),opacity .3s;opacity:.9}
 .foot__soc a:hover,.foot__soc a:focus-visible{opacity:1;background-size:100% 1px}
+/* "X / Redes" menu (<details>) */
+.socmenu{position:relative}
+.socmenu__btn{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:4px 0;opacity:.82;letter-spacing:.06em;user-select:none}
+.socmenu__btn::-webkit-details-marker{display:none}
+.socmenu__btn::marker{content:""}
+.socmenu__btn::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ease)}
+.socmenu[open] .socmenu__btn::after{transform:translateY(1px) rotate(225deg)}
+.socmenu__btn:hover{opacity:1}
+.socmenu__btn:focus-visible{outline:2px solid #d9b26f;outline-offset:3px}
+.socmenu__list{position:absolute;right:0;bottom:calc(100% + 10px);z-index:20;min-width:230px;margin:0;padding:10px 16px;list-style:none;background:#211a14;border:1px solid #d9b26f55;border-radius:6px;box-shadow:0 10px 28px #00000066;text-align:left}
+.socmenu__list li{display:flex;gap:10px;align-items:baseline;padding:6px 0;white-space:nowrap}
+.socmenu__list li+li{border-top:1px solid #e9dcc21f}
+.socmenu__list .soc__net{min-width:76px}
+.socmenu__list .soc__plain{opacity:.85}
 @media (max-width:900px){.foot__soc{justify-content:flex-start}}
+@media (max-width:480px){.socmenu__list{min-width:210px;max-width:calc(100vw - 40px)}}

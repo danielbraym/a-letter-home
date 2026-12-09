@@ -146,17 +146,16 @@ def soc_items(lang):
 def mail_link():
     m = e(SITE["contact_email"]); return '<a href="mailto:%s">%s</a>' % (m, m)
 
+SOC_LABEL = {"en": "X / Social", "pt": "X / Redes"}
+
 def foot_social(lang, home=False):
+    """Footer: compact email (mailto) + one discreet 'X / Redes' <details> menu with X, Instagram and Facebook."""
     t = SOC_UI[lang]
     lab = '<span class="soc__net" data-i18n="foot.email">%s</span>' % e(t["email"]) if home else '<span class="soc__net">%s</span>' % e(t["email"])
-    aria = ' data-i18n-aria="foot.social"' if home else ''
+    summ = '<span data-i18n="foot.social">%s</span>' % e(SOC_LABEL[lang]) if home else '<span>%s</span>' % e(SOC_LABEL[lang])
     return ('<div class="foot__soc"><p class="foot__soc-mail">%s %s</p>'
-            '<ul class="foot__soc-list" aria-label="%s"%s>%s</ul></div>') % (lab, mail_link(), e(t["social"]), aria, soc_items(lang))
-
-def contact_direct(lang):
-    t = SOC_UI[lang]
-    return ('<div class="contact-direct"><p class="contact-direct__mail"><span class="soc__net">%s</span> %s</p>'
-            '<ul class="contact-direct__soc" aria-label="%s">%s</ul></div>') % (e(t["email"]), mail_link(), e(t["social"]), soc_items(lang))
+            '<details class="socmenu"><summary class="socmenu__btn">%s</summary>'
+            '<ul class="socmenu__list">%s</ul></details></div>') % (lab, mail_link(), summ, soc_items(lang))
 
 # ---------------------------------------------------------------- layout
 def layout(lang, route, depth, title, lede, body, extra_head="", main_html=None):
@@ -234,6 +233,7 @@ def layout(lang, route, depth, title, lede, body, extra_head="", main_html=None)
 <script>window.ALH_PAGE={{lang:"{lang}",seal:{json.dumps({l: {'name': h(lang, 'seal.' + l), 'd': h(lang, 'seal.' + l + '.d')} for l in ['doc', 'strong', 'trad']}, ensure_ascii=False)}}};</script>
 <script src="{P}js/sources.js" defer></script>
 <script src="{P}js/pages.js" defer></script>
+<script src="{P}js/socmenu.js" defer></script>
 </body>
 </html>
 """
@@ -385,13 +385,22 @@ def p_stories(lang, depth):
             if f["seal"] == "trad": out.append('<blockquote class="story">%s %s <cite>%s</cite></blockquote>' % (e(f[lang]), seal_btn(lang, "trad", f[lang], f["sources"]), person_link(depth, lang, p["id"])))
     return '<div class="stories">%s</div>' % "".join(out)
 
+FORMSUBMIT = "https://formsubmit.co/" + SITE["contact_email"]
+THANKS = {"en": "thank-you", "pt": "obrigado"}
+
+def abs_url(lang, route):
+    return SITE["base_url"].rstrip("/") + "/" + page_url(lang, route)
+
 def form(lang, depth, kind):
-    action = SITE["form_endpoint"] or (prefix(depth) + "api/contact")
+    """Contact form -> FormSubmit (POST to https://formsubmit.co/<Daniel's email>), then redirect to the site's thank-you page.
+    Native browser submit (no JS interception). reCAPTCHA left on (FormSubmit default, recommended); _honey honeypot."""
     branch = ('<label>%s<input name="branch" autocomplete="off"></label>' % e(u(lang, "bryan.branch"))) if kind == "bryan" else ""
-    mail = SITE["contact_email"]
-    return f"""<form class="cform" name="{kind}" method="POST" action="{e(action)}" data-netlify="true" netlify-honeypot="bot-field" data-mailto="{e(mail)}">
-<input type="hidden" name="form-name" value="{kind}"><input type="hidden" name="lang" value="{lang}">
-<p class="hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    return f"""<form class="cform" name="{kind}" method="POST" action="{e(FORMSUBMIT)}">
+<input type="hidden" name="_subject" value="{e(u(lang, 'form.subject'))}">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="{e(abs_url(lang, THANKS[lang]))}">
+<input type="hidden" name="form" value="{kind}"><input type="hidden" name="lang" value="{lang}">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="cform__req">{e(u(lang, 'form.req'))}</p>
 <label>{e(u(lang, 'form.name'))} *<input name="name" required autocomplete="name"></label>
 <label>{e(u(lang, 'form.email'))} *<input name="email" type="email" required autocomplete="email"></label>
@@ -399,19 +408,16 @@ def form(lang, depth, kind):
 <label>{e(u(lang, 'form.msg'))} *<textarea name="message" rows="6" required></textarea></label>
 <label class="cform__chk"><input type="checkbox" name="consent" required> {e(u(lang, 'form.consent'))} *</label>
 <button class="cta" type="submit"><span>{e(u(lang, 'form.send'))}</span><i aria-hidden="true">→</i></button>
-<p class="cform__ok" role="status" hidden>{e(u(lang, 'form.ok'))}</p>
-<p class="cform__fail" role="alert" hidden>{e(u(lang, 'form.fail'))} <a class="cform__mail" href="mailto:{e(mail)}">{e(u(lang, 'form.mail'))}</a> ({e(mail)})</p>
-<noscript><p>{e(u(lang, 'form.fail'))} <a href="mailto:{e(mail)}">{e(mail)}</a></p></noscript>
 </form>"""
 
 def p_bryan(lang, depth): return form(lang, depth, "bryan")
 def p_services(lang, depth):
     cards = "".join('<article class="svc"><h2>%s</h2><p>%s</p></article>' % (e(u(lang, "services.s%d" % i)), e(u(lang, "services.s%dd" % i))) for i in (1, 2, 3))
-    return '<div class="svcs">%s</div><p class="ph-flag">%s</p><h2 class="svc__contact">%s</h2>%s' % (cards, e(u(lang, "services.items")), e(u(lang, "contact.title")), contact_direct(lang) + form(lang, depth, "services"))
+    return '<div class="svcs">%s</div><p class="ph-flag">%s</p><h2 class="svc__contact">%s</h2>%s' % (cards, e(u(lang, "services.items")), e(u(lang, "contact.title")), form(lang, depth, "services"))
 def p_about(lang, depth):
     m = "".join('<li><span class="seal seal--static seal--%s"></span> %s</li>' % (l, e(u(lang, "about.m%d" % i))) for i, l in ((1, "doc"), (2, "strong"), (3, "trad")))
     return '<section class="prose"><h2>%s</h2><ul class="method">%s</ul><p>%s</p></section>' % (e(u(lang, "about.method")), m, e(u(lang, "about.bridge")))
-def p_contact(lang, depth): return contact_direct(lang) + form(lang, depth, "contact")
+def p_contact(lang, depth): return form(lang, depth, "contact")
 
 # ---------------------------------------------------------------- Cartas / Letters
 CART = load("cartas.json"); CCFG = CART["config"]; CUI = CART["ui"]
@@ -744,6 +750,18 @@ def build():
             route = "ancestors/" + p["id"]; depth = 2 + (1 if lang == "pt" else 0)
             write(lang, route, layout(lang, route, depth, p["name"], e(p["summary"][lang]), p_person(lang, depth, p)))
             urls.append(page_url(lang, route))
+    # thank-you pages for the FormSubmit redirect (_next): /thank-you/ (EN) and /pt/obrigado/ (PT); noindex via layout; not in the sitemap
+    for lang in LANGS:
+        other = "pt" if lang == "en" else "en"
+        depth = 1 + (1 if lang == "pt" else 0)
+        body = '<section class="prose thanks"><p><a class="cta" href="%s"><span>%s</span><i aria-hidden="true">→</i></a></p></section>' % (link(depth, lang), e(u(lang, "thanks.back")))
+        page = layout(lang, THANKS[lang], depth, u(lang, "thanks.title"), e(u(lang, "thanks.lede")), body)
+        # language switch (header) + hreflang alternate: each language has its own slug
+        page = page.replace('<a href="%s" hreflang="%s"' % (link(depth, other, THANKS[lang]), other),
+                            '<a href="%s" hreflang="%s"' % (link(depth, other, THANKS[other]), other))
+        page = re.sub(r'(<link rel="alternate" hreflang="%s" href="[^"]*/)(%s/)">' % (other, re.escape(THANKS[lang])),
+                      lambda m: m.group(1) + THANKS[other] + '/">', page)
+        d = OUT / page_url(lang, THANKS[lang]); d.mkdir(parents=True, exist_ok=True); (d / "index.html").write_text(page, encoding="utf-8")
     (OUT / "data").mkdir()
     (OUT / "data" / "tree.ged").write_text(gedcom(), encoding="utf-8")
     (OUT / "data" / "tree.json").write_text(tree_json(), encoding="utf-8")

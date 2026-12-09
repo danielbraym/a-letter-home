@@ -131,12 +131,3 @@ html.inner{scroll-behavior:smooth}
 .page--the-story .illus{margin:18px 0 6px}
 /* secondary source label (compiled / later research): text label, no verification-seal dot */
 .src-kind{display:inline-block;vertical-align:middle;margin-left:.35em;padding:1px 8px;border:1px solid #8a735766;border-radius:10px;font-family:var(--sc);font-size:12px;letter-spacing:.06em;color:#4a3926;white-space:nowrap}
-
-/* contact + social block on the Contact and Services pages */
-.contact-direct{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin:0 0 26px;padding:16px 20px;border:1px solid #7a5a3a44;border-radius:6px;background:#fffaf066;max-width:620px;font-family:var(--sc);font-size:17px;letter-spacing:.03em}
-.contact-direct__mail{margin:0}
-.contact-direct__soc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
-.contact-direct__soc li{display:inline-flex;gap:6px;align-items:baseline}
-.contact-direct .soc__net{font-size:13px}
-.contact-direct a{color:inherit;text-decoration:underline;text-decoration-color:#7a5a3a88;text-underline-offset:3px}
-.contact-direct a:hover{text-decoration-color:currentColor}

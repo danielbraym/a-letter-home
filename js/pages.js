@@ -1,4 +1,4 @@
-/* A Letter Home · internal pages (vanilla). Drawer, seal popover with sources, document filters, contact form with fallback. */
+/* A Letter Home · internal pages (vanilla). Drawer, seal popover with sources, document filters, contact form posts natively to FormSubmit. */
 (function () {
   "use strict";
   var P = window.ALH_PAGE || { lang: "en", seal: {} }, SRC = window.ALH_SOURCES || {}, ST = (window.ALH_SRC_STATUS || {})[P.lang] || {};
@@ -77,20 +77,4 @@
     });
   });
 
-  /* contact form: POST (endpoint / Netlify / local server) -> on failure, mailto fallback */
-  $$("form.cform").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (form.elements["bot-field"] && form.elements["bot-field"].value) return;
-      var ok = $(".cform__ok", form), fail = $(".cform__fail", form), btn = $("button[type=submit]", form);
-      ok.hidden = fail.hidden = true; btn.disabled = true;
-      var data = new URLSearchParams(new FormData(form));
-      var body = ["name", "email", "branch", "message"].filter(function (k) { return form.elements[k]; }).map(function (k) { return k + ": " + form.elements[k].value; }).join("\n");
-      $(".cform__mail", form).href = "mailto:" + form.dataset.mailto + "?subject=" + encodeURIComponent("A Letter Home · " + form.getAttribute("name")) + "&body=" + encodeURIComponent(body);
-      fetch(form.action, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" }, body: data.toString() })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); ok.hidden = false; form.reset(); })
-        .catch(function () { fail.hidden = false; })
-        .then(function () { btn.disabled = false; });
-    });
-  });
 })();
