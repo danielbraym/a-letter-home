@@ -298,13 +298,13 @@ class T7Cunhados(unittest.TestCase):
             self.assertIn(obit, figs[2])
             for img in ("obituario-margaret-nicholson-completo.webp", "obituario-margaret-nicholson-nota-curta.webp"):
                 self.assertIn(img, a); self.assertTrue((WWW / "assets/img/cartas" / img).exists())
-    def test_sources_box_lists_f1_to_f31(self):
+    def test_sources_box_lists_f1_to_f30(self):
         boxes = {}
         for pre in ("pt/", ""):
             h = self.rd(pre + "letters/tres-cunhados-e-uma-guerra/index.html")
             box = h[h.index('<section class="sources"'):]
             nums = re.findall(r"\[F(\d+)\]", box)
-            self.assertEqual(nums, [str(n) for n in range(1, 32) if n != 19])   # numbering skips F19 in the source texts
+            self.assertEqual(nums, [str(n) for n in range(1, 31)])   # F1–F30, no gap (renumbered by Rachel, 9/12/2026)
             boxes[pre] = nums
             self.assertIn('class="src-plain"', box)
             self.assertRegex(box, r'<a href="https://archive.org/details/wpafilesbullock01"')
