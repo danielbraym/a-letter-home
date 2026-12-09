@@ -59,13 +59,14 @@
   "image": "assets/img/docs/1862-1863_CSR-ficha_Lee-M-Bryan.webp",
   "original": "genealogia-bryan/1862-1863_CSR-ficha_Lee-E-M-Bryan_Cap-CoL-15thAla_vice-RH-Hill.jpg",
   "title": {
-   "en": "Service card: Capt. Lee M. Bryan, Co. L, 15th Alabama",
-   "pt": "Ficha de serviço: Cap. Lee M. Bryan, Co. L, 15º Alabama"
+   "en": "Compiled card (later research), 1862–1863: Capt. Lee M. Bryan, Co. L, 15th Alabama",
+   "pt": "Ficha compilada (pesquisa posterior), 1862–1863: Cap. Lee M. Bryan, Co. L, 15º Alabama"
   },
   "desc": {
-   "en": "Compiled service record card, 1862–1863 (front).",
-   "pt": "Ficha do registro de serviço, 1862–1863 (frente)."
-  }
+   "en": "Handwritten card compiled after the war (front): not the original NARA M311 service-record card. Secondary source; provenance to be confirmed.",
+   "pt": "Ficha manuscrita de compilação feita depois da guerra (frente): não é a ficha original do NARA M311. Fonte secundária; procedência a confirmar."
+  },
+  "seal_kind": "secondary"
  },
  {
   "id": "doc-csr-1862-verso",

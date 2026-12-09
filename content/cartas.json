@@ -133,6 +133,50 @@
     "en": "Thumbnail of the documentary “A Letter Home”: a sepia workshop and the words “A Letter Home — From Alabama to Brazil”.",
     "pt": "Miniatura do documentário “A Letter Home”: uma oficina em sépia e as palavras “A Letter Home — From Alabama to Brazil”."
    }
+  },
+  "casamento-nicholson": {
+   "src": "assets/img/cartas/casamento-nicholson-bryan-bullock-1870-p47.webp",
+   "w": 1100,
+   "h": 1773,
+   "tipo": "documento-civil",
+   "pos": "50% 20%",
+   "alt": {
+    "en": "Page 47 of the Bullock County, Alabama, marriage book: in the upper half, the license, certificate and bond of P. W. Nicholson and Miss M. E. Bryan, January 1870.",
+    "pt": "Página 47 do livro de casamentos do condado de Bullock, Alabama: na metade superior, a licença, o certificado e a fiança de P. W. Nicholson e Miss M. E. Bryan, janeiro de 1870."
+   }
+  },
+  "obituario-completo": {
+   "src": "assets/img/cartas/obituario-margaret-nicholson-completo.webp",
+   "w": 900,
+   "h": 2267,
+   "tipo": "recorte",
+   "pos": "50% 0%",
+   "alt": {
+    "en": "Newspaper clipping with the obituary of “Mrs. Margaret E. wife of Captain P. W. Nicholson”.",
+    "pt": "Recorte de jornal com o obituário de “Mrs. Margaret E. wife of Captain P. W. Nicholson”."
+   }
+  },
+  "obituario-nota": {
+   "src": "assets/img/cartas/obituario-margaret-nicholson-nota-curta.webp",
+   "w": 1600,
+   "h": 410,
+   "tipo": "recorte-largo",
+   "pos": "50% 50%",
+   "alt": {
+    "en": "Short earlier newspaper notice: “We are obliged to defer a suitable notice of the sudden death of the wife of Captain P. W. Nicholson…”",
+    "pt": "Nota curta anterior de jornal: “We are obliged to defer a suitable notice of the sudden death of the wife of Captain P. W. Nicholson…”"
+   }
+  },
+  "casamento-capa": {
+   "src": "assets/img/cartas/casamento-nicholson-capa.webp",
+   "w": 1100,
+   "h": 842,
+   "tipo": "documento-civil",
+   "pos": "50% 30%",
+   "alt": {
+    "pt": "Metade superior da página 47 do livro de casamentos do condado de Bullock, Alabama: licença, certificado e fiança de P. W. Nicholson e Miss M. E. Bryan, janeiro de 1870.",
+    "en": "Upper half of page 47 of the Bullock County, Alabama, marriage book: the license, certificate and bond of P. W. Nicholson and Miss M. E. Bryan, January 1870."
+   }
   }
  },
  "credito": {
@@ -155,6 +199,18 @@
   "video": {
    "en": "Video · YouTube",
    "pt": "Vídeo · YouTube"
+  },
+  "documento-civil": {
+   "en": "Document photo · marriage book",
+   "pt": "Foto de documento · livro de casamentos"
+  },
+  "recorte": {
+   "en": "Newspaper clipping",
+   "pt": "Recorte de jornal"
+  },
+  "recorte-largo": {
+   "en": "Newspaper clipping",
+   "pt": "Recorte de jornal"
   }
  },
  "ui": {

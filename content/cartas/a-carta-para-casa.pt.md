@@ -5,7 +5,7 @@ categoria: videos
 data_texto: "Parte 2"
 capa: carta-casa
 status: em-breve
-ordem: 3
+ordem: 4
 selo: lacuna
 selo_nota: "em produção"
 ---

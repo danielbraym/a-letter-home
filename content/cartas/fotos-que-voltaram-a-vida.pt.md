@@ -7,7 +7,7 @@ data_texto: "Acervo da família"
 leitura: 1
 capa: octavio-maria
 status: publicado
-ordem: 5
+ordem: 6
 selo: tradicao
 selo_nota: "identificação pela memória da família"
 video: ""

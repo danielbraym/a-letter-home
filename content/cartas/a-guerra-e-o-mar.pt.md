@@ -7,7 +7,7 @@ data_texto: "Parte 1"
 leitura: 2
 capa: guerra-mar
 status: publicado
-ordem: 2
+ordem: 3
 selo: provavel
 selo_nota: "serviço comprovado · elo com Campinas provável"
 video: ""

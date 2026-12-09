@@ -4,7 +4,7 @@ import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LEVELS = {"doc", "strong", "trad"}; STATUS = {"draft", "placeholder", "tradition", "confirmed"}
-TOKEN = re.compile(r"\[\[seal:(doc|strong|trad):([a-z0-9]+)\]\]")
+TOKEN = re.compile(r"\[\[seal:(doc|strong|trad)(?::([a-z0-9]+))?\]\]")
 
 def validate(data=None):
     d = data or {n: json.loads((ROOT / "content" / (n + ".json")).read_text(encoding="utf-8")) for n in ("site", "home", "seals", "sources", "people", "documents", "events", "pages", "illustrations", "cartas")}
@@ -59,6 +59,7 @@ def validate(data=None):
     for doc in d["documents"]:
         w = "document " + doc["id"]
         if doc["seal"] not in LEVELS: err.append(w + ": bad seal")
+        if doc.get("seal_kind") not in (None, "secondary"): err.append(w + ": bad seal_kind")
         refs(w, doc["sources"])
         for i in doc["people"]:
             if i not in ppl: err.append("%s: unknown person %s" % (w, i))
@@ -118,9 +119,10 @@ def validate(data=None):
                 toks = TOKEN.findall(re.sub(r"\[\[selo:", "[[seal:", par))
                 if len(re.findall(r"\[\[seal?o?:", par)) > 3: err.append("%s.%s: too many seal tokens in a paragraph" % (w, lang))
                 for lvl, sid in toks:
+                    if not sid: continue
                     if sid not in seals: err.append("%s.%s: token for unknown seal %s" % (w, lang, sid))
                     elif seals[sid]["level"] != lvl: err.append("%s.%s: token level %s != seal level (%s)" % (w, lang, lvl, sid))
-                if toks and not re.search(r"(?:\[\[seal:(?:doc|strong|trad):[a-z0-9]+\]\])+\s*$", par): err.append("%s.%s: seal token must end the paragraph" % (w, lang))
+                if toks and not re.search(r"(?:\[\[seal:(?:doc|strong|trad)(?::[a-z0-9]+)?\]\])+\s*$", par): err.append("%s.%s: seal token must end the paragraph" % (w, lang))
     if feat > 1: err.append("cartas: more than one featured letter")
     # Rule from the project: the Alabama = Campinas bridge is 'strong', never 'doc'.
     if seals.get("petition", {}).get("level") != "strong": err.append("RULE: seal 'petition' (Alabama=Campinas bridge) must stay 'strong'")

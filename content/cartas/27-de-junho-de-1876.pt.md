@@ -7,12 +7,12 @@ data_texto: "27 de junho de 1876"
 leitura: 3
 capa: "config:capa_abjuracao"
 status: publicado
-ordem: 4
+ordem: 5
 selo: comprovado
 selo_nota: "documento transcrito"
 video: ""
 ---
-No dia 27 de junho de 1876, na Matriz de Santa Cruz de Campinas, o vigário Francisco de Abreu Sampaio registra, no livro de batismos, o termo de abjuração de “Leonides Mac Donnah Bryan”, “de nação Americana, de trinta e seis annos”. A última sílaba do nome do meio é de leitura incerta (Donnah, Donne ou Dome). O pedido tinha sido feito em São Paulo, em 20 de junho, e o coadjutor examinou o candidato no próprio dia 27. Ele abjura a heresia (a leitura mais provável é “Lutherana”) e professa a fé católica. [[seal:doc:abjuration]]
+No dia 27 de junho de 1876, na Matriz de Santa Cruz de Campinas, o vigário Francisco de Abreu Sampaio registra, no livro de batismos, o termo de abjuração de “Leonides Mac Donnah Bryan”, “de nação Americana, de trinta e seis annos”. A última sílaba do nome do meio é de leitura incerta (Donnah, Donne). O pedido tinha sido feito em São Paulo, em 20 de junho, e o coadjutor examinou o candidato no próprio dia 27. Ele abjura a heresia (a leitura mais provável é “Lutherana”) e professa a fé católica. [[seal:doc:abjuration]]
 
 Trinta e seis anos, em junho de 1876, situam o nascimento entre 28 de junho de 1839 e 27 de junho de 1840. A conta combina com o “Leonadas” de 10 anos do censo de 1850 e com o “L. M. Bryan, 28” da colônia de Iguape, em 1867. O assento não diz que ele veio do Alabama, e por isso a ligação com o oficial confederado segue como hipótese forte, não como prova. [[seal:strong:petition]]
 

@@ -209,3 +209,24 @@ html.inner body{background:var(--paper) var(--grain)}
 @media (max-width:900px){.letter-hero--video{aspect-ratio:16/9;min-height:0;max-height:none}}
 .letter-cover__back{display:inline-block;margin:0 0 14px;font-family:var(--sc);font-size:14px;letter-spacing:.1em;color:var(--sepia);text-decoration:none}
 .letter-cover__back:hover{color:var(--wax)}
+/* inline document figures in a letter (labelled with their credit) */
+.docfig{margin:34px auto 38px;max-width:100%;text-align:center}
+.docfig img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #cdb48a;border-radius:3px;box-shadow:0 3px 14px #4a392626}
+.docfig--documento-civil img{max-width:min(100%,680px)}
+.docfig--recorte img{max-width:min(100%,620px)}
+.docfig--recorte-largo img{max-width:100%}
+.docfig figcaption{margin:10px auto 0;max-width:640px;font-size:16px;line-height:1.45;color:var(--ink-2);text-align:left}
+.docfig__credit{display:block;font-family:var(--sc);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sepia);margin-bottom:3px}
+.docfig__note{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
+.sources a{overflow-wrap:anywhere}
+/* document cover (marriage book page): shown as photographed, title below the cover (no text over the document) */
+.letter-hero--documento-civil{height:min(78vh,calc(100vw * 842 / 1100));min-height:0;aspect-ratio:auto;background:#0f0c09}
+.letter-hero--documento-civil img{object-fit:contain;filter:none}
+.letter-hero--documento-civil::after{display:none}
+
+.sources li.src-plain{grid-template-columns:1fr}
+@media (max-width:900px){.letter-hero.letter-hero--documento-civil{min-height:0;height:calc(100vw * 842 / 1100)}}
+/* document cover: start below the header so the top of the page (printed heading) is not hidden under it */
+.letter-hero.letter-hero--documento-civil{margin-top:56px;height:min(calc(78vh - 56px),calc(100vw * 842 / 1100))}
+@media (max-width:900px){.letter-hero.letter-hero--documento-civil{margin-top:62px;height:calc(100vw * 842 / 1100)}}
+.sources__after{margin:18px 4px 0;font-size:17px;color:var(--ink-2)}

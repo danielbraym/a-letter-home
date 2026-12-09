@@ -72,7 +72,8 @@
   "src.status.confirmed": "confirmed",
   "foot.preview": "Preview · not yet published",
   "anc.conflict": "conflicting dates, neither chosen",
-  "illus.title": "An imagined scene"
+  "illus.title": "An imagined scene",
+  "docs.secondary": "Secondary source"
  },
  "pt": {
   "home": "Início",
@@ -146,6 +147,7 @@
   "src.status.confirmed": "conferida",
   "foot.preview": "Prévia · ainda não publicado",
   "anc.conflict": "datas em conflito, sem escolha",
-  "illus.title": "Uma cena imaginada"
+  "illus.title": "Uma cena imaginada",
+  "docs.secondary": "Fonte secundária"
  }
 }

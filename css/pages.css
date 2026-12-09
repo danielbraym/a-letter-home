@@ -129,3 +129,5 @@ html.inner{scroll-behavior:smooth}
 .illus figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:8px 4px 0;font-size:16px;color:var(--ink-2);font-style:italic}
 .illus__credit{font-style:normal;font-family:var(--sc);font-size:11px;letter-spacing:.12em;color:var(--muted)}
 .page--the-story .illus{margin:18px 0 6px}
+/* secondary source label (compiled / later research): text label, no verification-seal dot */
+.src-kind{display:inline-block;vertical-align:middle;margin-left:.35em;padding:1px 8px;border:1px solid #8a735766;border-radius:10px;font-family:var(--sc);font-size:12px;letter-spacing:.06em;color:#4a3926;white-space:nowrap}

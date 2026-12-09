@@ -217,7 +217,7 @@ class T5Cartas(unittest.TestCase):
         sm = (WWW / "sitemap.xml").read_text(encoding="utf-8"); self.assertIn("/pt/letters/o-inventor-e-o-moinho/", sm)
         self.assertIn('name="robots" content="noindex', self.page("pt/letters/o-inventor-e-o-moinho"))
     def test_filters_and_counts(self):
-        h = self.page("pt/letters"); self.assertIn('data-filter="videos"', h); self.assertRegex(h, r'data-filter="all"[^>]*>Todas <span class="n">6</span>')
+        h = self.page("pt/letters"); self.assertIn('data-filter="videos"', h); self.assertRegex(h, r'data-filter="all"[^>]*>Todas <span class="n">7</span>')
 
 class T6Documentary(unittest.TestCase):
     """Lite YouTube player (click-to-load), documentary letter, home documentary block."""
@@ -258,3 +258,65 @@ class T6Documentary(unittest.TestCase):
 
 import urllib.parse  # noqa
 if __name__ == "__main__": unittest.main()
+
+
+class T7Cunhados(unittest.TestCase):
+    """New letter "Três cunhados e uma guerra" + Rachel's site corrections (doc-csr-1862 secondary, no "Mac Dome")."""
+    @classmethod
+    def setUpClass(cls): build()
+    def rd(self, p): return (WWW / p).read_text(encoding="utf-8")
+    def art(self, h):
+        return h[h.index('<article class="article">'):h.index("</article>")]
+    def test_letter_pt_en(self):
+        for pre, title, date in (("pt/", "Três cunhados e uma guerra", "9 de dezembro de 2026"), ("", "Three Brothers-in-Law and a War", "December 9, 2026")):
+            h = self.rd(pre + "letters/tres-cunhados-e-uma-guerra/index.html")
+            self.assertIn(title, h); self.assertIn(date, h)
+            self.assertIn('name="robots" content="noindex', h)
+            self.assertIn("casamento-nicholson-capa.webp", h)
+            self.assertIn("letter-hero--documento-civil", h)
+            self.assertNotIn("/workspace", h); self.assertNotIn("drive.google.com", h)
+            self.assertNotRegex(h, "[✅🔵🟣⚪]")
+            self.assertNotIn("[[seal", h)
+    def test_one_seal_per_paragraph_and_inline_markup(self):
+        for pre in ("pt/", ""):
+            a = self.art(self.rd(pre + "letters/tres-cunhados-e-uma-guerra/index.html"))
+            for par in re.findall(r"<p[^>]*>(.*?)</p>", a, flags=re.S):
+                self.assertLessEqual(par.count('class="src-mark'), 1, par[:80])
+            self.assertIn("<strong>Leonidas, 20 anos, lavrador</strong>" if pre else "<strong>", a)
+            self.assertIn("<em>", a)
+            marks = re.findall(r'class="src-mark src-mark--(\w+)"', a)
+            self.assertEqual(marks.count("doc"), 22); self.assertEqual(marks.count("strong"), 7); self.assertEqual(marks.count("trad"), 0)
+    def test_document_figures_labelled(self):
+        for pre, obit in (("pt/", "recorte de jornal, título e data a identificar"), ("", "newspaper clipping, title and date to be identified")):
+            a = self.art(self.rd(pre + "letters/tres-cunhados-e-uma-guerra/index.html"))
+            figs = re.findall(r'<figure class="docfig.*?</figure>', a, flags=re.S)
+            self.assertEqual(len(figs), 3)
+            for f in figs: self.assertIn("docfig__credit", f)
+            self.assertIn("casamento-nicholson-bryan-bullock-1870-p47.webp", figs[0])
+            self.assertIn(obit, figs[1])
+            for img in ("obituario-margaret-nicholson-completo.webp", "obituario-margaret-nicholson-nota-curta.webp"):
+                self.assertIn(img, a); self.assertTrue((WWW / "assets/img/cartas" / img).exists())
+    def test_sources_box_lists_f1_to_f18(self):
+        for pre in ("pt/", ""):
+            h = self.rd(pre + "letters/tres-cunhados-e-uma-guerra/index.html")
+            box = h[h.index('<section class="sources"'):]
+            for n in range(1, 19): self.assertIn("[F%d]" % n, box)
+            self.assertIn('class="src-plain"', box)
+            self.assertRegex(box, r'<a href="https://archive.org/details/wpafilesbullock01"')
+    def test_listing_card(self):
+        for pre, title in (("pt/", "Três cunhados e uma guerra"), ("", "Three Brothers-in-Law and a War")):
+            h = self.rd(pre + "letters/index.html")
+            self.assertIn("tres-cunhados-e-uma-guerra/", h); self.assertIn(title, h)
+    def test_no_mac_dome_anywhere(self):
+        for p in WWW.rglob("*.html"):
+            self.assertNotRegex(p.read_text(encoding="utf-8"), r"\bDome\b", str(p))
+        for pre in ("pt/", ""):
+            self.assertRegex(self.rd(pre + "letters/27-de-junho-de-1876/index.html"), r"Mac Donnah")
+    def test_csr_card_is_secondary_source(self):
+        for pre, lab, title in (("pt/", "Fonte secundária", "Ficha compilada (pesquisa posterior), 1862–1863"), ("", "Secondary source", "Compiled card (later research), 1862–1863")):
+            h = self.rd(pre + "documents/index.html")
+            card = re.search(r'<article class="dcard"[^>]*id="doc-csr-1862">.*?</article>', h, flags=re.S).group(0)
+            self.assertIn('data-level="secondary"', card)
+            self.assertIn(lab, card); self.assertIn(title, card)
+            self.assertNotIn("src-mark", card)
+

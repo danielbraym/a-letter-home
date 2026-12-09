@@ -33,6 +33,7 @@
       if (src.st === "placeholder") li.className = "src--placeholder";
       d.appendChild(sm); d.appendChild(p); li.appendChild(d); ul.appendChild(li);
     });
+    var srcBox = $(".pop__src", pop); if (srcBox) srcBox.hidden = !ul.children.length;   /* level-only seals have no source list */
     var more = $(".pop__more", pop), first = (btn.dataset.src || "").split(",")[0];
     if (first) more.href = more.href.split("#")[0] + "#" + first;
     pop.hidden = false; openBtn = btn; btn.setAttribute("aria-expanded", "true"); lastY = scrollY;

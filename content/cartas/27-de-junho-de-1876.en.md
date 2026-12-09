@@ -5,7 +5,7 @@ subtitulo: "A handwritten entry that gives his age, his witnesses and the day th
 data_texto: "27 June 1876"
 selo_nota: "transcribed document"
 ---
-On 27 June 1876, at the Matriz of Santa Cruz de Campinas, Vicar Francisco de Abreu Sampaio enters in the baptism book the abjuration of “Leonides Mac Donnah Bryan”, “of American nation, thirty-six years old”. The last syllable of the middle name is an uncertain reading (Donnah, Donne or Dome). The request had been made in São Paulo on 20 June, and the coadjutor examined the candidate on the 27th itself. He abjures the heresy (the most likely reading is “Lutherana”) and professes the Catholic faith. [[seal:doc:abjuration]]
+On 27 June 1876, at the Matriz of Santa Cruz de Campinas, Vicar Francisco de Abreu Sampaio enters in the baptism book the abjuration of “Leonides Mac Donnah Bryan”, “of American nation, thirty-six years old”. The last syllable of the middle name is an uncertain reading (Donnah, Donne). The request had been made in São Paulo on 20 June, and the coadjutor examined the candidate on the 27th itself. He abjures the heresy (the most likely reading is “Lutherana”) and professes the Catholic faith. [[seal:doc:abjuration]]
 
 Thirty-six years old in June 1876 places his birth between 28 June 1839 and 27 June 1840. That fits the “Leonadas”, 10, in the 1850 census and the “L. M. Bryan, 28” of the Iguape colony in 1867. The entry does not say he came from Alabama, so the link to the Confederate officer remains a strong hypothesis, not proof. [[seal:strong:petition]]
 

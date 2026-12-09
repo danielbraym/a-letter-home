@@ -38,7 +38,7 @@ ROUTES = [  # (route, nav key in home.json, ui title key)
     ("are-you-a-bryan", "nav.all.bryan", "bryan.title"), ("services", "nav.all.services", "services.title"),
     ("about", "nav.all.about", "about.title"), ("contact", "foot.contact", "contact.title")]
 WAX = (lambda s: s[s.index("<svg", s.index("<!-- shared wax-seal symbol -->")):s.index("</svg>", s.index("<!-- shared wax-seal symbol -->"))+6])((ROOT / "index.html").read_text(encoding="utf-8"))
-SEAL_RE = re.compile(r"\[\[seal:(doc|strong|trad):([a-z0-9]+)\]\]")
+SEAL_RE = re.compile(r"\[\[seal:(doc|strong|trad)(?::([a-z0-9]+))?\]\]")  # id optional: level only = discreet dot with the level description
 e = lambda s: html.escape(str(s or ""), quote=True)
 
 MONTHS_PT = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), "jan fev mar abr mai jun jul ago set out nov dez".split()))
@@ -95,15 +95,31 @@ def render_tokens(lang, s):
     uniq = []
     for it in found:
         if it not in uniq: uniq.append(it)
-    if not uniq: return e(text)
+    if not uniq: return md_inline(e(text))
     level = cautious_level([l for l, _ in uniq])
-    ids = [i for _, i in uniq]
+    ids = [i for _, i in uniq if i]
     facts, srcs = [], []
-    for _, sid in uniq:
+    for lvl_, sid in uniq:
+        if not sid:   # level-only token: show the level's own short description, no source list
+            continue   # the popover header already shows the level name and its description
         facts.append(SEALS[sid][lang])
         for src in SEALS[sid]["sources"]:
             if src not in srcs: srcs.append(src)
-    return e(text.rstrip()) + seal_btn(lang, level, "\n\n".join(facts), srcs, ids)
+    return md_inline(e(text.rstrip())) + seal_btn(lang, level, "\n\n".join(facts), srcs, ids)
+
+def md_inline(s):
+    """Markdown bold **x** and italics *x* on already-escaped text (used by the Cartas body)."""
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    return re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
+
+def link_urls(s):
+    """Turn bare http(s) URLs (already escaped) into links; trailing punctuation stays outside the link."""
+    def rep(m):
+        url = m.group(0); tail = ""
+        while url and url[-1] in ".,;:)":
+            tail = url[-1] + tail; url = url[:-1]
+        return '<a href="%s" rel="noopener">%s</a>%s' % (url, url, tail)
+    return re.sub(r"https?://[^\s<]+", rep, s)
 
 def person_link(depth, lang, pid):
     p = PBY[pid]; return '<a href="%s">%s</a>' % (link(depth, lang, "ancestors/" + pid), e(p["name"]))
@@ -302,8 +318,10 @@ def dcard(lang, depth, d):
     else:
         img = '<span class="dcard__img dcard__img--none">%s</span>' % e(u(lang, "docs.noimg"))
     ppl = ", ".join(person_link(depth, lang, i) for i in d["people"])
-    return (f'<article class="dcard" data-level="{d["seal"]}" id="{e(d["id"])}">{img}<div class="dcard__t"><p class="dcard__date">{e(d["date"])} · {e(d["type"])}</p>'
-            f'<h3>{e(d["title"][lang])} {seal_btn(lang, d["seal"], d["desc"][lang], d["sources"])}</h3><p>{e(d["desc"][lang])}</p>'
+    secondary = d.get("seal_kind") == "secondary"   # compiled / later research: shown as a secondary source, not as a document-level seal
+    mark = ('<span class="src-kind src-kind--secondary">%s</span>' % e(u(lang, "docs.secondary"))) if secondary else seal_btn(lang, d["seal"], d["desc"][lang], d["sources"])
+    return (f'<article class="dcard" data-level="{"secondary" if secondary else d["seal"]}" id="{e(d["id"])}">{img}<div class="dcard__t"><p class="dcard__date">{e(d["date"])} · {e(d["type"])}</p>'
+            f'<h3>{e(d["title"][lang])} {mark}</h3><p>{e(d["desc"][lang])}</p>'
             f'<p class="dcard__ppl"><b>{e(u(lang, "docs.people"))}:</b> {ppl}</p></div></article>')
 
 def p_documents(lang, depth):
@@ -420,6 +438,15 @@ def card_pill(lang, d):
     text = nota if kind == "gap" and nota else (kind_label(lang, kind) + (" · " + nota if nota else ""))
     return pill(lang, kind, text)
 
+def carta_figure(lang, depth, key, cap, note):
+    """Inline document figure in a letter: ':::figura <image key> | caption | source note'. Labelled with the image credit."""
+    c = carta_cover(lang, key)
+    credit = c["credit"]
+    return ('<figure class="docfig docfig--%s"><img src="%s%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">'
+            '<figcaption><span class="docfig__credit">%s</span><span class="docfig__cap">%s</span>%s</figcaption></figure>'
+            % (e(c["tipo"]), prefix(depth), c["src"], c["w"], c["h"], e(c["alt_t"]), e(credit), md_inline(e(cap)),
+               ('<small class="docfig__note">%s</small>' % md_inline(e(note))) if note else ""))
+
 def md_body(lang, depth, d, slug):
     """body -> (html, fontes_html). Paragraphs; '> ' pull quote; '## ' heading; ':::fontes' block (level | text | note)."""
     body = re.sub(r"\[\[selo:(\w+):", lambda m: "[[seal:%s:" % LEVEL_ALIAS.get(m.group(1), m.group(1)), d["body"])
@@ -438,13 +465,27 @@ def md_body(lang, depth, d, slug):
                     parts = [x.strip() for x in lines[i].split("|")]; parts += [""] * (3 - len(parts))
                     kind, text, note = parts[0], parts[1], parts[2]
                     lbl = cu(lang, "illustration") if kind == "ilustracao" else kind_label(lang, LEVEL_ALIAS.get(kind, kind))
-                    items.append('<li>%s<div>%s%s</div></li>' % (pill(lang, LEVEL_ALIAS.get(kind, kind), lbl), e(text), ("<small>%s</small>" % e(note)) if note else ""))
+                    pl = "" if kind == "fonte" else pill(lang, LEVEL_ALIAS.get(kind, kind), lbl)   # "fonte" = plain bibliography entry, no seal pill
+                    items.append('<li%s>%s<div>%s%s</div></li>' % (' class="src-plain"' if kind == "fonte" else "", pl, link_urls(md_inline(e(text))), ("<small>%s</small>" % link_urls(md_inline(e(note)))) if note else ""))
                 i += 1
             fontes = ('<section class="sources" aria-labelledby="fontes"><h2 id="fontes">%s</h2><p class="sources__sub">%s</p><ul>%s</ul></section>'
                       % (e(cu(lang, "sources")), e(cu(lang, "sources.sub")), "".join(items)))
+            i += 1; after = []   # paragraphs after the closing ':::' of the sources block stay after it
+            while i < len(lines):
+                if lines[i].strip(): after.append(lines[i].strip())
+                elif after: break
+                i += 1
+            if after: fontes += '<p class="sources__after">%s</p>' % md_inline(e(" ".join(after)))
+            continue
         elif not ln.strip(): flush()
-        elif ln.startswith("## "): flush(); html_out.append("<h2>%s</h2>" % e(ln[3:].strip()))
-        elif ln.startswith("> "): flush(); html_out.append('<blockquote class="pull">%s</blockquote>' % e(ln[2:].strip()))
+        elif ln.strip().startswith(":::figura "):
+            flush(); spec = ln.strip()[len(":::figura "):]
+            parts = [x.strip() for x in spec.split("|")]; key = parts[0]
+            cap = parts[1] if len(parts) > 1 else ""; note = parts[2] if len(parts) > 2 else ""
+            html_out.append(carta_figure(lang, depth, key, cap, note))
+        elif ln.strip() == ":::" : pass
+        elif ln.startswith("## "): flush(); html_out.append("<h2>%s</h2>" % md_inline(e(ln[3:].strip())))
+        elif ln.startswith("> "): flush(); html_out.append('<blockquote class="pull">%s</blockquote>' % md_inline(e(ln[2:].strip())))
         else: par.append(ln)
         i += 1
     flush()
@@ -552,11 +593,11 @@ def p_carta(lang, depth, slug):
         txt = '<span><span class="pn__k">%s</span><span class="pn__t">%s</span></span>' % (e(k), e(od["titulo"]))
         return '<a class="pn%s" href="%s">%s</a>' % (" pn--next" if nxt else "", carta_href(depth, lang, other["slug"]), txt + img if nxt else img + txt)
     nav = (pn(Ls[i - 1], False) if i > 0 else "<span></span>") + (pn(Ls[i + 1], True) if i + 1 < len(Ls) else "<span></span>")
-    if c["tipo"] == "video":
+    if c["tipo"] in ("video", "documento-civil"):
         hero_in, cover_title = "", f'<div class="letter-cover"><div class="letter-cover__in"><a class="letter-cover__back" href="{link(depth, lang, 'letters')}">{e(cu(lang, 'back'))}</a>{carta_meta(lang, d)}<h1 class="letter-cover__title">{e(d["titulo"])}</h1><p class="letter-cover__sub">{e(d.get("subtitulo") or d["chamada"])}</p></div></div>'
     else:
         hero_in, cover_title = f'<div class="letter-hero__in"><div class="wrap">{carta_meta(lang, d)}<h1 class="letter-hero__title">{e(d["titulo"])}</h1><p class="letter-hero__sub">{e(d.get("subtitulo") or d["chamada"])}</p></div></div>', ""
-    return f'''<section class="letter-hero letter-hero--{c['tipo']}">{"" if c['tipo'] == "video" else f'<div class="wrap back-wrap"><a class="back" href="{link(depth, lang, "letters")}">{e(cu(lang, "back"))}</a></div>'}
+    return f'''<section class="letter-hero letter-hero--{c['tipo']}">{"" if c["tipo"] in ("video", "documento-civil") else f'<div class="wrap back-wrap"><a class="back" href="{link(depth, lang, "letters")}">{e(cu(lang, "back"))}</a></div>'}
     {cover_img(depth, c).replace('loading="lazy"', 'fetchpriority="high"')}<span class="credit-badge">{e(c['credit'])}</span>
     {hero_in}</section>{cover_title}
   <article class="article">{text}{video_block(lang, depth, d)}{fontes}</article>
