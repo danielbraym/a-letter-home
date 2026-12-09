@@ -334,3 +334,37 @@ class T7Cunhados(unittest.TestCase):
             verso = re.search(r'<article class="dcard"[^>]*id="doc-csr-1862-verso">.*?</article>', h, flags=re.S).group(0)
             self.assertIn('data-level="doc"', verso)
 
+
+class T8ContactSocial(unittest.TestCase):
+    """Contact email + social links (Daniel, 9/12/2026): footer everywhere, Contact and Services pages."""
+    MAIL = "mailto:daniel.braym@gmail.com"
+    X = '<a href="https://x.com/_aletterhome" rel="noopener">@_aletterhome</a>'
+    IG = '<a href="https://www.instagram.com/_aletterhome/" rel="noopener">@_aletterhome</a>'
+    def rd(self, p): return (WWW / p).read_text(encoding="utf-8")
+    def pages(self):
+        return [p for p in WWW.rglob("*.html") if p.name != "404.html" and "pt/index.html" != str(p.relative_to(WWW))]
+    def test_footer_everywhere(self):
+        for p in self.pages():
+            h = p.read_text(encoding="utf-8")
+            foot = re.search(r"<footer.*?</footer>", h, flags=re.S)
+            self.assertIsNotNone(foot, str(p))
+            f = foot.group(0)
+            self.assertIn(self.MAIL, f, str(p)); self.assertIn(self.X, f, str(p)); self.assertIn(self.IG, f, str(p))
+            self.assertIn('<span class="soc__net">Facebook</span> <span class="soc__plain">A Letter Home</span>', f, str(p))
+            self.assertNotIn("facebook.com", f, str(p))
+    def test_contact_and_services_pages_show_email(self):
+        for pre in ("pt/", ""):
+            for route in ("contact", "services"):
+                h = self.rd(pre + route + "/index.html")
+                main = re.search(r"<main.*?</main>", h, flags=re.S).group(0)
+                self.assertIn('<div class="contact-direct">', main)
+                self.assertIn(self.MAIL, main); self.assertIn(self.X, main); self.assertIn(self.IG, main)
+    def test_no_contact_placeholders_left(self):
+        for p in WWW.rglob("*.html"):
+            h = p.read_text(encoding="utf-8")
+            self.assertNotIn("PLACEHOLDER@aletterhomegen", h, str(p))
+            self.assertNotIn("X / redes", h, str(p)); self.assertNotIn("X / social", h, str(p))
+            self.assertNotIn('href="#"', h, str(p))
+    def test_footer_labels_pt_en(self):
+        self.assertIn('<span class="soc__net">E-mail</span>', self.rd("pt/contact/index.html"))
+        self.assertIn('data-i18n="foot.email">Email</span>', self.rd("index.html"))

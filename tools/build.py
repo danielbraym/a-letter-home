@@ -126,6 +126,38 @@ def person_link(depth, lang, pid):
 
 def children_of(pid): return [p for p in PEOPLE if pid in p.get("parents", [])]
 
+# ---------------------------------------------------------------- contact + social (footer, contact page, services)
+SOC = SITE.get("social", {})
+SOC_UI = {"en": {"email": "Email", "social": "Social"}, "pt": {"email": "E-mail", "social": "Redes"}}
+
+def soc_items(lang):
+    """<li> items: X and Instagram as external links (rel=noopener); Facebook as plain text unless a URL is configured."""
+    out = []
+    for k in ("x", "instagram", "facebook"):
+        v = SOC.get(k)
+        if not v: continue
+        name = e(v.get("label", k)); who = e(v.get("handle") or v.get("name", ""))
+        if v.get("url"):
+            out.append('<li><span class="soc__net">%s</span> <a href="%s" rel="noopener">%s</a></li>' % (name, e(v["url"]), who))
+        else:
+            out.append('<li><span class="soc__net">%s</span> <span class="soc__plain">%s</span></li>' % (name, who))
+    return "".join(out)
+
+def mail_link():
+    m = e(SITE["contact_email"]); return '<a href="mailto:%s">%s</a>' % (m, m)
+
+def foot_social(lang, home=False):
+    t = SOC_UI[lang]
+    lab = '<span class="soc__net" data-i18n="foot.email">%s</span>' % e(t["email"]) if home else '<span class="soc__net">%s</span>' % e(t["email"])
+    aria = ' data-i18n-aria="foot.social"' if home else ''
+    return ('<div class="foot__soc"><p class="foot__soc-mail">%s %s</p>'
+            '<ul class="foot__soc-list" aria-label="%s"%s>%s</ul></div>') % (lab, mail_link(), e(t["social"]), aria, soc_items(lang))
+
+def contact_direct(lang):
+    t = SOC_UI[lang]
+    return ('<div class="contact-direct"><p class="contact-direct__mail"><span class="soc__net">%s</span> %s</p>'
+            '<ul class="contact-direct__soc" aria-label="%s">%s</ul></div>') % (e(t["email"]), mail_link(), e(t["social"]), soc_items(lang))
+
 # ---------------------------------------------------------------- layout
 def layout(lang, route, depth, title, lede, body, extra_head="", main_html=None):
     other = "pt" if lang == "en" else "en"
@@ -184,6 +216,7 @@ def layout(lang, route, depth, title, lede, body, extra_head="", main_html=None)
 <footer class="foot foot--inner">
   <a class="brand brand--foot" href="{link(depth, lang)}"><svg class="brand__seal" viewBox="0 0 40 40" aria-hidden="true"><use href="#wax"/></svg><span class="brand__name">A Letter Home</span></a>
   <nav class="foot__nav" aria-label="Footer">{foot}</nav>
+  {foot_social(lang)}
   <p class="foot__note">{e(h(lang, 'foot.note'))}</p>
   <p class="foot__know"><a href="{link(depth, lang, 'documents')}">{e(h(lang, 'foot.know'))}</a></p>
   <p class="foot__preview">{e(u(lang, 'foot.preview'))}</p>
@@ -374,11 +407,11 @@ def form(lang, depth, kind):
 def p_bryan(lang, depth): return form(lang, depth, "bryan")
 def p_services(lang, depth):
     cards = "".join('<article class="svc"><h2>%s</h2><p>%s</p></article>' % (e(u(lang, "services.s%d" % i)), e(u(lang, "services.s%dd" % i))) for i in (1, 2, 3))
-    return '<div class="svcs">%s</div><p class="ph-flag">%s</p><h2 class="svc__contact">%s</h2>%s' % (cards, e(u(lang, "services.items")), e(u(lang, "contact.title")), form(lang, depth, "services"))
+    return '<div class="svcs">%s</div><p class="ph-flag">%s</p><h2 class="svc__contact">%s</h2>%s' % (cards, e(u(lang, "services.items")), e(u(lang, "contact.title")), contact_direct(lang) + form(lang, depth, "services"))
 def p_about(lang, depth):
     m = "".join('<li><span class="seal seal--static seal--%s"></span> %s</li>' % (l, e(u(lang, "about.m%d" % i))) for i, l in ((1, "doc"), (2, "strong"), (3, "trad")))
     return '<section class="prose"><h2>%s</h2><ul class="method">%s</ul><p>%s</p></section>' % (e(u(lang, "about.method")), m, e(u(lang, "about.bridge")))
-def p_contact(lang, depth): return form(lang, depth, "contact")
+def p_contact(lang, depth): return contact_direct(lang) + form(lang, depth, "contact")
 
 # ---------------------------------------------------------------- Cartas / Letters
 CART = load("cartas.json"); CCFG = CART["config"]; CUI = CART["ui"]
@@ -682,6 +715,10 @@ def build():
         m = re.search(r'\s*<li><a href="letters/"[^\n]*</li>', home); li = m.group(0).strip().replace("<li>", '<li class="drawer__sub">', 1)
         home = home.replace(m.group(0), "", 1)
         fs = re.search(r'<li><a href="family-stories/"[^\n]*</li>', home); home = home.replace(fs.group(0), fs.group(0) + "\n      " + li, 1)
+    home = re.sub(r'\s*<a href="#" data-i18n="foot\.social"></a>', "", home)   # replaced by the contact + social block
+    mk = "<!--foot-social-->"
+    if mk not in home: raise SystemExit("index.html lost its %s marker" % mk)
+    home = home.replace(mk, foot_social("en", home=True))
     (OUT / "index.html").write_text(home, encoding="utf-8")
     for L in load_cartas():
         if L["pt"].get("data_provisoria"): print("WARNING: letter %r has a PLACEHOLDER date (%s): confirm with Daniel (front-matter data_texto)" % (L["slug"], L["pt"].get("data_texto")))

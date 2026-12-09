@@ -431,3 +431,13 @@ html.rm .scene.has-art .layer.is-art{transform:none!important}
 .pop__srcs details p{margin:0 0 8px 16px;font-size:13px;line-height:1.45;color:var(--muted)}
 .pop__srcs details a{color:var(--wax);text-decoration:none}
 @media (max-width:600px){#pop{max-height:min(560px,72vh)}}
+
+/* ---------- footer: contact + social (email, X, Instagram, Facebook) ---------- */
+.foot__soc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:flex-end;font-family:var(--sc);font-size:15px;letter-spacing:.04em}
+.foot__soc-mail{margin:0}
+.foot__soc-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot__soc-list li{display:inline-flex;gap:6px;align-items:baseline}
+.soc__net{opacity:.6;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.foot__soc a,.foot--inner .foot__soc a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease),opacity .3s;opacity:.9}
+.foot__soc a:hover,.foot__soc a:focus-visible{opacity:1;background-size:100% 1px}
+@media (max-width:900px){.foot__soc{justify-content:flex-start}}

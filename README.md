@@ -78,7 +78,7 @@ Se o envio falhar, a página mostra um link `mailto:` já preenchido. Sem JS, ap
 ## GitHub Pages (Dec 2026)
 - Live (pre-launch, `noindex`): https://danielbraym.github.io/a-letter-home/ — deployed by `.github/workflows/pages.yml` on every push to `main` (validate → tests → build → sub-path crawl → Pages).
 - `ALH_BASE_URL=https://danielbraym.github.io/a-letter-home python3 tools/build.py` sets canonical/sitemap/404 for the sub-path; without it the build uses `content/site.json` `base_url` (custom domain). `python3 tools/check_subpath.py` crawls `www/` under `/a-letter-home/`.
-- Not active on Pages: the contact form (no backend; the page falls back to a mailto link whose address is still a PLACEHOLDER), `_headers`, `netlify.toml`, `functions/`. Search engines are told to stay away (`robots.txt` Disallow + noindex meta) until launch.
+- Not active on Pages: the contact form (no backend; the page falls back to a mailto link whose address is now daniel.braym@gmail.com), `_headers`, `netlify.toml`, `functions/`. Search engines are told to stay away (`robots.txt` Disallow + noindex meta) until launch.
 
 ## Cartas / Letters (Dec 2026, branch `cartas`, NOT published)
 - New section at `/letters/` (EN "Letters") and `/pt/letters/` (PT "Cartas"), from Natasha's proposal (`genealogia-bryan/site/proposta-cartas/`). Own item in the top bar and menu.
