@@ -187,11 +187,11 @@ class T5Cartas(unittest.TestCase):
             self.assertIn("letters/", top, p); self.assertNotIn("family-stories", top)
             self.assertRegex(h, r'href="[^"]*letters/"[^>]*>(Letters|Cartas)<')
         self.assertIn("family-stories", self.page("pt/family-stories") and (WWW / "pt/family-stories/index.html").read_text(encoding="utf-8"))
-    def test_default_4_letter_date_is_front_matter_placeholder(self):
+    def test_default_4_letter_date_is_front_matter_and_confirmed(self):
         md = (ROOT / "content/cartas/o-inventor-e-o-moinho.pt.md").read_text(encoding="utf-8")
-        self.assertRegex(md, r'data_texto: "Dezembro de 2026"'); self.assertIn("data_provisoria: true", md)
+        self.assertRegex(md, r'data_texto: "9 de dezembro de 2026"'); self.assertIn("data_provisoria: false", md)   # Daniel confirmed the publication date, 9 Dec 2026
         self.assertNotIn("Dezembro de 2026", (ROOT / "tools/build.py").read_text(encoding="utf-8"))
-        self.assertIn("Dezembro de 2026", self.page("pt/letters/o-inventor-e-o-moinho")); self.assertIn("December 2026", self.page("letters/o-inventor-e-o-moinho"))
+        self.assertIn("9 de dezembro de 2026", self.page("pt/letters/o-inventor-e-o-moinho")); self.assertIn("December 9, 2026", self.page("letters/o-inventor-e-o-moinho"))
     def test_flipping_each_default_is_one_config_value(self):
         B = self.B; old = dict(B.CCFG)
         try:

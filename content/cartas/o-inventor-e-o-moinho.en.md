@@ -2,7 +2,7 @@
 titulo: "The inventor and the mill"
 chamada: "In this imagined scene, Leonidas teaches his son Guilherme to fix the coffee machine, with the patience of a man who knows a craft passes from hand to hand."
 subtitulo: "A father, a son and a coffee machine: the patience with which a craft passes from hand to hand."
-data_texto: "December 2026"
+data_texto: "December 9, 2026"
 selo_nota: "according to the family"
 ---
 In the shed that opens onto the coffee grove, the air smells of wood, grease and coffee. A man of about fifty, in a waistcoat and moustache, rests a hand on his son’s back. Guilherme, still young, leans over the coffee-processing machine and works at a gear that has jammed. Around them, the little brothers and sisters watch in silence, curious. The father is in no hurry. He shows, he waits, he lets the boy try again. All of this is an imagined scene.

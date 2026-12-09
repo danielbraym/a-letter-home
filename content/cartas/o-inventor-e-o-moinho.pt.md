@@ -4,8 +4,8 @@ chamada: "Nesta cena imaginada, Leonidas ensina o filho Guilherme a consertar a 
 subtitulo: "Um pai, um filho e uma máquina de café: a paciência com que um ofício passa de mão em mão."
 categoria: historias
 data: 2026-12-09
-data_texto: "Dezembro de 2026"
-data_provisoria: true
+data_texto: "9 de dezembro de 2026"
+data_provisoria: false
 leitura: 3
 capa: moinho
 destaque: true

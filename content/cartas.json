@@ -7,8 +7,8 @@
   "_capa_abjuracao": "Cover of the 27 Jun 1876 letter: 'reg13' (photo of the abjuration register, default) or 'cena05' (artistic composition of the 1 Jul wedding scene).",
   "nav_separado": true,
   "_nav_separado": "true (default): 'Cartas' is its own item in the top bar and menu. false: removed from the top bar and shown as a sub-item under 'Family Stories' in the menu.",
-  "data_carta_provisoria": "Dezembro de 2026",
-  "_data_carta_provisoria": "The date of the first letter is a placeholder: edit data_texto / data_provisoria in the letter's front-matter (content/cartas/*.md). Pages mark nothing visible; the build prints a warning while data_provisoria is true."
+  "data_carta_provisoria": "9 de dezembro de 2026",
+  "_data_carta_provisoria": "Publication date of the first letter, confirmed by Daniel (9 Dec 2026): edit data_texto in content/cartas/<slug>.<lang>.md."
  },
  "categorias": [
   {
