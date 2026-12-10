@@ -217,7 +217,38 @@ class T5Cartas(unittest.TestCase):
         sm = (WWW / "sitemap.xml").read_text(encoding="utf-8"); self.assertIn("/pt/letters/o-inventor-e-o-moinho/", sm)
         self.assertIn('name="robots" content="noindex', self.page("pt/letters/o-inventor-e-o-moinho"))
     def test_filters_and_counts(self):
-        h = self.page("pt/letters"); self.assertIn('data-filter="videos"', h); self.assertRegex(h, r'data-filter="all"[^>]*>Todas <span class="n">7</span>')
+        h = self.page("pt/letters"); self.assertIn('data-filter="videos"', h); self.assertRegex(h, r'data-filter="all"[^>]*>Todas <span class="n">8</span>')
+        self.assertRegex(h, r'data-filter="podcasts"[^>]*>Podcasts <span class="n">1</span>')
+
+class T10Podcasts(unittest.TestCase):
+    """Podcast series inside Cartas: 'Além de Americana', episode 1 (Daniel, 10/12/2026)."""
+    @classmethod
+    def setUpClass(cls): build()
+    def rd(self, p): return (WWW / p).read_text(encoding="utf-8")
+    def test_episode_page_pt_en(self):
+        for pre, title, date in (("pt/", "O porto esquecido: Iguape e os americanos de 1867", "10 de dezembro de 2026"), ("", "The forgotten port: Iguape and the Americans of 1867", "December 10, 2026")):
+            h = self.rd(pre + "letters/alem-de-americana-ep1/index.html")
+            self.assertIn(title, h); self.assertIn(date, h)
+            self.assertIn('class="ytlite" data-yt="9PatSLs5A3U"', h)
+            self.assertIn('data-list="PLH64AxNt5FJ8"', h)
+            self.assertIn("https://www.youtube.com/playlist?list=PLH64AxNt5FJ8", h)
+            self.assertIn("https://youtu.be/9PatSLs5A3U", h)
+            self.assertIn("https://muse.ai/podcasts/feed/1113062218552061/79c4ecb7-9fe0-4493-882b-6aa6f0410df6", h)
+            self.assertNotRegex(h, r"<iframe[^>]+youtube")
+            self.assertIn('name="robots" content="noindex', h)
+            self.assertIn("alem-de-americana-ep1-capa-960.webp", h)
+    def test_filter_and_card(self):
+        for pre, go in (("pt/", "Ouvir o episódio"), ("", "Listen to the episode")):
+            h = self.rd(pre + "letters/index.html")
+            self.assertRegex(h, r'data-filter="podcasts"[^>]*>Podcasts <span class="n">1</span>')
+            card = re.search(r'<a class="card"[^>]*data-cat="podcasts".*?</a>', h, re.S).group(0)
+            self.assertIn("letters/alem-de-americana-ep1/", card)
+            self.assertIn(go, card)
+            self.assertIn('<span class="play"', card)
+    def test_playlist_player_is_lite(self):
+        js = (ROOT / "js/ytlite.js").read_text(encoding="utf-8")
+        self.assertIn("videoseries?list=", js)
+        self.assertIn("youtube-nocookie.com/embed/", js)
 
 class T6Documentary(unittest.TestCase):
     """Lite YouTube player (click-to-load), documentary letter, home documentary block."""
