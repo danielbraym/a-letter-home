@@ -546,8 +546,18 @@ def ytlite(lang, depth, vid, poster=None, poster_small=None, alt="", eager=False
             f'<span class="ytlite__play" aria-hidden="true"></span></button>'
             f'<noscript><p class="ytlite__noscript"><a href="https://youtu.be/{e(vid)}" rel="noopener">{e(v["noscript"][lang])}</a></p></noscript></div>')
 
+def ytlite_list(lang, depth, list_id, poster, alt=""):
+    """Lite YouTube playlist player: same click-to-load pattern as ytlite, but loads a videoseries embed."""
+    P = prefix(depth)
+    return (f'<div class="ytlite" data-list="{e(list_id)}" data-title="Além de Americana">'
+            f'<button type="button" class="ytlite__btn" aria-label="{e(cu(lang, "playlist.play"))}">'
+            f'<img class="ytlite__img" src="{P}{poster}" width="960" height="960" alt="{e(alt)}" loading="lazy" decoding="async">'
+            f'<span class="ytlite__play" aria-hidden="true"></span></button>'
+            f'<noscript><p class="ytlite__noscript"><a href="https://www.youtube.com/playlist?list={e(list_id)}" rel="noopener">{e(cu(lang, "playlist.noscript"))}</a></p></noscript></div>')
+
 def video_block(lang, depth, d):
     P = prefix(depth); v = (d.get("video") or "").strip()
+    main = ""
     if v:
         yid = yt_id(v)
         if yid:
@@ -559,15 +569,22 @@ def video_block(lang, depth, d):
             player = ytlite(lang, depth, yid, poster, VIDEO.get("poster_small") if known else poster, VIDEO["poster_alt"][lang] if known else "")
             byline = ('<p class="figcap doc-byline"><span>%s</span><em><a href="%s" rel="noopener">%s</a></em></p>'
                       % (e(cu(lang, "doc.byline")), e(VIDEO.get("url", "https://youtu.be/" + yid)), e(cu(lang, "doc.youtube")))) if known else ""
-            return '<h2>%s</h2>%s%s' % (e(cu(lang, "watch")), player, byline)
-        vm = re.search(r"vimeo\.com/(\d+)", v)
-        src = ("https://player.vimeo.com/video/" + vm.group(1)) if vm else v
-        return '<h2>%s</h2><div class="video video--live"><iframe class="video__frame" src="%s" title="%s" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' % (e(cu(lang, "watch")), e(src), e(d["titulo"]))
-    if not d.get("video_capa"): return ""
-    bg = carta_cover(lang, d["video_capa"])
-    return ('<h2>%s</h2><div class="video" role="img" aria-label="%s"><img src="%s%s" alt="" loading="lazy" decoding="async"><div class="video__in"><div class="video__play" aria-hidden="true"></div>'
-            '<p class="video__t">%s</p><p class="video__d">%s</p></div></div><p class="figcap"><span>%s</span></p>'
-            % (e(cu(lang, "watch")), e(cu(lang, "video.soon.d")), P, bg["src"], e(cu(lang, "video.soon")), e(cu(lang, "video.soon.d")), e(cu(lang, "video.note"))))
+            main = '<h2>%s</h2>%s%s' % (e(cu(lang, "watch")), player, byline)
+        else:
+            vm = re.search(r"vimeo\.com/(\d+)", v)
+            src = ("https://player.vimeo.com/video/" + vm.group(1)) if vm else v
+            main = '<h2>%s</h2><div class="video video--live"><iframe class="video__frame" src="%s" title="%s" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' % (e(cu(lang, "watch")), e(src), e(d["titulo"]))
+    elif d.get("video_capa"):
+        bg = carta_cover(lang, d["video_capa"])
+        main = ('<h2>%s</h2><div class="video" role="img" aria-label="%s"><img src="%s%s" alt="" loading="lazy" decoding="async"><div class="video__in"><div class="video__play" aria-hidden="true"></div>'
+                '<p class="video__t">%s</p><p class="video__d">%s</p></div></div><p class="figcap"><span>%s</span></p>'
+                % (e(cu(lang, "watch")), e(cu(lang, "video.soon.d")), P, bg["src"], e(cu(lang, "video.soon")), e(cu(lang, "video.soon.d")), e(cu(lang, "video.note"))))
+    pl = (d.get("playlist") or "").strip()
+    if pl:
+        pl_poster = (carta_cover(lang, d["video_capa"])["src"] if d.get("video_capa") else VIDEO.get("poster"))
+        main += ('<h2>%s</h2>%s<p class="figcap"><a href="https://www.youtube.com/playlist?list=%s" rel="noopener">%s</a></p>'
+                 % (e(cu(lang, "playlist")), ytlite_list(lang, depth, pl, pl_poster), e(pl), e(cu(lang, "playlist.youtube"))))
+    return main
 
 def carta_href(depth, lang, slug): return link(depth, lang, "letters/" + slug)
 def carta_published(L): return L["pt"].get("status", "publicado") == "publicado"
@@ -603,9 +620,9 @@ def p_cartas_list(lang, depth):
         if L is feat: continue
         d = L[lang]; c = carta_cover(lang, d["capa"]); soon = not carta_published(L)
         media_cls = "card__media card__media--photo" if c.get("contain") else "card__media"
-        play = '<span class="play" aria-hidden="true"></span>' if d["categoria"] == "videos" else ""
+        play = '<span class="play" aria-hidden="true"></span>' if d["categoria"] in ("videos", "podcasts") else ""
         flag = '<span class="soon">%s</span>' % e(cu(lang, "soon")) if soon else ""
-        go = cu(lang, "soon") if soon else (cu(lang, "series") if d["categoria"] == "videos" else cu(lang, "photos") if d["categoria"] == "fotos-restauradas" else cu(lang, "read")) + " →"
+        go = cu(lang, "soon") if soon else (cu(lang, "series") if d["categoria"] == "videos" else cu(lang, "listen") if d["categoria"] == "podcasts" else cu(lang, "photos") if d["categoria"] == "fotos-restauradas" else cu(lang, "read")) + " →"
         tag, attr = ("div", ' aria-disabled="true"') if soon else ("a", ' href="%s"' % carta_href(depth, lang, L["slug"]))
         cards.append(f'''<{tag} class="card{' card--soon' if soon else ''}" data-cat="{d['categoria']}"{attr}>
         <div class="{media_cls}">{cover_img(depth, c)}{play}{flag}<span class="credit-badge">{e(c['credit'])}</span></div>
