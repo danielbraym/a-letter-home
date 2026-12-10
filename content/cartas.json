@@ -30,6 +30,11 @@
    "id": "achados",
    "en": "Research finds",
    "pt": "Achados da pesquisa"
+  },
+  {
+   "id": "podcasts",
+   "en": "Podcasts",
+   "pt": "Podcasts"
   }
  ],
  "selos": {
@@ -132,6 +137,17 @@
    "alt": {
     "en": "Thumbnail of the documentary “A Letter Home”: a sepia workshop and the words “A Letter Home — From Alabama to Brazil”.",
     "pt": "Miniatura do documentário “A Letter Home”: uma oficina em sépia e as palavras “A Letter Home — From Alabama to Brazil”."
+   }
+  },
+  "podcast-ep1": {
+   "src": "assets/img/video/alem-de-americana-ep1-capa-960.webp",
+   "w": 960,
+   "h": 960,
+   "tipo": "video",
+   "pos": "50% 50%",
+   "alt": {
+    "en": "Cover of the podcast Além de Americana, episode 1: a nineteenth-century Brazilian river port at sunset, with sailing ships and warehouses along the Ribeira river. AI-generated illustration.",
+    "pt": "Capa do podcast Além de Americana, episódio 1: um porto fluvial brasileiro do século dezenove ao pôr do sol, com veleiros e armazéns às margens do rio Ribeira. Ilustração gerada por IA."
    }
   },
   "casamento-nicholson": {
@@ -254,6 +270,11 @@
    "soon": "Coming soon",
    "min": "min read",
    "watch": "Watch the documentary",
+   "listen": "Listen to the episode",
+   "playlist": "Listen to the whole series",
+   "playlist.play": "Play the podcast playlist: Além de Americana",
+   "playlist.noscript": "Watch the playlist on YouTube",
+   "playlist.youtube": "Watch the playlist on YouTube ↗",
    "video.soon": "Video of this letter",
    "video.soon.d": "Reserved space · coming soon",
    "video.note": "When there is a video, it goes here, right after the story.",
@@ -271,7 +292,7 @@
    "illustration": "Illustration",
    "filter": "Filter letters",
    "empty": "No letters in this category yet.",
-   "lede": "Stories, videos, restored photos and research finds, one new letter at a time.",
+   "lede": "Stories, videos, restored photos, research finds and podcast episodes, one new letter at a time.",
    "main": "Letters",
    "doc.byline": "Documentary by Daniel Braym · YouTube",
    "doc.youtube": "Watch on YouTube ↗"
@@ -290,6 +311,11 @@
    "soon": "Em breve",
    "min": "min de leitura",
    "watch": "Assista ao documentário",
+   "listen": "Ouvir o episódio",
+   "playlist": "Ouvir a série inteira",
+   "playlist.play": "Reproduzir a playlist do podcast: Além de Americana",
+   "playlist.noscript": "Ver a playlist no YouTube",
+   "playlist.youtube": "Ver a playlist no YouTube ↗",
    "video.soon": "Vídeo desta carta",
    "video.soon.d": "Espaço reservado · em breve",
    "video.note": "Quando houver um vídeo, ele entra aqui, logo depois da história.",
@@ -307,7 +333,7 @@
    "illustration": "Ilustração",
    "filter": "Filtrar cartas",
    "empty": "Ainda não há cartas nesta categoria.",
-   "lede": "Histórias, vídeos, fotos restauradas e achados da pesquisa, uma carta nova de cada vez.",
+   "lede": "Histórias, vídeos, fotos restauradas, achados da pesquisa e episódios de podcast, uma carta nova de cada vez.",
    "main": "Cartas",
    "doc.byline": "Documentário de Daniel Braym · YouTube",
    "doc.youtube": "Ver no YouTube ↗"
