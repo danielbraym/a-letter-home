@@ -150,6 +150,17 @@
     "pt": "Capa do podcast Além de Americana, episódio 1: um porto fluvial brasileiro do século dezenove ao pôr do sol, com veleiros e armazéns às margens do rio Ribeira. Ilustração gerada por IA."
    }
   },
+  "podcast-ep2": {
+   "src": "assets/img/video/alem-de-americana-ep2-capa-960.webp",
+   "w": 960,
+   "h": 960,
+   "tipo": "video",
+   "pos": "50% 50%",
+   "alt": {
+    "en": "Cover of the podcast Além de Americana, episode 2: a black steam locomotive crossing a bridge above coffee plants, under a large sun, on an orange background. AI-generated illustration.",
+    "pt": "Capa do podcast Além de Americana, episódio 2: uma locomotiva a vapor preta cruzando uma ponte sobre pés de café, sob um sol grande, em fundo laranja. Ilustração gerada por IA."
+   }
+  },
   "casamento-nicholson": {
    "src": "assets/img/cartas/casamento-nicholson-bryan-bullock-1870-p47.webp",
    "w": 1100,
