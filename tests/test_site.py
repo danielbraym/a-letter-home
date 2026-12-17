@@ -217,8 +217,8 @@ class T5Cartas(unittest.TestCase):
         sm = (WWW / "sitemap.xml").read_text(encoding="utf-8"); self.assertIn("/pt/letters/o-inventor-e-o-moinho/", sm)
         self.assertIn('name="robots" content="noindex', self.page("pt/letters/o-inventor-e-o-moinho"))
     def test_filters_and_counts(self):
-        h = self.page("pt/letters"); self.assertIn('data-filter="videos"', h); self.assertRegex(h, r'data-filter="all"[^>]*>Todas <span class="n">9</span>')
-        self.assertRegex(h, r'data-filter="podcasts"[^>]*>Podcasts <span class="n">2</span>')
+        h = self.page("pt/letters"); self.assertIn('data-filter="videos"', h); self.assertRegex(h, r'data-filter="all"[^>]*>Todas <span class="n">10</span>')
+        self.assertRegex(h, r'data-filter="podcasts"[^>]*>Podcasts <span class="n">3</span>')
 
 class T10Podcasts(unittest.TestCase):
     """Podcast series inside Cartas: 'Além de Americana', episodes 1 and 2 (Daniel, 10-11/12/2026)."""
@@ -252,7 +252,7 @@ class T10Podcasts(unittest.TestCase):
     def test_filter_and_card(self):
         for pre, go in (("pt/", "Ouvir o episódio"), ("", "Listen to the episode")):
             h = self.rd(pre + "letters/index.html")
-            self.assertRegex(h, r'data-filter="podcasts"[^>]*>Podcasts <span class="n">2</span>')
+            self.assertRegex(h, r'data-filter="podcasts"[^>]*>Podcasts <span class="n">3</span>')
             card = re.search(r'<a class="card"[^>]*data-cat="podcasts".*?</a>', h, re.S).group(0)
             self.assertIn("letters/alem-de-americana-ep1/", card)
             self.assertIn(go, card)
