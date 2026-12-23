@@ -420,8 +420,8 @@ class T8ContactSocial(unittest.TestCase):
         self.assertIn('<span class="soc__net">E-mail</span>', self.rd("pt/contact/index.html"))
         self.assertIn('data-i18n="foot.email">Email</span>', self.rd("index.html"))
 
-class T9FormSubmit(unittest.TestCase):
-    """Forms post natively to FormSubmit (Daniel's email) and redirect to the site's thank-you pages."""
+class T9AppsScriptForm(unittest.TestCase):
+    """Forms post natively to Daniel's Apps Script Web App and redirect to the site's thank-you pages."""
     BASE = "https://danielbraym.github.io/a-letter-home/"
     def rd(self, p): return (WWW / p).read_text(encoding="utf-8")
     def forms(self):
@@ -433,15 +433,14 @@ class T9FormSubmit(unittest.TestCase):
         return out
     def test_action_and_hidden_fields(self):
         for k, f in self.forms().items():
-            self.assertIn('method="POST" action="https://formsubmit.co/daniel.braym@gmail.com"', f, k)
-            self.assertIn('<input type="hidden" name="_template" value="table">', f, k)
+            self.assertIn('method="POST" action="https://script.google.com/macros/s/AKfycbwgMgayIf1AtDcFWgJdlWP-5GZfHAmR93WssUEku45g_ZHaZVf_rk7B2YQe_CgU_UP-Fw/exec"', f, k)
             self.assertIn('name="_honey"', f, k)
             subj = "A Letter Home: nova mensagem do site" if k.startswith("pt/") else "A Letter Home: new message from the site"
             self.assertIn('<input type="hidden" name="_subject" value="%s">' % subj, f, k)
             nxt = "pt/obrigado/" if k.startswith("pt/") else "thank-you/"
             self.assertRegex(f, r'<input type="hidden" name="_next" value="https://[^"]+/%s">' % re.escape(nxt), k)
             for fld in ('name="name"', 'name="email"', 'name="message"'): self.assertIn(fld, f, k)
-            self.assertNotIn("_captcha", f, k)   # reCAPTCHA stays on (FormSubmit default)
+            self.assertNotIn("_template", f, k)   # FormSubmit-only field, dropped with the Apps Script endpoint
     def test_no_js_interception_or_mailto_fallback(self):
         self.assertNotIn("cform", (ROOT / "js" / "pages.js").read_text(encoding="utf-8"))
         for k, f in self.forms().items():

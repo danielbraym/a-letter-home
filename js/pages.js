@@ -1,4 +1,4 @@
-/* A Letter Home · internal pages (vanilla). Drawer, seal popover with sources, document filters, contact form posts natively to FormSubmit. */
+/* A Letter Home · internal pages (vanilla). Drawer, seal popover with sources, document filters, contact form posts natively to the Apps Script Web App. */
 (function () {
   "use strict";
   var P = window.ALH_PAGE || { lang: "en", seal: {} }, SRC = window.ALH_SOURCES || {}, ST = (window.ALH_SRC_STATUS || {})[P.lang] || {};

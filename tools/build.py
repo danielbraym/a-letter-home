@@ -385,19 +385,18 @@ def p_stories(lang, depth):
             if f["seal"] == "trad": out.append('<blockquote class="story">%s %s <cite>%s</cite></blockquote>' % (e(f[lang]), seal_btn(lang, "trad", f[lang], f["sources"]), person_link(depth, lang, p["id"])))
     return '<div class="stories">%s</div>' % "".join(out)
 
-FORMSUBMIT = "https://formsubmit.co/" + SITE["contact_email"]
+FORM_ENDPOINT = SITE["form_endpoint"]  # Apps Script Web App (content/site.json); emails Daniel, redirects to _next
 THANKS = {"en": "thank-you", "pt": "obrigado"}
 
 def abs_url(lang, route):
     return SITE["base_url"].rstrip("/") + "/" + page_url(lang, route)
 
 def form(lang, depth, kind):
-    """Contact form -> FormSubmit (POST to https://formsubmit.co/<Daniel's email>), then redirect to the site's thank-you page.
-    Native browser submit (no JS interception). reCAPTCHA left on (FormSubmit default, recommended); _honey honeypot."""
+    """Contact form -> Google Apps Script Web App (POST to SITE["form_endpoint"]), which emails Daniel
+    and redirects to the site's thank-you page (_next). Native browser submit (no JS interception); _honey honeypot."""
     branch = ('<label>%s<input name="branch" autocomplete="off"></label>' % e(u(lang, "bryan.branch"))) if kind == "bryan" else ""
-    return f"""<form class="cform" name="{kind}" method="POST" action="{e(FORMSUBMIT)}">
+    return f"""<form class="cform" name="{kind}" method="POST" action="{e(FORM_ENDPOINT)}">
 <input type="hidden" name="_subject" value="{e(u(lang, 'form.subject'))}">
-<input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="{e(abs_url(lang, THANKS[lang]))}">
 <input type="hidden" name="form" value="{kind}"><input type="hidden" name="lang" value="{lang}">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -767,7 +766,7 @@ def build():
             route = "ancestors/" + p["id"]; depth = 2 + (1 if lang == "pt" else 0)
             write(lang, route, layout(lang, route, depth, p["name"], e(p["summary"][lang]), p_person(lang, depth, p)))
             urls.append(page_url(lang, route))
-    # thank-you pages for the FormSubmit redirect (_next): /thank-you/ (EN) and /pt/obrigado/ (PT); noindex via layout; not in the sitemap
+    # thank-you pages for the Apps Script redirect (_next): /thank-you/ (EN) and /pt/obrigado/ (PT); noindex via layout; not in the sitemap
     for lang in LANGS:
         other = "pt" if lang == "en" else "en"
         depth = 1 + (1 if lang == "pt" else 0)
