@@ -172,6 +172,17 @@
     "pt": "Capa do podcast Além de Americana, episódio 3: uma máquina de beneficiar café em estilo xilogravura, acima de um arado e duas melancias, em tinta marrom sobre papel bege. Ilustração gerada por IA."
    }
   },
+  "podcast-ep4": {
+   "src": "assets/img/video/alem-de-americana-ep4-capa-960.webp",
+   "w": 960,
+   "h": 960,
+   "tipo": "video",
+   "pos": "50% 50%",
+   "alt": {
+    "en": "Cover of the podcast Além de Americana, episode 4: a schoolhouse with a bell, a train and three coffee branches in cream on a brown circle. AI-generated illustration.",
+    "pt": "Capa do podcast Além de Americana, episódio 4: uma escola com sino, um trem e três ramos de café em creme sobre um círculo marrom. Ilustração gerada por IA."
+   }
+  },
   "casamento-nicholson": {
    "src": "assets/img/cartas/casamento-nicholson-bryan-bullock-1870-p47.webp",
    "w": 1100,
