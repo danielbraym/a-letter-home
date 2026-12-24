@@ -42,8 +42,8 @@ body{overflow-x:clip}
 .scene .grid,.scene .closing,#s1 .letter--open{translate:0 calc(var(--x,0) * -24vh)}
 .scene .morph{translate:0 calc(var(--x,0) * -30vh)}
 /* soft paper edge on the incoming stage instead of a hard line */
-.scene + .scene .stage::before{content:"";position:absolute;left:0;right:0;top:0;height:18vh;z-index:6;pointer-events:none;
-  background:linear-gradient(#0a0806,#0a080600);opacity:calc(1 - var(--e,1))}
+.scene + .scene .stage::before{content:"";position:absolute;left:0;right:0;top:0;height:28vh;z-index:6;pointer-events:none;
+  background:linear-gradient(#0a080600,#0a0806b3 38%,#0a080600);opacity:calc((1 - var(--e,1)) * .9)}
 
 /* flying pieces (belong to the incoming scene; they lead it in and fade as it settles) */
 .tx{position:absolute;left:0;right:0;top:0;height:100vh;z-index:9;pointer-events:none;overflow-x:clip}
