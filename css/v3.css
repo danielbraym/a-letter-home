@@ -44,6 +44,12 @@ body{overflow-x:clip}
 /* soft paper edge on the incoming stage instead of a hard line */
 .scene + .scene .stage::before{content:"";position:absolute;left:0;right:0;top:0;height:28vh;z-index:6;pointer-events:none;
   background:linear-gradient(#0a080600,#0a0806b3 38%,#0a080600);opacity:calc((1 - var(--e,1)) * .9)}
+/* the incoming photo itself fades in: mask the stage's top edge over a long
+   gradient tied to entry progress, so no straight line ever crosses the screen.
+   At --e:1 the fade length is 0 and the settled scene is fully opaque. */
+html:not(.rm) .scene + .scene .stage{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 calc((1 - var(--e,1)) * 55vh));
+  mask-image:linear-gradient(to bottom,transparent 0,#000 calc((1 - var(--e,1)) * 55vh))}
 
 /* flying pieces (belong to the incoming scene; they lead it in and fade as it settles) */
 .tx{position:absolute;left:0;right:0;top:0;height:100vh;z-index:9;pointer-events:none;overflow-x:clip}
