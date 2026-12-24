@@ -236,7 +236,10 @@
   var morphW = [].slice.call(document.querySelectorAll(".morph__w"));
   var routePath = document.querySelector(".route__path");
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
-  var ticking = false, pinCache = [], ovCache = [];
+  var ticking = false, pinCache = [], ovCache = [], eCur = null;
+  /* entry/exit progress is eased + lerped toward the scroll target, so scene
+     transitions glide instead of cutting in step with wheel notches */
+  var smooth = function (v) { return v * v * (3 - 2 * v); };
   function measure() {
     pinCache = scenes.map(function (s) {
       return getComputedStyle(s.firstElementChild).position === "sticky" && s.offsetHeight > innerHeight * 1.05;
@@ -252,7 +255,14 @@
     top.classList.toggle("scrolled", scrollY > 40);
     var rects = scenes.map(function (s) { return s.getBoundingClientRect(); });
     // entry progress of each scene (0 = its top at the bottom of the screen, 1 = at the top) → --e on it, --x on the previous one
-    var es = rects.map(function (r) { return clamp((vh - r.top) / vh, 0, 1); });
+    var esT = rects.map(function (r) { return clamp((vh - r.top) / vh, 0, 1); });
+    if (!eCur) eCur = esT.slice();
+    var settling = false;
+    var es = esT.map(function (target, i) {
+      var d = target - eCur[i];
+      if (Math.abs(d) > 0.0004) { eCur[i] += d * 0.14; settling = true; } else eCur[i] = target;
+      return smooth(eCur[i]);
+    });
     scenes.forEach(function (s, i) {
       var r = rects[i], h = s.offsetHeight;
       if (r.bottom < -vh || r.top > vh * 2) return;
@@ -282,6 +292,7 @@
     var railIdx = scenes[active] ? +(scenes[active].dataset.scene === "extra" ? 5 : scenes[active].dataset.scene) - 1 : 0;
     railLinks.forEach(function (a, j) { a.classList.toggle("is-on", j === railIdx); });
     rail.classList.toggle("on-light", scenes[active] && scenes[active].id === "s7" && !scenes[active].classList.contains("has-art"));
+    if (settling) onScroll();
   }
   /* opening: 1 cold table → 2 light on + narrator → 3 newspapers; title, then the letter on the wall side */
   function openingState(s, p) {
